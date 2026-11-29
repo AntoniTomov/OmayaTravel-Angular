@@ -148,7 +148,7 @@ const EN: TranslationDictionary = {
     availableDates: 'Available dates:',
     // The reassurance line under the dates, split so only the promise itself is set in bold.
     refundNoteLead:
-      "If too few people book a date, we'll tell you at least 45 days before departure and ",
+      "Book your preferred date. If not enough people join it, we'll tell you at least 45 days before departure and ",
     refundNoteEmphasis: "refund everything you've paid.",
     refundNoteGuaranteed: ' Guaranteed dates run whatever the numbers.',
     priceUnitPrefix: '/ per',
