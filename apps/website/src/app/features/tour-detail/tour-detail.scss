@@ -235,7 +235,8 @@
   gap: 4px;
 }
 
-.tour-detail__fact span:not(:last-child)::after {
+// Direct children only: the pills inside a date are spans too, and must not get a separator.
+.tour-detail__fact > span:not(:last-child)::after {
   margin: 0 0.35rem;
   content: '|';
 }
@@ -251,10 +252,57 @@
   line-height: 1.4;
 }
 
+// Omaya's pills: gold text on white is hard to read, so "Guaranteed" gets a light gold fill.
+.tour-detail__age-group--guaranteed {
+  color: #7a5a00;
+  background: #fff8e1;
+  border-color: var(--omaya-color-accent);
+}
+
+.tour-detail__age-group--neutral {
+  color: var(--omaya-color-muted);
+  border-color: #d9dce1;
+}
+
 .tour-detail__departures-note {
   margin: 0.35rem 0 0;
   color: var(--omaya-color-muted, currentColor);
   font-size: 0.85rem;
+}
+
+// Same icon size and gap as the facts above, so the shield sits in the icon column and the text
+// starts where "Available dates:" does.
+.tour-detail__refund-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  line-height: 1.5;
+}
+
+.tour-detail__refund-note svg {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.11rem;
+  color: var(--omaya-color-accent);
+  font-size: 1rem;
+}
+
+.tour-detail__refund-note strong {
+  color: #303030;
+  font-weight: 700;
+}
+
+@media (max-width: 37.5rem) {
+  .tour-detail__fact--dates > span {
+    flex-basis: 100%;
+    padding-left: calc(1.05rem + 4px);
+  }
+
+  // Doubled class to outweigh the `:not(:last-child)` separator rule above.
+  .tour-detail__fact.tour-detail__fact--dates > span::after {
+    content: none;
+  }
 }
 
 .tour-detail__gallery-subtitle {

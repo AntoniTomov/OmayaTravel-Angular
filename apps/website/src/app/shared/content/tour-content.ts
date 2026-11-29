@@ -274,7 +274,7 @@ export const ALGERIA_DESERT_EXPEDITION_TADRART_ROUGE: TourDetailContent = {
     max: 12,
   },
   departures: ['2027-02-24', '2027-10-28'],
-  departureNotes: { '2027-02-24': 'All ages departure' },
+  departureNotes: { '2027-02-24': 'All ages' },
   guaranteedDepartures: ['2027-02-24'],
   heroImage: {
     src: `${ALGERIA_ASSET_BASE}/gallery/gallery-image-5.webp`,
