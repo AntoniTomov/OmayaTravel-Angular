@@ -235,7 +235,8 @@
   gap: 4px;
 }
 
-.tour-detail__fact span:not(:last-child)::after {
+// Direct children only: the pills inside a date are spans too, and must not get a separator.
+.tour-detail__fact > span:not(:last-child)::after {
   margin: 0 0.35rem;
   content: '|';
 }
