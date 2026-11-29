@@ -1,7 +1,8 @@
 import type { BlogArticleMetadata } from '../content/blog-metadata-content';
 import { SiteOrganisation } from '../../../sites/site.types';
 import { tourFaqItems } from '../content/booking-conditions';
-import { TourDetailContent, faqPlainText } from '../content/tour-content';
+import { faqPlainText } from '../content/faq-text';
+import { TourDetailContent } from '../content/tour-content';
 
 /**
  * JSON-LD builders.

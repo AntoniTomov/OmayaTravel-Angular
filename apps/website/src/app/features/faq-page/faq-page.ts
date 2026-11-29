@@ -6,7 +6,7 @@ import { FormHoneypot } from '../../shared/forms/form-honeypot';
 import { FormStatus } from '../../shared/forms/form-status';
 import { submitPublicForm } from '../../shared/forms/public-form-api';
 import { BOOKING_CONDITIONS_FAQ } from '../../shared/content/booking-conditions';
-import { faqTextSegments } from '../../shared/content/tour-content';
+import { faqTextSegments } from '../../shared/content/faq-text';
 
 interface FaqItem {
   id: string;

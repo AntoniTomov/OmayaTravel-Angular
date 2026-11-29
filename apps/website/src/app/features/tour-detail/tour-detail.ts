@@ -45,9 +45,9 @@ import {
   TourImage,
   TourIntroductionParagraph,
   TourItineraryDay,
-  faqTextSegments,
   findTourBySlug,
 } from '../../shared/content/tour-content';
+import { faqTextSegments } from '../../shared/content/faq-text';
 
 import { findTourRoute } from '../../shared/content/tour-routes';
 import { TourMap } from './tour-map/tour-map';
