@@ -66,6 +66,8 @@ export interface TourFaqItem {
   answer: readonly string[];
   /** Rendered as a list after the paragraphs, for answers that are a packing list or similar. */
   bullets?: readonly string[];
+  /** Paragraphs rendered after the list, for answers that carry on once the list ends. */
+  afterBullets?: readonly string[];
 }
 
 export interface TourDetailContent {

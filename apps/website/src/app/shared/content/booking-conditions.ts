@@ -12,9 +12,18 @@ import { TourDetailContent, TourFaqItem } from './tour-content';
 export const BOOKING_CONDITIONS_FAQ: TourFaqItem = {
   question: 'What are the booking and cancellation conditions?',
   answer: [
-    'A deposit of 25% per person secures your booking, payable within seven days of written confirmation. The balance is due no later than 60 days before departure.',
-    'If you cancel 45–30 days before departure you receive a full refund minus the deposit; 29–20 days before, 30% of the tour price after the deposit is deducted; and under 20 days before, the booking is non-refundable.',
-    'Cancel more than 45 days ahead and the deposit can be held as credit toward a future trip, less a EUR 100 administration fee, valid for 12 months from the date of cancellation. Some tours and services carry different terms, which we confirm when you book. Our Terms and Conditions page has the full detail.',
+    "**If we cancel** for any reason, including not enough people booking, you get back everything you've paid, deposit included, within 14 days. If you'd rather, you can take credit towards another trip instead.",
+    '**If you cancel:**',
+  ],
+  bullets: [
+    'More than 45 days before departure: your deposit becomes credit for any Omaya trip within 12 months (minus a €100 admin fee).',
+    '45–30 days: full refund minus the deposit.',
+    '29–20 days: we keep the deposit and refund 30% of the rest.',
+    'Under 20 days: no refund.',
+  ],
+  afterBullets: [
+    'A 25% deposit secures your place, due within 7 days of confirmation. The balance is due 60 days before departure. Some tours carry different terms, which we confirm when you book.',
+    'We strongly recommend purchasing comprehensive travel insurance at the time of paying your deposit. A good policy will cover cancellations due to illness, injury, and other unforeseen events, protecting you in situations where our standard policy cannot provide a refund.',
   ],
 };
 
