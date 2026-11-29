@@ -66,6 +66,27 @@ export interface TourFaqItem {
   answer: readonly string[];
   /** Rendered as a list after the paragraphs, for answers that are a packing list or similar. */
   bullets?: readonly string[];
+  /** Paragraphs rendered after the list, for answers that carry on once the list ends. */
+  afterBullets?: readonly string[];
+}
+
+/** A run of FAQ text, bold where the source wrapped it in `**…**`. */
+export interface FaqTextSegment {
+  text: string;
+  bold: boolean;
+}
+
+/** Splits FAQ text on `**…**` markers so the page can render those runs in bold. */
+export function faqTextSegments(text: string): readonly FaqTextSegment[] {
+  return text
+    .split('**')
+    .map((part, index) => ({ text: part, bold: index % 2 === 1 }))
+    .filter((segment) => segment.text.length > 0);
+}
+
+/** FAQ text with the `**…**` markers removed, for structured data and other plain-text uses. */
+export function faqPlainText(text: string): string {
+  return text.replaceAll('**', '');
 }
 
 export interface TourDetailContent {

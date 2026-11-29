@@ -350,18 +350,42 @@
                 >
                   <summary>{{ item.question }}</summary>
                   @for (paragraph of item.answer; track paragraph) {
-                    <p>{{ paragraph }}</p>
+                    <p>
+                      <ng-container
+                        *ngTemplateOutlet="faqText; context: { $implicit: paragraph }"
+                      />
+                    </p>
                   }
                   @if (item.bullets?.length) {
                     <ul>
                       @for (bullet of item.bullets; track bullet) {
-                        <li>{{ bullet }}</li>
+                        <li>
+                          <ng-container
+                            *ngTemplateOutlet="faqText; context: { $implicit: bullet }"
+                          />
+                        </li>
                       }
                     </ul>
+                  }
+                  @for (paragraph of item.afterBullets ?? []; track paragraph) {
+                    <p>
+                      <ng-container
+                        *ngTemplateOutlet="faqText; context: { $implicit: paragraph }"
+                      />
+                    </p>
                   }
                 </details>
               }
             </div>
+            <ng-template #faqText let-text>
+              @for (segment of faqTextSegments(text); track $index) {
+                @if (segment.bold) {
+                  <strong>{{ segment.text }}</strong>
+                } @else {
+                  <ng-container>{{ segment.text }}</ng-container>
+                }
+              }
+            </ng-template>
           </section>
         }
       </div>

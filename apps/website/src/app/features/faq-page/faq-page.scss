@@ -109,17 +109,13 @@
   margin: 1rem 0 0;
 }
 
-.faq-page__rules {
-  display: grid;
-  gap: 0.8rem;
-  margin-top: 1rem;
+.faq-page details ul {
+  margin: 0.6rem 0 0;
+  padding-left: 1.25rem;
 }
 
-.faq-page__rules article {
-  display: grid;
-  gap: 0.2rem;
-  padding: 0.85rem 1rem;
-  background: var(--omaya-color-surface-alt);
+.faq-page details li + li {
+  margin-top: 0.35rem;
 }
 
 .faq-page__side {

@@ -46,6 +46,10 @@
           </ul>
         }
 
+        @for (paragraph of section.afterList ?? []; track paragraph) {
+          <p>{{ paragraph }}</p>
+        }
+
         @for (link of section.links ?? []; track link.url) {
           <p>
             <a [href]="link.url" target="_blank" rel="noopener">{{ link.label }}</a>

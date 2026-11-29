@@ -1,4 +1,4 @@
-import { DatePipe, NgClass } from '@angular/common';
+import { DatePipe, NgClass, NgTemplateOutlet } from '@angular/common';
 import {
   Component,
   ElementRef,
@@ -45,6 +45,7 @@ import {
   TourImage,
   TourIntroductionParagraph,
   TourItineraryDay,
+  faqTextSegments,
   findTourBySlug,
 } from '../../shared/content/tour-content';
 
@@ -87,6 +88,7 @@ const FITNESS_LEVEL_KEYS: Readonly<Record<string, `tourDetail.${string}`>> = {
   imports: [
     DatePipe,
     NgClass,
+    NgTemplateOutlet,
     MatIconModule,
     RouterLink,
     FormStatus,
@@ -657,6 +659,8 @@ export class TourDetail {
   protected isExternalLink(link: string): boolean {
     return /^https?:\/\//.test(link);
   }
+
+  protected readonly faqTextSegments = faqTextSegments;
 
   protected faqAnswerId(item: TourFaqItem, index: number): string {
     return `${item.question.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${index}`;

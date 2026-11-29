@@ -6,6 +6,8 @@ interface LegalSection {
   heading?: string;
   paragraphs?: readonly string[];
   list?: readonly string[];
+  /** Paragraphs rendered after the list, for sections that carry on once the list ends. */
+  afterList?: readonly string[];
   links?: readonly {
     label: string;
     url: string;
@@ -49,6 +51,9 @@ const TERMS_SECTIONS: readonly LegalSection[] = [
       '45–30 days before departure: full refund minus the deposit.',
       '29–20 days before departure: 30% refund of the tour price minus the deposit.',
     ],
+    afterList: [
+      'We strongly recommend purchasing comprehensive travel insurance at the time of paying your deposit. A good policy will cover cancellations due to illness, injury, and other unforeseen events, protecting you in situations where our standard policy cannot provide a refund.',
+    ],
   },
   {
     heading: '4. Illness, Vaccination Status, and Inability to Travel',
@@ -67,7 +72,7 @@ const TERMS_SECTIONS: readonly LegalSection[] = [
   {
     heading: '6. Cancellation by Omaya Travel',
     paragraphs: [
-      'If we cancel travel arrangements for reasons other than Force Majeure or failure to meet minimum numbers, you may elect to receive a refund of all funds paid or alternative travel arrangements of substantially equal quality. Omaya Travel is not responsible for additional expenses or losses arising from such cancellation.',
+      'If we cancel travel arrangements for reasons other than Force Majeure, including failure to meet minimum numbers, you may elect to receive a refund of all funds paid, deposit included, within 14 days, or alternative travel arrangements of substantially equal quality. Omaya Travel is not responsible for additional expenses or losses arising from such cancellation.',
     ],
   },
   {

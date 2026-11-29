@@ -1,7 +1,7 @@
 import type { BlogArticleMetadata } from '../content/blog-metadata-content';
 import { SiteOrganisation } from '../../../sites/site.types';
 import { tourFaqItems } from '../content/booking-conditions';
-import { TourDetailContent } from '../content/tour-content';
+import { TourDetailContent, faqPlainText } from '../content/tour-content';
 
 /**
  * JSON-LD builders.
@@ -198,7 +198,9 @@ export function faqJsonLd(
       name: item.question,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: [...item.answer, ...(item.bullets ?? [])].join(' '),
+        text: faqPlainText(
+          [...item.answer, ...(item.bullets ?? []), ...(item.afterBullets ?? [])].join(' '),
+        ),
       },
     })),
   };

@@ -1,21 +1,19 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 
 import { OmayaAnalytics } from '../../shared/analytics/omaya-analytics';
 import { FormHoneypot } from '../../shared/forms/form-honeypot';
 import { FormStatus } from '../../shared/forms/form-status';
 import { submitPublicForm } from '../../shared/forms/public-form-api';
-
-interface FaqRule {
-  period: string;
-  policy: string;
-}
+import { BOOKING_CONDITIONS_FAQ } from '../../shared/content/booking-conditions';
+import { faqTextSegments } from '../../shared/content/tour-content';
 
 interface FaqItem {
   id: string;
   question: string;
   answer: readonly string[];
-  rules?: readonly FaqRule[];
-  notes?: readonly string[];
+  bullets?: readonly string[];
+  afterBullets?: readonly string[];
 }
 
 const FAQ_PAGE = {
@@ -78,34 +76,10 @@ const FAQ_PAGE = {
     {
       id: 'cancellation-refund-policy',
       question: 'What are the cancellation and refund policies?',
-      answer: [
-        'If you need to cancel your trip, the following policy applies. Cancellation terms may vary slightly by destination and will be confirmed at the time of reservation.',
-      ],
-      rules: [
-        {
-          period: 'More than 45 days before departure',
-          policy:
-            'Your deposit will not be refunded as cash, but will be issued as a travel credit, minus a €100 administrative fee, valid for 12 months from the date of cancellation.',
-        },
-        {
-          period: '45-30 days before departure',
-          policy:
-            'You will receive a full refund minus the deposit, returned via your original payment method. The deposit is forfeited.',
-        },
-        {
-          period: '29-20 days before departure',
-          policy:
-            'The deposit is deducted from the total trip cost, and 30% of the remaining amount is refunded via your original payment method. The rest, including the deposit, is forfeited.',
-        },
-        {
-          period: 'Less than 14 days before departure',
-          policy: 'No refund or travel credit will be issued.',
-        },
-      ],
-      notes: [
-        'Please note that the deposit is non-refundable under all circumstances. It covers the processing, confirmation, and consultation services provided at the time of booking, which are delivered immediately upon confirmation. In eligible cases, the deposit, minus a €100 administrative fee, can be converted into credit toward a future Omaya trip, valid for 12 months.',
-        'We strongly recommend purchasing comprehensive travel insurance at the time of paying your deposit. A good policy will cover cancellations due to illness, injury, and other unforeseen events, protecting you in situations where our standard policy cannot provide a refund.',
-      ],
+      // The same answer every tour page shows, so the two cannot drift apart.
+      answer: BOOKING_CONDITIONS_FAQ.answer,
+      bullets: BOOKING_CONDITIONS_FAQ.bullets,
+      afterBullets: BOOKING_CONDITIONS_FAQ.afterBullets,
     },
     {
       id: 'extra-hotel-nights',
@@ -196,7 +170,7 @@ const FAQ_PAGE = {
 
 @Component({
   selector: 'app-faq-page',
-  imports: [FormHoneypot, FormStatus],
+  imports: [FormHoneypot, FormStatus, NgTemplateOutlet],
   templateUrl: './faq-page.html',
   styleUrl: './faq-page.scss',
 })
@@ -204,6 +178,7 @@ export class FaqPage {
   private readonly analytics = inject(OmayaAnalytics);
 
   protected readonly content = FAQ_PAGE;
+  protected readonly faqTextSegments = faqTextSegments;
   protected readonly openFaqId = signal<string | null>(null);
   protected readonly submitStatus = signal<'idle' | 'sending' | 'sent' | 'error'>('idle');
   protected readonly submitMessage = signal('');
