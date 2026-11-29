@@ -1,4 +1,4 @@
-import { DatePipe, NgClass } from '@angular/common';
+import { DatePipe, NgClass, NgTemplateOutlet } from '@angular/common';
 import {
   Component,
   ElementRef,
@@ -47,11 +47,17 @@ import {
   TourItineraryDay,
   findTourBySlug,
 } from '../../shared/content/tour-content';
+import { faqTextSegments } from '../../shared/content/faq-text';
 
 import { findTourRoute } from '../../shared/content/tour-routes';
 import { TourMap } from './tour-map/tour-map';
 
 type TourTab = 'information' | 'tour-plan' | 'map' | 'gallery' | 'faq';
+
+interface DepartureLabel {
+  text: string;
+  guaranteed: boolean;
+}
 
 interface TourTabDefinition {
   id: TourTab;
@@ -87,6 +93,7 @@ const FITNESS_LEVEL_KEYS: Readonly<Record<string, `tourDetail.${string}`>> = {
   imports: [
     DatePipe,
     NgClass,
+    NgTemplateOutlet,
     MatIconModule,
     RouterLink,
     FormStatus,
@@ -99,7 +106,7 @@ const FITNESS_LEVEL_KEYS: Readonly<Record<string, `tourDetail.${string}`>> = {
     TourMap,
   ],
   templateUrl: './tour-detail.html',
-  styleUrl: './tour-detail.scss',
+  styleUrls: ['./tour-detail.scss', './tour-detail-dates.scss'],
 })
 export class TourDetail {
   private readonly route = inject(ActivatedRoute);
@@ -326,28 +333,38 @@ export class TourDetail {
 
     return guaranteed.length ? 'Guaranteed departure' : '';
   });
-  /** Departure date to its combined note, so the template does no work per row. */
-  protected readonly departureNotes = computed<ReadonlyMap<string, string>>(() => {
-    const tour = this.tour();
+  /**
+   * Departure date to its labels, so the template does no work per row. Kept as separate items:
+   * Omaya shows each as its own pill, Amelia joins them back into one bracketed note.
+   */
+  protected readonly departureNotes = computed<ReadonlyMap<string, readonly DepartureLabel[]>>(
+    () => {
+      const tour = this.tour();
 
-    if (!tour) {
-      return new Map();
-    }
+      if (!tour) {
+        return new Map();
+      }
 
-    return new Map(
-      tour.departures
-        .map((departure) => this.departureDate(departure))
-        .map((date) => [
-          date,
-          [
-            tour.departureNotes?.[date],
-            tour.guaranteedDepartures?.includes(date) ? 'Guaranteed' : '',
-          ]
-            .filter(Boolean)
-            .join(' · '),
-        ]),
-    );
-  });
+      return new Map(
+        tour.departures
+          .map((departure) => this.departureDate(departure))
+          .map((date) => {
+            const note = tour.departureNotes?.[date];
+            const labels: DepartureLabel[] = [];
+
+            if (note) {
+              labels.push({ text: note, guaranteed: false });
+            }
+
+            if (tour.guaranteedDepartures?.includes(date)) {
+              labels.push({ text: 'Guaranteed', guaranteed: true });
+            }
+
+            return [date, labels];
+          }),
+      );
+    },
+  );
   protected readonly contentClasses = computed(() => ({
     'tour-detail__content--gallery': this.activeTab() === 'gallery',
   }));
@@ -654,9 +671,16 @@ export class TourDetail {
     return typeof departure === 'string' ? undefined : departure.ageGroupLabel;
   }
 
+  /** Amelia's bracketed note: the labels joined back into one string, as before the pills. */
+  protected joinDepartureLabels(labels: readonly DepartureLabel[]): string {
+    return labels.map((label) => label.text).join(' · ');
+  }
+
   protected isExternalLink(link: string): boolean {
     return /^https?:\/\//.test(link);
   }
+
+  protected readonly faqTextSegments = faqTextSegments;
 
   protected faqAnswerId(item: TourFaqItem, index: number): string {
     return `${item.question.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${index}`;

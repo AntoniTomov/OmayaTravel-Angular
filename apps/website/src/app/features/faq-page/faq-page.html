@@ -17,24 +17,36 @@
           <details [open]="openFaqId() === item.id" (toggle)="toggleFaq(item.id, $event)">
             <summary>{{ item.question }}</summary>
             @for (paragraph of item.answer; track paragraph) {
-              <p>{{ paragraph }}</p>
+              <p>
+                <ng-container *ngTemplateOutlet="faqText; context: { $implicit: paragraph }" />
+              </p>
             }
-            @if (item.rules) {
-              <div class="faq-page__rules">
-                @for (rule of item.rules; track rule.period) {
-                  <article>
-                    <strong>{{ rule.period }}</strong>
-                    <span>{{ rule.policy }}</span>
-                  </article>
+            @if (item.bullets?.length) {
+              <ul>
+                @for (bullet of item.bullets; track bullet) {
+                  <li>
+                    <ng-container *ngTemplateOutlet="faqText; context: { $implicit: bullet }" />
+                  </li>
                 }
-              </div>
+              </ul>
             }
-            @for (note of item.notes ?? []; track note) {
-              <p>{{ note }}</p>
+            @for (paragraph of item.afterBullets ?? []; track paragraph) {
+              <p>
+                <ng-container *ngTemplateOutlet="faqText; context: { $implicit: paragraph }" />
+              </p>
             }
           </details>
         }
       </div>
+      <ng-template #faqText let-text>
+        @for (segment of faqTextSegments(text); track $index) {
+          @if (segment.bold) {
+            <strong>{{ segment.text }}</strong>
+          } @else {
+            <ng-container>{{ segment.text }}</ng-container>
+          }
+        }
+      </ng-template>
     </div>
 
     <aside class="faq-page__side" aria-label="Experience Bulgaria banner">

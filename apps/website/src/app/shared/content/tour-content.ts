@@ -66,6 +66,8 @@ export interface TourFaqItem {
   answer: readonly string[];
   /** Rendered as a list after the paragraphs, for answers that are a packing list or similar. */
   bullets?: readonly string[];
+  /** Paragraphs rendered after the list, for answers that carry on once the list ends. */
+  afterBullets?: readonly string[];
 }
 
 export interface TourDetailContent {
@@ -274,7 +276,7 @@ export const ALGERIA_DESERT_EXPEDITION_TADRART_ROUGE: TourDetailContent = {
     max: 12,
   },
   departures: ['2027-02-24', '2027-10-28'],
-  departureNotes: { '2027-02-24': 'All ages departure' },
+  departureNotes: { '2027-02-24': 'All ages' },
   guaranteedDepartures: ['2027-02-24'],
   heroImage: {
     src: `${ALGERIA_ASSET_BASE}/gallery/gallery-image-5.webp`,
