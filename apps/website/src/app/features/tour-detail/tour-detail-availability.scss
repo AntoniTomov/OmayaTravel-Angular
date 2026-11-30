@@ -1,0 +1,172 @@
+@use '../../../styles/tokens' as tokens;
+
+// Omaya's "Dates & availability" section. Deliberately not on the Included / Not included grid:
+// it spans the full width, with a main-size heading, a short gold rule and column headings, so it
+// reads as its own block. Still no boxes, fills or rounded corners — rows divided by hairlines.
+// Its own stylesheet because tour-detail.scss is at its budget.
+//
+// Small text colours are chosen for 4.5:1 or better on white: the brand gold (#f7b500) is only
+// 1.8:1, so gold text uses --omaya-color-accent-text instead.
+
+// Short gold rule under the heading. Decorative, so the gold's low contrast does not matter.
+.tour-detail__availability h2::after {
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-top: 0.9rem;
+  background: var(--omaya-color-accent);
+  content: '';
+}
+
+// The table owns the columns; the heading row, the list and each row inherit them (subgrid), so
+// places left and Enquire line up down the list and a full row's "Full" stays in its column.
+.tour-detail__availability-table {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  column-gap: 2.5rem;
+}
+
+.tour-detail__availability-head,
+.tour-detail__availability-list,
+.tour-detail__availability-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.tour-detail__availability-head {
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--omaya-color-heading);
+  color: var(--omaya-color-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.tour-detail__availability-head span:last-child {
+  grid-column: 2 / -1;
+}
+
+.tour-detail__availability-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tour-detail__availability-row {
+  grid-template-areas: 'dates places enquire';
+  align-items: center;
+  padding: 1.1rem 0;
+}
+
+// Dividers between rows only; the section's own bottom border closes the block.
+.tour-detail__availability-row + .tour-detail__availability-row {
+  border-top: 1px solid var(--omaya-color-border-light);
+}
+
+.tour-detail__availability-when {
+  grid-area: dates;
+  min-width: 0;
+}
+
+.tour-detail__availability-dates {
+  display: block;
+  color: var(--omaya-color-heading);
+  font-family: var(--omaya-font-heading-family);
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.tour-detail__availability-labels {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.tour-detail__availability-labels span,
+.tour-detail__availability-places,
+.tour-detail__availability-enquire {
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.tour-detail__availability-note,
+.tour-detail__availability-places {
+  color: var(--omaya-color-body);
+}
+
+.tour-detail__availability-places {
+  grid-area: places;
+  white-space: nowrap;
+}
+
+// After the grey above, so "Only 3 places left" wins it.
+.tour-detail__availability-guaranteed,
+.tour-detail__availability-places--few {
+  color: var(--omaya-color-accent-text);
+}
+
+// A full row greys its dates and "Full"; it never carries the --few class.
+.tour-detail__availability-row--full .tour-detail__availability-dates,
+.tour-detail__availability-row--full .tour-detail__availability-places {
+  color: var(--omaya-color-muted);
+}
+
+.tour-detail__availability-enquire {
+  grid-area: enquire;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--omaya-color-dark);
+  font-family: inherit;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tour-detail__availability-enquire span {
+  color: var(--omaya-color-accent);
+}
+
+.tour-detail__availability-enquire:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tour-detail__availability-enquire:focus-visible {
+  outline: tokens.$omaya-border-focus;
+  outline-offset: 2px;
+}
+
+// Phones: the dates take the first line, places left and Enquire share the second.
+// The column headings make no sense once a row stacks, so they go; the dark rule they carried
+// moves to the top of the list.
+@media (max-width: 48rem) {
+  .tour-detail__availability-table,
+  .tour-detail__availability-list {
+    display: block;
+  }
+
+  .tour-detail__availability-head {
+    display: none;
+  }
+
+  .tour-detail__availability-list {
+    border-top: 1px solid var(--omaya-color-heading);
+  }
+
+  .tour-detail__availability-row {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'dates dates'
+      'places enquire';
+    row-gap: 0.4rem;
+    padding: 0.85rem 0;
+  }
+}

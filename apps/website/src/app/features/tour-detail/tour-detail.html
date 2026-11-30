@@ -235,6 +235,66 @@
             </ul>
           </section>
 
+          @if (availabilityRows().length) {
+            <section
+              class="tour-detail__section tour-detail__availability"
+              aria-labelledby="tour-availability-heading"
+            >
+              <h2 id="tour-availability-heading">
+                {{ i18n.t('tourDetail.availabilityTitle') }}
+              </h2>
+              <div class="tour-detail__availability-table">
+                <!-- Visual column headings; each row's Enquire label already names its dates. -->
+                <div class="tour-detail__availability-head" aria-hidden="true">
+                  <span>{{ i18n.t('tourDetail.availabilityDeparture') }}</span>
+                  <span>{{ i18n.t('tourDetail.availabilityColumn') }}</span>
+                </div>
+                <ul class="tour-detail__availability-list">
+                  @for (row of availabilityRows(); track row.window.iso) {
+                    <li
+                      class="tour-detail__availability-row"
+                      [class.tour-detail__availability-row--full]="row.places.kind === 'full'"
+                    >
+                      <div class="tour-detail__availability-when">
+                        <span class="tour-detail__availability-dates">{{ row.dates }}</span>
+                        @if (row.guaranteed || row.note) {
+                          <span class="tour-detail__availability-labels">
+                            @if (row.guaranteed) {
+                              <span class="tour-detail__availability-guaranteed">{{
+                                i18n.t('tourDetail.availabilityGuaranteed')
+                              }}</span>
+                            }
+                            @if (row.note) {
+                              <span class="tour-detail__availability-note">{{ row.note }}</span>
+                            }
+                          </span>
+                        }
+                      </div>
+                      <span
+                        class="tour-detail__availability-places"
+                        [class.tour-detail__availability-places--few]="
+                          row.places.kind === 'few' || row.places.kind === 'one'
+                        "
+                        >{{ row.placesLabel }}</span
+                      >
+                      @if (row.places.kind !== 'full') {
+                        <button
+                          type="button"
+                          class="tour-detail__availability-enquire"
+                          [attr.aria-label]="row.enquireLabel"
+                          (click)="enquireAboutDeparture(row.window)"
+                        >
+                          {{ i18n.t('tourDetail.availabilityEnquire') }}
+                          <span aria-hidden="true">→</span>
+                        </button>
+                      }
+                    </li>
+                  }
+                </ul>
+              </div>
+            </section>
+          }
+
           @if (relatedGuides().length) {
             <section
               class="tour-detail__section tour-detail__lists"
