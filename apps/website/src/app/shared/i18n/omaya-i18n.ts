@@ -163,6 +163,9 @@ const EN: TranslationDictionary = {
     availabilityFull: 'Full',
     availabilityEnquire: 'Enquire',
     availabilityEnquireAria: 'Enquire about {dates}',
+    // "Stories from {country}" rows (Omaya only).
+    storiesHead: 'Read before you go',
+    storiesRead: 'Read',
     priceUnitPrefix: '/ per',
     groupSize: 'Group size:',
     people: 'people',
