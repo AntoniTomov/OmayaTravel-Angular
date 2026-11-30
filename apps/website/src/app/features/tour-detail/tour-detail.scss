@@ -661,13 +661,13 @@
 
 .tour-detail__calendar-grid .tour-detail__calendar-day--period {
   color: tokens.$omaya-color-dark;
-  background: #f8dfb0;
+  background: var(--omaya-color-calendar-period);
 }
 
 .tour-detail__calendar-grid .tour-detail__calendar-day--start {
   border-color: var(--omaya-color-accent);
   color: tokens.$omaya-color-dark;
-  background: #edc06f;
+  background: var(--omaya-color-calendar-start);
   cursor: pointer;
 }
 

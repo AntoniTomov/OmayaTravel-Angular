@@ -82,6 +82,8 @@ interface AvailabilityRow {
   places: PlacesLeftStatus;
   placesLabel: string;
   enquireLabel: string;
+  /** Short month of the start date for the row's calendar tile, e.g. "Feb". */
+  tileMonth: string;
 }
 
 interface CalendarDay {
@@ -133,6 +135,44 @@ export class TourDetail {
     this.host.nativeElement
       .querySelector('.tour-detail__booking')
       ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /**
+   * The hero's "See dates & availability" link and the dates in the "Available dates" line.
+   * They are real `#` links for keyboards and crawlers; here they open the Information tab if
+   * another is showing, then scroll to the section, or to one departure's row and flash its tile.
+   */
+  protected scrollToAvailability(event: Event, iso?: string): void {
+    event.preventDefault();
+
+    const needsTab = this.activeTab() !== 'information';
+    const scroll = () => {
+      const target: HTMLElement | null = this.host.nativeElement.querySelector(
+        iso ? `#departure-${iso}` : '#dates-availability',
+      );
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      target?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+
+      if (iso && target) {
+        clearTimeout(this.flashTimer);
+        this.flashedDeparture.set(iso);
+        this.flashTimer = setTimeout(() => this.flashedDeparture.set(null), 1200);
+      }
+    };
+
+    if (needsTab) {
+      this.activeTab.set('information');
+      // Let the Information tab render before looking for the section in it.
+      setTimeout(scroll);
+    } else {
+      scroll();
+    }
+
+    this.analytics.trackEvent('view_tour_section', {
+      tour_slug: this.tour()?.slug ?? '(unknown)',
+      section: 'dates_availability_jump',
+    });
   }
 
   private readonly descriptionSegmentCache = new WeakMap<
@@ -402,9 +442,17 @@ export class TourDetail {
           places,
           placesLabel: this.placesLeftLabel(places),
           enquireLabel: this.i18n.t('tourDetail.availabilityEnquireAria').replace('{dates}', dates),
+          tileMonth: window.start.toLocaleDateString(this.dateLocale(), { month: 'short' }),
         };
       });
   });
+  /** Departures that have a row, so the "Available dates" line links only to rows that exist. */
+  protected readonly availabilityRowIsos = computed(
+    () => new Set(this.availabilityRows().map((row) => row.window.iso)),
+  );
+  /** The departure whose tile briefly shows the calendar's selected gold after a jump to it. */
+  protected readonly flashedDeparture = signal<string | null>(null);
+  private flashTimer: ReturnType<typeof setTimeout> | undefined;
   protected readonly contentClasses = computed(() => ({
     'tour-detail__content--gallery': this.activeTab() === 'gallery',
   }));

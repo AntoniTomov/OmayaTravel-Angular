@@ -1,4 +1,5 @@
-// Omaya's available-dates block: the date pills, the refund reassurance line and the phone layout.
+// Omaya's available-dates block: the date pills, the refund reassurance line, the links down to
+// "Dates & availability" (hero and dates line), the fixed-header scroll offsets and the phone layout.
 //
 // A second stylesheet rather than more rules in tour-detail.scss, which already sits at its 16 kB
 // component budget. It loads after tour-detail.scss, so the rules here win ties against it.
@@ -38,6 +39,52 @@
   font-weight: 700;
 }
 
+// Hero link down to "Dates & availability": small white capitals like the hero facts, a text
+// link rather than a button. Outline in white, which shows on any photograph.
+.tour-detail__hero-jump {
+  position: relative;
+  z-index: 1;
+  margin-top: 1.1rem;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.tour-detail__hero-jump span {
+  color: var(--omaya-color-accent);
+}
+
+.tour-detail__hero-jump:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.tour-detail__hero-jump:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+// Each date in the "Available dates" line links to its row; it keeps the line's colour.
+.tour-detail__date-jump {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tour-detail__date-jump:hover {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+// The page header is fixed (97px desktop, 62px phones), so jump targets stop below it.
+#dates-availability,
+.tour-detail__availability-row,
+.tour-detail__booking {
+  scroll-margin-top: 7rem;
+}
+
 @media (max-width: 37.5rem) {
   .tour-detail__fact--dates > span {
     flex-basis: 100%;
@@ -47,5 +94,13 @@
   // Doubled class to match the `:not(:last-child)` separator rule in tour-detail.scss.
   .tour-detail__fact.tour-detail__fact--dates > span::after {
     content: none;
+  }
+}
+
+@media (max-width: 48rem) {
+  #dates-availability,
+  .tour-detail__availability-row,
+  .tour-detail__booking {
+    scroll-margin-top: 5rem;
   }
 }
