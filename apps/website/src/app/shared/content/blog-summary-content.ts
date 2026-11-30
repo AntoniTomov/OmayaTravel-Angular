@@ -6,6 +6,8 @@ export interface BlogPostSummary {
   title: string;
   date: string;
   image: BlogSectionImage;
+  /** One-line summary for the tour page's story rows; see `BlogPostContent.teaser`. */
+  teaser?: string;
 }
 export const BLOG_POST_SUMMARIES: readonly BlogPostSummary[] = BLOG_ARTICLE_METADATA;
 

@@ -235,20 +235,110 @@
             </ul>
           </section>
 
-          @if (relatedGuides().length) {
+          @if (availabilityRows().length) {
             <section
-              class="tour-detail__section tour-detail__lists"
-              aria-labelledby="tour-guides-heading"
+              class="tour-detail__section tour-detail__rows"
+              aria-labelledby="tour-availability-heading"
             >
-              <h2 id="tour-guides-heading">Stories from {{ tour.destination.country }}</h2>
-              <ul>
-                @for (guide of relatedGuides(); track guide.slug) {
-                  <li>
-                    <a [routerLink]="'/' + guide.slug + '/'">{{ guide.title }}</a>
-                  </li>
-                }
-              </ul>
+              <h2 id="tour-availability-heading">
+                {{ i18n.t('tourDetail.availabilityTitle') }}
+              </h2>
+              <div class="tour-detail__availability-table">
+                <!-- Visual column headings; each row's Enquire label already names its dates. -->
+                <div class="tour-detail__rows-head" aria-hidden="true">
+                  <span>{{ i18n.t('tourDetail.availabilityDeparture') }}</span>
+                  <span>{{ i18n.t('tourDetail.availabilityColumn') }}</span>
+                </div>
+                <ul class="tour-detail__rows-list">
+                  @for (row of availabilityRows(); track row.window.iso) {
+                    <li
+                      class="tour-detail__rows-row tour-detail__availability-row"
+                      [class.tour-detail__availability-row--full]="row.places.kind === 'full'"
+                    >
+                      <div class="tour-detail__availability-when">
+                        <span class="tour-detail__rows-title">{{ row.dates }}</span>
+                        @if (row.guaranteed || row.note) {
+                          <span class="tour-detail__availability-labels tour-detail__rows-caps">
+                            @if (row.guaranteed) {
+                              <span class="tour-detail__availability-guaranteed">{{
+                                i18n.t('tourDetail.availabilityGuaranteed')
+                              }}</span>
+                            }
+                            @if (row.note) {
+                              <span class="tour-detail__availability-note">{{ row.note }}</span>
+                            }
+                          </span>
+                        }
+                      </div>
+                      <span
+                        class="tour-detail__availability-places tour-detail__rows-caps"
+                        [class.tour-detail__availability-places--few]="
+                          row.places.kind === 'few' || row.places.kind === 'one'
+                        "
+                        >{{ row.placesLabel }}</span
+                      >
+                      @if (row.places.kind !== 'full') {
+                        <button
+                          type="button"
+                          class="tour-detail__availability-enquire tour-detail__rows-caps tour-detail__rows-action"
+                          [attr.aria-label]="row.enquireLabel"
+                          (click)="enquireAboutDeparture(row.window)"
+                        >
+                          {{ i18n.t('tourDetail.availabilityEnquire') }}
+                          <span aria-hidden="true">→</span>
+                        </button>
+                      }
+                    </li>
+                  }
+                </ul>
+              </div>
             </section>
+          }
+
+          @if (relatedGuides().length) {
+            @if (isOmaya()) {
+              <!--
+                One real link per guide, wrapping its title, summary and "Read", so the anchor text
+                is the title and the href is in the server HTML. The summary is cut by CSS only.
+              -->
+              <section
+                class="tour-detail__section tour-detail__rows"
+                aria-labelledby="tour-guides-heading"
+              >
+                <h2 id="tour-guides-heading">Stories from {{ tour.destination.country }}</h2>
+                <p class="tour-detail__rows-head">{{ i18n.t('tourDetail.storiesHead') }}</p>
+                <ul class="tour-detail__rows-list">
+                  @for (guide of relatedGuides(); track guide.slug) {
+                    <li class="tour-detail__rows-row">
+                      <a class="tour-detail__story" [routerLink]="'/' + guide.slug + '/'">
+                        <h3 class="tour-detail__rows-title">{{ guide.title }}</h3>
+                        @if (guide.teaser) {
+                          <p class="tour-detail__story-teaser">{{ guide.teaser }}</p>
+                        }
+                        <span class="tour-detail__rows-caps tour-detail__rows-action"
+                          >{{ i18n.t('tourDetail.storiesRead') }}
+                          <span aria-hidden="true">→</span></span
+                        >
+                      </a>
+                    </li>
+                  }
+                </ul>
+              </section>
+            } @else {
+              <section
+                class="tour-detail__section tour-detail__lists"
+                aria-labelledby="tour-guides-heading"
+              >
+                <h2 id="tour-guides-heading">Stories from {{ tour.destination.country }}</h2>
+                <ul>
+                  @for (guide of relatedGuides(); track guide.slug) {
+                    <li>
+                      <a [routerLink]="'/' + guide.slug + '/'">{{ guide.title }}</a>
+                    </li>
+                  }
+                </ul>
+              </section>
+            }
           }
 
           <section class="tour-detail__section">

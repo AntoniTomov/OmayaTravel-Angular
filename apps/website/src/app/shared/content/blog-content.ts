@@ -81,6 +81,8 @@ export interface BlogPostContent {
   category: string;
   comments: number;
   excerpt: string;
+  /** One line, ~80 characters at most, under the post's title in a tour page's story rows. */
+  teaser?: string;
   preview: string;
   /** Text for the post's card on the blog list, when it should differ from the article's opening `preview`. */
   listPreview?: string;
