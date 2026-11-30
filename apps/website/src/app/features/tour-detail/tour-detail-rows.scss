@@ -111,6 +111,26 @@
   align-items: center;
 }
 
+// Booking calendar day colours, kept here beside the tiles below so the two always share golds.
+// Moved out of tour-detail.scss, which sits at its 16 kB budget. Order matters: selected must
+// come after start so a chosen start date shows the accent.
+.tour-detail__calendar-grid .tour-detail__calendar-day--period {
+  color: tokens.$omaya-color-dark;
+  background: var(--omaya-color-calendar-period);
+}
+
+.tour-detail__calendar-grid .tour-detail__calendar-day--start {
+  border-color: var(--omaya-color-accent);
+  color: tokens.$omaya-color-dark;
+  background: var(--omaya-color-calendar-start);
+  cursor: pointer;
+}
+
+.tour-detail__calendar-grid .tour-detail__calendar-day--selected {
+  color: tokens.$omaya-color-white;
+  background: var(--omaya-color-accent);
+}
+
 // Calendar tile: start month and day, in the booking calendar's golds. Square, no border.
 .tour-detail__availability-tile {
   display: flex;

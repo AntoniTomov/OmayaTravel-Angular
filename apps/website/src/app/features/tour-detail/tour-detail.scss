@@ -659,22 +659,7 @@
   cursor: not-allowed;
 }
 
-.tour-detail__calendar-grid .tour-detail__calendar-day--period {
-  color: tokens.$omaya-color-dark;
-  background: var(--omaya-color-calendar-period);
-}
-
-.tour-detail__calendar-grid .tour-detail__calendar-day--start {
-  border-color: var(--omaya-color-accent);
-  color: tokens.$omaya-color-dark;
-  background: var(--omaya-color-calendar-start);
-  cursor: pointer;
-}
-
-.tour-detail__calendar-grid .tour-detail__calendar-day--selected {
-  color: tokens.$omaya-color-white;
-  background: var(--omaya-color-accent);
-}
+// Trip, start and selected day colours live in tour-detail-rows.scss, beside the tiles that share them.
 
 .tour-detail__calendar-grid button:disabled {
   cursor: not-allowed;
