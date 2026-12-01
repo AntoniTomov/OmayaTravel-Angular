@@ -1,0 +1,50 @@
+/**
+ * Pure helpers for Omaya's "Dates & availability" section on tour pages, kept out of the
+ * component so they can be tested without rendering it.
+ */
+
+/** What a departure row shows in its middle column. `many` is the default, "5+ places left". */
+export type PlacesLeftStatus =
+  { kind: 'many' } | { kind: 'few'; count: 2 | 3 | 4 } | { kind: 'one' } | { kind: 'full' };
+
+/**
+ * Reads one departure's `placesLeft` entry. Anything that is not one of the stored values —
+ * a missing key, a typo, a number out of range — falls back to the default.
+ */
+export function placesLeftStatus(value: unknown): PlacesLeftStatus {
+  switch (value) {
+    case 'full':
+      return { kind: 'full' };
+    case 1:
+      return { kind: 'one' };
+    case 2:
+    case 3:
+    case 4:
+      return { kind: 'few', count: value };
+    default:
+      return { kind: 'many' };
+  }
+}
+
+/**
+ * A departure's dates as one range with a spaced en dash, naming the month and year only once
+ * where they repeat:
+ *
+ * - same month:  10 – 18 September 2027
+ * - same year:   24 February – 4 March 2027
+ * - across years: 28 December 2027 – 5 January 2028
+ */
+export function formatDateRange(start: Date, end: Date, locale: string): string {
+  const full = (date: Date) =>
+    date.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
+
+  if (start.getFullYear() !== end.getFullYear()) {
+    return `${full(start)} – ${full(end)}`;
+  }
+
+  if (start.getMonth() !== end.getMonth()) {
+    return `${start.toLocaleDateString(locale, { day: 'numeric', month: 'long' })} – ${full(end)}`;
+  }
+
+  return `${start.toLocaleDateString(locale, { day: 'numeric' })} – ${full(end)}`;
+}

@@ -108,6 +108,14 @@ export interface TourDetailContent {
    * Note this is not the same as availability — it says the trip runs, not that places remain.
    */
   guaranteedDepartures?: readonly string[];
+  /**
+   * Places left per departure (ISO date -> value), shown in "Dates & availability".
+   * Store only what is displayed, never the number of bookings: this file ships in
+   * the public JavaScript, so anyone can read it. Not listed = "5+ places left".
+   *
+   * Paid deposits 0-7: no key. 8 / 9 / 10 / 11: 4 / 3 / 2 / 1. 12: 'full'.
+   */
+  placesLeft?: Readonly<Record<string, 1 | 2 | 3 | 4 | 'full'>>;
   heroImage: TourImage;
   /** Photo for tour cards on destination pages, when the wide hero crops badly into a card. */
   cardImage?: TourImage;
@@ -278,6 +286,7 @@ export const ALGERIA_DESERT_EXPEDITION_TADRART_ROUGE: TourDetailContent = {
   departures: ['2027-02-24', '2027-10-28'],
   departureNotes: { '2027-02-24': 'All ages' },
   guaranteedDepartures: ['2027-02-24'],
+  placesLeft: { '2027-02-24': 4 },
   heroImage: {
     src: `${ALGERIA_ASSET_BASE}/gallery/gallery-image-5.webp`,
     source:

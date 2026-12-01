@@ -7,6 +7,7 @@ export type BlogArticleMetadata = Omit<BlogPostContent, 'sections' | 'sources'>;
 export const BLOG_ARTICLE_METADATA: readonly BlogArticleMetadata[] = [
   {
     slug: 'best-time-to-visit-kyrgyzstan',
+    teaser: 'When the passes and yurt camps open, and how many days you need',
     title: 'Best Time to Visit Kyrgyzstan, and How Many Days You Need',
     seoTitle: 'Best Time to Visit Kyrgyzstan & How Many Days You Need',
     publishedAt: '2026-11-20',
@@ -65,6 +66,7 @@ export const BLOG_ARTICLE_METADATA: readonly BlogArticleMetadata[] = [
   },
   {
     slug: 'morocco-casablanca-marrakech-route-guide',
+    teaser: 'The 12-day route via Chefchaouen, Fes and the Merzouga dunes',
     title: 'Twelve Days in Morocco: From Casablanca to Marrakech',
     date: 'September 8, 2026',
     image: {
@@ -81,6 +83,7 @@ export const BLOG_ARTICLE_METADATA: readonly BlogArticleMetadata[] = [
   },
   {
     slug: 'women-only-kyrgyzstan-what-to-expect',
+    teaser: 'Safety, what to wear, and how the women-only journey works',
     title: 'Kyrgyzstan for Women Travellers: What to Expect',
     date: 'September 8, 2026',
     image: {
@@ -102,6 +105,7 @@ export const BLOG_ARTICLE_METADATA: readonly BlogArticleMetadata[] = [
   },
   {
     slug: 'song-kul-yurt-stay-packing-guide',
+    teaser: 'A packing checklist for nights in a Song Kul yurt camp',
     title: 'Packing for a Song Kul Yurt Stay',
     date: 'September 8, 2026',
     image: {
@@ -118,6 +122,7 @@ export const BLOG_ARTICLE_METADATA: readonly BlogArticleMetadata[] = [
   },
   {
     slug: 'bulgaria-classic-women-only-tour-comparison',
+    teaser: 'The classic and women-only routes side by side, both from Sofia',
     title: 'Eight Days in Bulgaria: Classic or Women-only?',
     date: 'September 8, 2026',
     image: {
@@ -134,6 +139,7 @@ export const BLOG_ARTICLE_METADATA: readonly BlogArticleMetadata[] = [
   },
   {
     slug: 'dharavi-mumbai-guide',
+    teaser: 'Its history, the workshops, and how to visit respectfully',
     title: 'Dharavi, Mumbai: History, Workshops and How to Visit Respectfully',
     seoTitle: 'Dharavi, Mumbai: History, Workshops & How to Visit',
     publishedAt: '2026-10-12',
@@ -155,6 +161,7 @@ export const BLOG_ARTICLE_METADATA: readonly BlogArticleMetadata[] = [
   },
   {
     slug: 'cape-town-to-windhoek-namibia-guide',
+    teaser: 'Red dunes, a giant canyon, and what to pack for 12 days on the road',
     title: 'Cape Town to Windhoek: What 12 Days Through Namibia Are Really Like',
     seoTitle: 'Cape Town to Windhoek: A Namibia Road Trip Guide',
     publishedAt: '2026-10-21',
@@ -176,6 +183,7 @@ export const BLOG_ARTICLE_METADATA: readonly BlogArticleMetadata[] = [
   },
   {
     slug: 'women-only-tour-namibia-what-to-expect',
+    teaser: 'Who travels, how rooming works, and your female guide',
     title: 'Women-Only Tour of Namibia: What to Expect',
     seoTitle: 'Women-Only Tour of Namibia: What to Expect on a 12-Day Small-Group Trip (2027)',
     publishedAt: '2026-10-20',
@@ -238,6 +246,7 @@ export const BLOG_ARTICLE_METADATA: readonly BlogArticleMetadata[] = [
   },
   {
     slug: 'solo-group-tour-morocco',
+    teaser: "Your own room, who's in the group, arrival and free time",
     title: 'Solo Group Tour of Morocco: What to Check Before You Book',
     seoTitle: 'Solo Group Tour of Morocco: What to Check Before You Book (2027)',
     publishedAt: '2026-11-06',
@@ -285,6 +294,7 @@ export const BLOG_ARTICLE_METADATA: readonly BlogArticleMetadata[] = [
   },
   {
     slug: 'how-to-choose-small-group-sahara-tour-algeria',
+    teaser: 'Licences, visas, Djanet flights, Tuareg guides and guaranteed dates',
     title: 'How to Choose the Best Small-Group Tour in Algeria’s Sahara',
     seoTitle: 'Best Small-Group Tour in Algeria? How to Choose (2027)',
     publishedAt: '2026-11-03',
@@ -341,6 +351,7 @@ export const BLOG_ARTICLE_METADATA: readonly BlogArticleMetadata[] = [
   },
   {
     slug: 'tassili-najjer-national-park-algeria-guide',
+    teaser: 'Rock art, red dunes, weather and desert camping',
     title: 'Tassili n’Ajjer National Park: A Guide to Algeria’s Breathtaking Sahara Wilderness',
     publishedAt: '2026-07-25',
     modifiedAt: '2026-09-08',
@@ -370,6 +381,7 @@ export const BLOG_ARTICLE_METADATA: readonly BlogArticleMetadata[] = [
   },
   {
     slug: 'the-complete-visitor-guide-to-rila-monastery',
+    teaser: 'History, opening times, dress code and getting there from Sofia',
     title: 'The Complete Visitor Guide to the Rila Monastery in Bulgaria',
     publishedAt: '2026-04-16',
     modifiedAt: '2026-09-08',
@@ -395,6 +407,7 @@ export const BLOG_ARTICLE_METADATA: readonly BlogArticleMetadata[] = [
   },
   {
     slug: '10-unmissable-places-to-visit-on-your-bulgaria-trip',
+    teaser: 'Ten places chosen by local guides, from mountain villages to the Black Sea',
     title: '10 Unmissable Places to Visit on Your Bulgaria Trip (Chosen by Local Guides)',
     publishedAt: '2026-04-01',
     date: 'April 1, 2026',
@@ -419,6 +432,7 @@ export const BLOG_ARTICLE_METADATA: readonly BlogArticleMetadata[] = [
   },
   {
     slug: 'how-to-visit-song-kul-lake-in-kyrgyzstan',
+    teaser: 'Best season, getting there, yurt camps and what conditions are like',
     title: 'Song Kul: What You Need to Know About Kyrgyzstan’s Most Untamed Alpine Lake',
     publishedAt: '2026-02-26',
     modifiedAt: '2026-09-08',

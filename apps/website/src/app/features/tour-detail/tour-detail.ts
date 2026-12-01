@@ -51,6 +51,7 @@ import { faqTextSegments } from '../../shared/content/faq-text';
 
 import { findTourRoute } from '../../shared/content/tour-routes';
 import { TourMap } from './tour-map/tour-map';
+import { PlacesLeftStatus, formatDateRange, placesLeftStatus } from './departure-availability';
 
 type TourTab = 'information' | 'tour-plan' | 'map' | 'gallery' | 'faq';
 
@@ -70,6 +71,19 @@ interface TourDepartureWindow {
   end: Date;
   iso: string;
   tourTitle: string;
+}
+
+/** One row of Omaya's "Dates & availability" section. */
+interface AvailabilityRow {
+  window: TourDepartureWindow;
+  dates: string;
+  guaranteed: boolean;
+  note: string | undefined;
+  places: PlacesLeftStatus;
+  placesLabel: string;
+  enquireLabel: string;
+  /** Short month of the start date for the row's calendar tile, e.g. "Feb". */
+  tileMonth: string;
 }
 
 interface CalendarDay {
@@ -106,7 +120,7 @@ const FITNESS_LEVEL_KEYS: Readonly<Record<string, `tourDetail.${string}`>> = {
     TourMap,
   ],
   templateUrl: './tour-detail.html',
-  styleUrls: ['./tour-detail.scss', './tour-detail-dates.scss'],
+  styleUrls: ['./tour-detail.scss', './tour-detail-dates.scss', './tour-detail-rows.scss'],
 })
 export class TourDetail {
   private readonly route = inject(ActivatedRoute);
@@ -121,6 +135,44 @@ export class TourDetail {
     this.host.nativeElement
       .querySelector('.tour-detail__booking')
       ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /**
+   * The hero's "See dates & availability" link and the dates in the "Available dates" line.
+   * They are real `#` links for keyboards and crawlers; here they open the Information tab if
+   * another is showing, then scroll to the section, or to one departure's row and flash its tile.
+   */
+  protected scrollToAvailability(event: Event, iso?: string): void {
+    event.preventDefault();
+
+    const needsTab = this.activeTab() !== 'information';
+    const scroll = () => {
+      const target: HTMLElement | null = this.host.nativeElement.querySelector(
+        iso ? `#departure-${iso}` : '#dates-availability',
+      );
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      target?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+
+      if (iso && target) {
+        clearTimeout(this.flashTimer);
+        this.flashedDeparture.set(iso);
+        this.flashTimer = setTimeout(() => this.flashedDeparture.set(null), 1200);
+      }
+    };
+
+    if (needsTab) {
+      this.activeTab.set('information');
+      // Let the Information tab render before looking for the section in it.
+      setTimeout(scroll);
+    } else {
+      scroll();
+    }
+
+    this.analytics.trackEvent('view_tour_section', {
+      tour_slug: this.tour()?.slug ?? '(unknown)',
+      section: 'dates_availability_jump',
+    });
   }
 
   private readonly descriptionSegmentCache = new WeakMap<
@@ -365,6 +417,42 @@ export class TourDetail {
       );
     },
   );
+  /**
+   * Omaya's "Dates & availability" rows: upcoming departures only, in date order, each with the
+   * places left rather than the number booked. Empty on Amelia, which keeps its page as it was.
+   */
+  protected readonly availabilityRows = computed<readonly AvailabilityRow[]>(() => {
+    const tour = this.tour();
+
+    if (!tour || !this.isOmaya()) {
+      return [];
+    }
+
+    return this.tourDepartureWindows()
+      .filter((window) => window.iso >= this.todayIso)
+      .map((window) => {
+        const dates = formatDateRange(window.start, window.end, this.dateLocale());
+        const places = placesLeftStatus(tour.placesLeft?.[window.iso]);
+
+        return {
+          window,
+          dates,
+          guaranteed: Boolean(tour.guaranteedDepartures?.includes(window.iso)),
+          note: tour.departureNotes?.[window.iso],
+          places,
+          placesLabel: this.placesLeftLabel(places),
+          enquireLabel: this.i18n.t('tourDetail.availabilityEnquireAria').replace('{dates}', dates),
+          tileMonth: window.start.toLocaleDateString(this.dateLocale(), { month: 'short' }),
+        };
+      });
+  });
+  /** Departures that have a row, so the "Available dates" line links only to rows that exist. */
+  protected readonly availabilityRowIsos = computed(
+    () => new Set(this.availabilityRows().map((row) => row.window.iso)),
+  );
+  /** The departure whose tile briefly shows the calendar's selected gold after a jump to it. */
+  protected readonly flashedDeparture = signal<string | null>(null);
+  private flashTimer: ReturnType<typeof setTimeout> | undefined;
   protected readonly contentClasses = computed(() => ({
     'tour-detail__content--gallery': this.activeTab() === 'gallery',
   }));
@@ -485,6 +573,28 @@ export class TourDetail {
 
     this.selectedBookingDate.set(iso);
     this.isBookingCalendarOpen.set(false);
+  }
+
+  /**
+   * A row's Enquire: preselect that departure in the booking form and take the reader there.
+   * Sets the signals directly rather than going through `selectBookingDate`, which only accepts
+   * dates in the month the calendar is currently showing.
+   */
+  protected enquireAboutDeparture(window: TourDepartureWindow): void {
+    this.calendarMonth.set(this.startOfMonth(window.start));
+    this.selectedBookingDate.set(window.iso);
+    this.isBookingCalendarOpen.set(false);
+    this.scrollToBooking();
+    (
+      this.host.nativeElement.querySelector(
+        '.tour-detail__booking input[name="name"]',
+      ) as HTMLInputElement | null
+    )?.focus({ preventScroll: true });
+    this.analytics.trackEvent('click_enquire', {
+      action: 'departure_row',
+      tour_slug: this.tour()?.slug ?? '(unknown)',
+      departure_date: window.iso,
+    });
   }
 
   protected async submitBooking(event: Event): Promise<void> {
@@ -629,6 +739,19 @@ export class TourDetail {
     return tour.slug === 'bulgaria-beyond-the-ordinary'
       ? this.i18n.t('tourDetail.highlightsTitleBulgaria')
       : this.i18n.t('tourDetail.highlightsTitle');
+  }
+
+  private placesLeftLabel(places: PlacesLeftStatus): string {
+    switch (places.kind) {
+      case 'full':
+        return this.i18n.t('tourDetail.availabilityFull');
+      case 'one':
+        return this.i18n.t('tourDetail.availabilityPlacesOne');
+      case 'few':
+        return this.i18n.t('tourDetail.availabilityPlacesFew').replace('{n}', String(places.count));
+      default:
+        return this.i18n.t('tourDetail.availabilityPlacesMany');
+    }
   }
 
   private dateLocale(): string {

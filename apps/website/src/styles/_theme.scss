@@ -2,6 +2,11 @@
 [data-theme='omaya'] {
   interpolate-size: allow-keywords;
   --omaya-color-accent: #f7b500;
+  // The accent darkened until small text on white passes 4.5:1 (5.3:1); the accent itself is 1.8:1.
+  --omaya-color-accent-text: #8a6500;
+  // Booking calendar golds, shared with the tiles in "Dates & availability" so the two match.
+  --omaya-color-calendar-start: #edc06f;
+  --omaya-color-calendar-period: #f8dfb0;
   --omaya-color-dark: #303030;
   --omaya-color-ink: #141414;
   --omaya-color-text: #1d1d1d;

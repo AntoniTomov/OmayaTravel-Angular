@@ -1,0 +1,341 @@
+@use '../../../styles/tokens' as tokens;
+
+// Omaya's row sections on the tour page: "Dates & availability" and "Stories from {country}".
+// Deliberately not on the Included / Not included grid: each spans the full width, with a
+// main-size heading, a short gold rule, a small capitals header over a dark rule, then rows
+// divided by hairlines. Still no boxes, fills or rounded corners. The shared look lives in the
+// `tour-detail__rows*` classes so the two sections always match; each section adds only its own
+// layout. Its own stylesheet because tour-detail.scss is at its budget.
+//
+// Small text colours are chosen for 4.5:1 or better on white: the brand gold (#f7b500) is only
+// 1.8:1, so gold text uses --omaya-color-accent-text instead.
+
+// ---------------------------------------------------------------------------------------------
+// Shared
+
+// Short gold rule under the heading. Decorative, so the gold's low contrast does not matter.
+.tour-detail__rows h2::after {
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-top: 0.9rem;
+  background: var(--omaya-color-accent);
+  content: '';
+}
+
+.tour-detail__rows-caps,
+.tour-detail__rows-head {
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.tour-detail__rows-head {
+  margin: 0;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--omaya-color-heading);
+  color: var(--omaya-color-body);
+}
+
+.tour-detail__rows-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tour-detail__rows-row {
+  padding: 1.1rem 0;
+}
+
+// Dividers between rows only; the section's own bottom border closes the block.
+.tour-detail__rows-row + .tour-detail__rows-row {
+  border-top: 1px solid var(--omaya-color-border-light);
+}
+
+// Scoped under `.tour-detail` to outrank `.tour-detail h3`, which sizes every h3 on the page.
+// Rules that recolour the title (full row, hover) come later and are at least as specific.
+.tour-detail .tour-detail__rows-title {
+  display: block;
+  margin: 0;
+  color: var(--omaya-color-heading);
+  font-family: var(--omaya-font-heading-family);
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+// "Enquire →" / "Read →".
+.tour-detail__rows-action {
+  color: var(--omaya-color-dark);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.tour-detail__rows-action span {
+  display: inline-block;
+  color: var(--omaya-color-accent);
+}
+
+// ---------------------------------------------------------------------------------------------
+// Dates & availability
+
+// The table owns the columns; the heading row, the list and each row inherit them (subgrid), so
+// places left and Enquire line up down the list and a full row's "Full" stays in its column.
+.tour-detail__availability-table {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto auto;
+  column-gap: 1.25rem;
+}
+
+.tour-detail__availability-table .tour-detail__rows-head,
+.tour-detail__availability-table .tour-detail__rows-list,
+.tour-detail__availability-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+// "Departure" starts at the left edge, over the tile; "Availability" over places left.
+.tour-detail__availability-table .tour-detail__rows-head span:first-child {
+  grid-column: 1 / 3;
+}
+
+.tour-detail__availability-table .tour-detail__rows-head span:last-child {
+  grid-column: 3 / -1;
+}
+
+.tour-detail__availability-row {
+  grid-template-areas: 'tile dates places enquire';
+  align-items: center;
+}
+
+// Booking calendar day colours, kept here beside the tiles below so the two always share golds.
+// Moved out of tour-detail.scss, which sits at its 16 kB budget. Order matters: selected must
+// come after start so a chosen start date shows the accent.
+.tour-detail__calendar-grid .tour-detail__calendar-day--period {
+  color: tokens.$omaya-color-dark;
+  background: var(--omaya-color-calendar-period);
+}
+
+.tour-detail__calendar-grid .tour-detail__calendar-day--start {
+  border-color: var(--omaya-color-accent);
+  color: tokens.$omaya-color-dark;
+  background: var(--omaya-color-calendar-start);
+  cursor: pointer;
+}
+
+.tour-detail__calendar-grid .tour-detail__calendar-day--selected {
+  color: tokens.$omaya-color-white;
+  background: var(--omaya-color-accent);
+}
+
+// Calendar tile: start month and day, in the booking calendar's golds. Square, no border.
+.tour-detail__availability-tile {
+  display: flex;
+  grid-area: tile;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  width: 3.5rem;
+  height: 3.75rem;
+  color: var(--omaya-color-dark);
+  background: var(--omaya-color-calendar-period);
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.tour-detail__availability-tile--guaranteed {
+  background: var(--omaya-color-calendar-start);
+}
+
+.tour-detail__availability-row--full .tour-detail__availability-tile {
+  color: var(--omaya-color-muted);
+  background: var(--omaya-color-surface-alt);
+}
+
+// A jump from the "Available dates" line flashes the row's tile in the calendar's selected style.
+.tour-detail__availability-row .tour-detail__availability-tile--flash {
+  color: #fff;
+  background: var(--omaya-color-accent);
+}
+
+.tour-detail__availability-tile-month {
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tour-detail__availability-tile-day {
+  font-family: var(--omaya-font-heading-family);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.tour-detail__availability-when {
+  grid-area: dates;
+  min-width: 0;
+}
+
+.tour-detail__availability-labels {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.tour-detail__availability-note,
+.tour-detail__availability-places {
+  color: var(--omaya-color-body);
+}
+
+.tour-detail__availability-places {
+  grid-area: places;
+  white-space: nowrap;
+}
+
+// After the grey above, so "Only 3 places left" wins it.
+.tour-detail__availability-guaranteed,
+.tour-detail__availability-places--few {
+  color: var(--omaya-color-accent-text);
+}
+
+// A full row greys its dates and "Full"; it never carries the --few class.
+.tour-detail .tour-detail__availability-row--full .tour-detail__rows-title,
+.tour-detail__availability-row--full .tour-detail__availability-places {
+  color: var(--omaya-color-muted);
+}
+
+.tour-detail__availability-enquire {
+  grid-area: enquire;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.tour-detail__availability-enquire:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tour-detail__availability-enquire:focus-visible,
+.tour-detail__story:focus-visible {
+  outline: tokens.$omaya-border-focus;
+  outline-offset: 2px;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Stories from {country}
+
+// The whole row is one link, so its anchor text is the guide's title.
+.tour-detail__story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'title action'
+    'teaser action';
+  column-gap: 2.5rem;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.tour-detail__story .tour-detail__rows-title {
+  grid-area: title;
+  transition: color 0.25s;
+}
+
+// Cut to one line by CSS only; the full sentence stays in the HTML.
+.tour-detail__story-teaser {
+  grid-area: teaser;
+  min-width: 0;
+  margin: 0.2rem 0 0;
+  overflow: hidden;
+  color: var(--omaya-color-body);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tour-detail__story .tour-detail__rows-action {
+  grid-area: action;
+}
+
+.tour-detail__story .tour-detail__rows-action span {
+  transition: transform 0.25s;
+}
+
+.tour-detail .tour-detail__story:hover .tour-detail__rows-title {
+  color: var(--omaya-color-accent-text);
+}
+
+.tour-detail__story:hover .tour-detail__rows-action span {
+  transform: translateX(4px);
+}
+
+// ---------------------------------------------------------------------------------------------
+// Phones
+
+@media (max-width: 48rem) {
+  .tour-detail__rows-row {
+    padding: 0.85rem 0;
+  }
+
+  // Availability: the dates take the first line, places left and Enquire share the second. The
+  // column headings make no sense once a row stacks, so they go; the dark rule they carried
+  // moves to the top of the list.
+  .tour-detail__availability-table,
+  .tour-detail__availability-table .tour-detail__rows-list {
+    display: block;
+  }
+
+  .tour-detail__availability-table .tour-detail__rows-head {
+    display: none;
+  }
+
+  .tour-detail__availability-table .tour-detail__rows-list {
+    border-top: 1px solid var(--omaya-color-heading);
+  }
+
+  .tour-detail__availability-row {
+    grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      'tile dates dates'
+      'tile places enquire';
+    column-gap: 1.25rem;
+    row-gap: 0.4rem;
+  }
+
+  .tour-detail__availability-tile {
+    align-self: start;
+  }
+
+  // Stories: title, then the summary on up to two lines, then "Read →" under it.
+  .tour-detail__story {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'title'
+      'teaser'
+      'action';
+    row-gap: 0.4rem;
+    justify-items: start;
+  }
+
+  .tour-detail__story-teaser {
+    display: -webkit-box;
+    margin-top: 0;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+}
