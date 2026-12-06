@@ -58,6 +58,7 @@ const AMELIA_DESTINATION_LINKS = [
   },
   { label: 'Перу', target: '/tour-item/peru-tour/' },
   { label: 'Саудитска Арабия', target: '/tour-item/saudi-arabia-tour/' },
+  { label: 'Турция', target: '/tour-item/istanbul-tour/' },
   {
     label: 'Узбекистан',
     target: '/not-yet-but-soon/',
@@ -192,6 +193,19 @@ const AMELIA_FEATURED_TOURS: readonly TourCardContent[] = [
     duration: '9 дни / 8 нощувки',
     target: '/tour-item/peru-tour/',
   },
+  {
+    title: 'Истанбул по женски: 8 март под светлините на Босфора',
+    category: 'Women only',
+    categoryLabel: '',
+    destination: 'Турция',
+    excerpt:
+      'Празникът на 8 март в Истанбул – сутрини със забележителностите на Стария град, следобеди за хамам, фотосесия или турско кафе и празнична вечер на круиз по Босфора.',
+    image: '/assets/images/amelia/tours/istanbul/istanbul-card.webp',
+    alt: 'Жена в развята рокля на покрив с гледка към Босфора, Истанбул',
+    price: 'EUR585',
+    duration: '5 дни / 4 нощувки',
+    target: '/tour-item/istanbul-tour/',
+  },
 ];
 
 export const AMELIA_SITE_CONTENT: SiteContent = {
@@ -309,6 +323,13 @@ export const AMELIA_SITE_CONTENT: SiteContent = {
       canonicalPath: '/tour-item/peru-tour/',
     },
     {
+      type: 'Tour',
+      title: 'Истанбул по женски: 8 март под светлините на Босфора',
+      excerpt:
+        '5 дни в Истанбул за 8 март - Султанахмет, „Света София“, „Топкапъ“ и Балат, с круиз и празнична вечеря на Босфора.',
+      canonicalPath: '/tour-item/istanbul-tour/',
+    },
+    {
       type: 'Article',
       title: 'Мароко за жени пътешественички: безопасност, облекло и какво да очакваш',
       excerpt:
@@ -394,6 +415,7 @@ export const AMELIA_SITE_CONTENT: SiteContent = {
     '/tour-item/algeria-desert-expedition-tadrart-rouge/',
     '/tour-item/armenia-tour/',
     '/tour-item/india-tour/',
+    '/tour-item/istanbul-tour/',
     '/tour-item/kyrgyzstan-tour/',
     '/tour-item/morocco-tour/',
     '/tour-item/namibia-tour/',

@@ -195,6 +195,8 @@ export const TOUR_WEB_IMAGES: Readonly<Record<string, string>> = {
     '/assets/images/tour-web/7624209e4314ca6d.avif',
   '/assets/images/amelia/tours/peru/peru-hero.webp':
     '/assets/images/tour-web/51b8515e6971db31.avif',
+  '/assets/images/amelia/tours/istanbul/istanbul-hero.webp':
+    '/assets/images/tour-web/a2af17ac222048e4.avif',
   '/assets/images/amelia/tours/armenia/gallery/01_sevanavank_path.webp':
     '/assets/images/tour-web/e6fc205df293d270.avif',
   '/assets/images/amelia/tours/armenia/gallery/02_khor_virap_ararat.webp':
@@ -271,6 +273,38 @@ export const TOUR_WEB_IMAGES: Readonly<Record<string, string>> = {
     '/assets/images/tour-web/db7ae25c19895c0a.avif',
   '/assets/images/amelia/tours/peru/gallery/21_altiplano.webp':
     '/assets/images/tour-web/17576a341377d3f8.avif',
+  '/assets/images/amelia/tours/istanbul/gallery/01_bosphorus_ferry.webp':
+    '/assets/images/tour-web/f0c3e2a46f726b64.avif',
+  '/assets/images/amelia/tours/istanbul/gallery/02_rooftop_photoshoot.webp':
+    '/assets/images/tour-web/031d9a268562fe92.avif',
+  '/assets/images/amelia/tours/istanbul/gallery/03_basilica_cistern.webp':
+    '/assets/images/tour-web/eae471aeb42bfd01.avif',
+  '/assets/images/amelia/tours/istanbul/gallery/04_old_city_skyline.webp':
+    '/assets/images/tour-web/d7ae07bf6c3a78b3.avif',
+  '/assets/images/amelia/tours/istanbul/gallery/05_grand_bazaar_lamps.webp':
+    '/assets/images/tour-web/3894e5a074531768.avif',
+  '/assets/images/amelia/tours/istanbul/gallery/06_balat_houses.webp':
+    '/assets/images/tour-web/6216b60e6da612fe.avif',
+  '/assets/images/amelia/tours/istanbul/gallery/07_whirling_dervishes.webp':
+    '/assets/images/tour-web/26a342df607bd14e.avif',
+  '/assets/images/amelia/tours/istanbul/gallery/08_turkish_coffee.webp':
+    '/assets/images/tour-web/eac40a7584eb7c6b.avif',
+  '/assets/images/amelia/tours/istanbul/gallery/09_maidens_tower.webp':
+    '/assets/images/tour-web/4e2e68aee81fd4ff.avif',
+  '/assets/images/amelia/tours/istanbul/gallery/10_balat_street.webp':
+    '/assets/images/tour-web/4696c69786b00ad8.avif',
+  '/assets/images/amelia/tours/istanbul/gallery/11_galata_tower.webp':
+    '/assets/images/tour-web/7e34ad86d8065d1a.avif',
+  '/assets/images/amelia/tours/istanbul/gallery/12_bosphorus_bridge_night.webp':
+    '/assets/images/tour-web/e7c73399c47fde82.avif',
+  '/assets/images/amelia/tours/istanbul/gallery/13_grand_bazaar.webp':
+    '/assets/images/tour-web/8d7a7f4e53097469.avif',
+  '/assets/images/amelia/tours/istanbul/gallery/14_dervish.webp':
+    '/assets/images/tour-web/a7a624a9063aa4f5.avif',
+  '/assets/images/amelia/tours/istanbul/gallery/15_istiklal_tram.webp':
+    '/assets/images/tour-web/8804dc8be4a557da.avif',
+  '/assets/images/amelia/tours/istanbul/gallery/16_mosque_courtyard.webp':
+    '/assets/images/tour-web/1ec780d744f63ad6.avif',
   '/assets/images/blog-posts/Kyrgyzstan travel blog/kyrgyzstan-yurt-camp-mountain-valley-hero.webp':
     '/assets/images/tour-web/c76cd297fe90ab9a.avif',
   '/assets/images/blog-posts/Kyrgyzstan travel blog/kyrgyzstan-snow-covered-mountains.webp':
@@ -473,6 +507,8 @@ export const TOUR_WEB_IMAGE_SRCSETS: Readonly<Record<string, string>> = {
     '/assets/images/tour-web/d02f57c1e5afde40.avif 320w, /assets/images/tour-web/eab9565c347d5ef5.avif 480w, /assets/images/tour-web/d93c692de21303ed.avif 640w, /assets/images/tour-web/a8fd42b231d30c39.avif 800w, /assets/images/tour-web/ae9c0cc923a528dc.avif 960w, /assets/images/tour-web/026840689afdebd1.avif 1440w, /assets/images/tour-web/d9ad382befe6ea2f.avif 1920w, /assets/images/tour-web/7624209e4314ca6d.avif 2000w',
   '/assets/images/amelia/tours/peru/peru-hero.webp':
     '/assets/images/tour-web/2b69f422f4dc6747.avif 320w, /assets/images/tour-web/677239d7d9b7ee3b.avif 480w, /assets/images/tour-web/ba67de4f1bdfa6a4.avif 640w, /assets/images/tour-web/b85103408402453d.avif 800w, /assets/images/tour-web/0ff4a5d3a4e02226.avif 960w, /assets/images/tour-web/9157c2262c467177.avif 1440w, /assets/images/tour-web/75645595ccfa1378.avif 1920w, /assets/images/tour-web/51b8515e6971db31.avif 2560w',
+  '/assets/images/amelia/tours/istanbul/istanbul-hero.webp':
+    '/assets/images/tour-web/e68d06a94d76a22c.avif 320w, /assets/images/tour-web/b61854fb8e680f22.avif 480w, /assets/images/tour-web/b31d530a66e1ada3.avif 640w, /assets/images/tour-web/111bdd5012d24789.avif 800w, /assets/images/tour-web/9a13c2ce36480dd5.avif 960w, /assets/images/tour-web/b1fb1e27e9e31959.avif 1440w, /assets/images/tour-web/46525add65cd83a6.avif 1920w, /assets/images/tour-web/a2af17ac222048e4.avif 2560w',
   '/assets/images/amelia/tours/armenia/gallery/01_sevanavank_path.webp':
     '/assets/images/tour-web/d56862edb43fb3db.avif 320w, /assets/images/tour-web/541f96947ce49a0e.avif 480w, /assets/images/tour-web/fc3e2f2d72851ffe.avif 640w, /assets/images/tour-web/e6fc205df293d270.avif 800w',
   '/assets/images/amelia/tours/armenia/gallery/02_khor_virap_ararat.webp':
@@ -549,6 +585,38 @@ export const TOUR_WEB_IMAGE_SRCSETS: Readonly<Record<string, string>> = {
     '/assets/images/tour-web/cd7a5d0b8b65a889.avif 320w, /assets/images/tour-web/195abd7db73d7875.avif 480w, /assets/images/tour-web/9f96a47456dea86f.avif 640w, /assets/images/tour-web/db7ae25c19895c0a.avif 800w',
   '/assets/images/amelia/tours/peru/gallery/21_altiplano.webp':
     '/assets/images/tour-web/4cbc70410288ddbc.avif 320w, /assets/images/tour-web/75727c622de57010.avif 480w, /assets/images/tour-web/afd5d583ee3f64e4.avif 640w, /assets/images/tour-web/5133e7e9198adf34.avif 800w, /assets/images/tour-web/fb36ba0f678e29fe.avif 960w, /assets/images/tour-web/1eac1edd2097387e.avif 1440w, /assets/images/tour-web/17576a341377d3f8.avif 1600w',
+  '/assets/images/amelia/tours/istanbul/gallery/01_bosphorus_ferry.webp':
+    '/assets/images/tour-web/a992398d05d7c770.avif 320w, /assets/images/tour-web/f8628f8a5d37b512.avif 480w, /assets/images/tour-web/6bc75560baadc387.avif 640w, /assets/images/tour-web/81aa85311cd24f2f.avif 800w, /assets/images/tour-web/63b2661d242f3e0e.avif 960w, /assets/images/tour-web/c9292f737e4a289b.avif 1440w, /assets/images/tour-web/f0c3e2a46f726b64.avif 1600w',
+  '/assets/images/amelia/tours/istanbul/gallery/02_rooftop_photoshoot.webp':
+    '/assets/images/tour-web/326834edcbac7664.avif 320w, /assets/images/tour-web/feadd4a1a2b402f4.avif 480w, /assets/images/tour-web/37d60a898401a6f8.avif 640w, /assets/images/tour-web/3de1dd9109ac6dd0.avif 800w, /assets/images/tour-web/db9c4893b711eaf9.avif 960w, /assets/images/tour-web/60fd5b8d927229e3.avif 1440w, /assets/images/tour-web/031d9a268562fe92.avif 1600w',
+  '/assets/images/amelia/tours/istanbul/gallery/03_basilica_cistern.webp':
+    '/assets/images/tour-web/3db2c81181aba0f2.avif 320w, /assets/images/tour-web/637ebf4b6f57ca92.avif 480w, /assets/images/tour-web/3683079287e7682f.avif 640w, /assets/images/tour-web/29809f2060f8a984.avif 800w, /assets/images/tour-web/6d5080c85c803267.avif 960w, /assets/images/tour-web/eae471aeb42bfd01.avif 1300w',
+  '/assets/images/amelia/tours/istanbul/gallery/04_old_city_skyline.webp':
+    '/assets/images/tour-web/30c90471f9620b14.avif 320w, /assets/images/tour-web/473c19565b842938.avif 480w, /assets/images/tour-web/51098b6a1ec93303.avif 640w, /assets/images/tour-web/80435ff2c47c68b8.avif 800w, /assets/images/tour-web/c6b3a9ee40daefb8.avif 960w, /assets/images/tour-web/d7ae07bf6c3a78b3.avif 1300w',
+  '/assets/images/amelia/tours/istanbul/gallery/05_grand_bazaar_lamps.webp':
+    '/assets/images/tour-web/c0120857866ca8de.avif 320w, /assets/images/tour-web/356db071d799bcca.avif 480w, /assets/images/tour-web/5af2b0eca8979672.avif 640w, /assets/images/tour-web/3894e5a074531768.avif 800w',
+  '/assets/images/amelia/tours/istanbul/gallery/06_balat_houses.webp':
+    '/assets/images/tour-web/ca14ad2bfe95cad6.avif 320w, /assets/images/tour-web/1ce63066210ba73c.avif 480w, /assets/images/tour-web/a839a50513db1f1d.avif 640w, /assets/images/tour-web/13c4c5e07e5fe1b3.avif 800w, /assets/images/tour-web/83a6f32279437ce0.avif 960w, /assets/images/tour-web/6216b60e6da612fe.avif 1300w',
+  '/assets/images/amelia/tours/istanbul/gallery/07_whirling_dervishes.webp':
+    '/assets/images/tour-web/86b90825e8837953.avif 320w, /assets/images/tour-web/30153373c30795cc.avif 480w, /assets/images/tour-web/39724206d084ee9c.avif 640w, /assets/images/tour-web/109310c917575f97.avif 800w, /assets/images/tour-web/51f3dcfacad774a6.avif 960w, /assets/images/tour-web/26a342df607bd14e.avif 1300w',
+  '/assets/images/amelia/tours/istanbul/gallery/08_turkish_coffee.webp':
+    '/assets/images/tour-web/9fc3f518500614cd.avif 320w, /assets/images/tour-web/dcb9679f68a5134d.avif 480w, /assets/images/tour-web/f08086c876548573.avif 640w, /assets/images/tour-web/d4c4d1dea254ad18.avif 800w, /assets/images/tour-web/081f8d0a71e265c5.avif 960w, /assets/images/tour-web/eac40a7584eb7c6b.avif 1300w',
+  '/assets/images/amelia/tours/istanbul/gallery/09_maidens_tower.webp':
+    '/assets/images/tour-web/004c382abd3dcfd5.avif 320w, /assets/images/tour-web/347b4b2b8e526709.avif 480w, /assets/images/tour-web/79e68adada88457b.avif 640w, /assets/images/tour-web/8eb9fc4d74973865.avif 800w, /assets/images/tour-web/0de958238a435372.avif 960w, /assets/images/tour-web/4e2e68aee81fd4ff.avif 1300w',
+  '/assets/images/amelia/tours/istanbul/gallery/10_balat_street.webp':
+    '/assets/images/tour-web/23133fb0acd23821.avif 320w, /assets/images/tour-web/707f861670da1329.avif 480w, /assets/images/tour-web/c7546e95ef9e45b9.avif 640w, /assets/images/tour-web/e95e25b80cf59ed6.avif 800w, /assets/images/tour-web/cfa2e0683ff02a04.avif 960w, /assets/images/tour-web/4696c69786b00ad8.avif 1300w',
+  '/assets/images/amelia/tours/istanbul/gallery/11_galata_tower.webp':
+    '/assets/images/tour-web/925468878a4ae39c.avif 320w, /assets/images/tour-web/0de21727005f2c72.avif 480w, /assets/images/tour-web/3ea623e51c7c36d0.avif 640w, /assets/images/tour-web/6276481ec8889557.avif 800w, /assets/images/tour-web/e7b87a01f43a7d67.avif 960w, /assets/images/tour-web/b6164bcdfbbc0903.avif 1440w, /assets/images/tour-web/7e34ad86d8065d1a.avif 1600w',
+  '/assets/images/amelia/tours/istanbul/gallery/12_bosphorus_bridge_night.webp':
+    '/assets/images/tour-web/0fd7a22223975a47.avif 320w, /assets/images/tour-web/3a2dbe6b3c9d687a.avif 480w, /assets/images/tour-web/e2f3546389043092.avif 640w, /assets/images/tour-web/a71ba94f8c8d7926.avif 800w, /assets/images/tour-web/58b09e5107bd294f.avif 960w, /assets/images/tour-web/0e1ea0a8bfb0d100.avif 1440w, /assets/images/tour-web/e7c73399c47fde82.avif 1600w',
+  '/assets/images/amelia/tours/istanbul/gallery/13_grand_bazaar.webp':
+    '/assets/images/tour-web/9deb88a60f1b8dbb.avif 320w, /assets/images/tour-web/93e760c31cbc76b5.avif 480w, /assets/images/tour-web/a9414622d9f6ee7d.avif 640w, /assets/images/tour-web/7e7c91a2c298ea2b.avif 800w, /assets/images/tour-web/30803b74bb1fc09c.avif 960w, /assets/images/tour-web/8d7a7f4e53097469.avif 1300w',
+  '/assets/images/amelia/tours/istanbul/gallery/14_dervish.webp':
+    '/assets/images/tour-web/de4f492e107e4b1a.avif 320w, /assets/images/tour-web/919a9a9b674e6f56.avif 480w, /assets/images/tour-web/8276eadbd40ad43c.avif 640w, /assets/images/tour-web/99700880f640d3ab.avif 800w, /assets/images/tour-web/032362654a696c7b.avif 960w, /assets/images/tour-web/a7a624a9063aa4f5.avif 1300w',
+  '/assets/images/amelia/tours/istanbul/gallery/15_istiklal_tram.webp':
+    '/assets/images/tour-web/63770b5a333c5dc5.avif 320w, /assets/images/tour-web/bdaa390c1e2a3f59.avif 480w, /assets/images/tour-web/9a74242d2f1a187d.avif 640w, /assets/images/tour-web/11719a621f1cdb12.avif 800w, /assets/images/tour-web/3244e72f553d73c8.avif 960w, /assets/images/tour-web/8804dc8be4a557da.avif 1300w',
+  '/assets/images/amelia/tours/istanbul/gallery/16_mosque_courtyard.webp':
+    '/assets/images/tour-web/d7e98c5d02d10b24.avif 320w, /assets/images/tour-web/3220cf064c1b8914.avif 480w, /assets/images/tour-web/6c214f8e2629d446.avif 640w, /assets/images/tour-web/930d753e543f97b6.avif 800w, /assets/images/tour-web/6fe80ce7fdc3394d.avif 960w, /assets/images/tour-web/1ec780d744f63ad6.avif 1300w',
   '/assets/images/blog-posts/Kyrgyzstan travel blog/kyrgyzstan-yurt-camp-mountain-valley-hero.webp':
     '/assets/images/tour-web/1a785449e79e7597.avif 320w, /assets/images/tour-web/0ac8de2e08f006b3.avif 480w, /assets/images/tour-web/ab7f07990c844b99.avif 640w, /assets/images/tour-web/6d81c30948ed0e34.avif 800w, /assets/images/tour-web/abac88d3b5e7eb25.avif 960w, /assets/images/tour-web/79ac38d334dc83c2.avif 1440w, /assets/images/tour-web/c76cd297fe90ab9a.avif 1920w',
   '/assets/images/blog-posts/Kyrgyzstan travel blog/kyrgyzstan-snow-covered-mountains.webp':
@@ -617,6 +685,8 @@ export const TOUR_WEB_HERO_MOBILE_SRCSETS: Readonly<Record<string, string>> = {
     '/assets/images/tour-web/541e084d8cefe1b0.avif 320w, /assets/images/tour-web/ed21a16075986c7b.avif 480w, /assets/images/tour-web/512f7128cc28d0a6.avif 640w, /assets/images/tour-web/164f8a40e679dd6e.avif 840w, /assets/images/tour-web/584cd93e540136e6.avif 960w, /assets/images/tour-web/c0017703b75308dd.avif 1165w',
   '/assets/images/amelia/tours/peru/peru-hero.webp':
     '/assets/images/tour-web/016d94e8d13cc72f.avif 320w, /assets/images/tour-web/3bf15c3ea45a4932.avif 480w, /assets/images/tour-web/021beb22667ee0bb.avif 640w, /assets/images/tour-web/3195158ba80b6bd9.avif 840w, /assets/images/tour-web/197bfaea1445d195.avif 960w, /assets/images/tour-web/a2cb5879bedd7c99.avif 1103w',
+  '/assets/images/amelia/tours/istanbul/istanbul-hero.webp':
+    '/assets/images/tour-web/4877617e4aae772c.avif 320w, /assets/images/tour-web/bd4d2486e1e6a2a6.avif 480w, /assets/images/tour-web/d0b4156d09f0b7d7.avif 640w, /assets/images/tour-web/5d708fff783b6fef.avif 840w, /assets/images/tour-web/cdf2f51eff413223.avif 960w, /assets/images/tour-web/f3d1e8864395f9ea.avif 1103w',
 };
 // Centred crops of the blog, our-story and not-yet-but-soon heroes: phone up to 30rem, tablet up to 48rem. See PAGE_HERO_SOURCES in the generator.
 export const PAGE_HERO_CROP_SRCSETS: Readonly<Record<string, { phone: string; tablet: string }>> = {
@@ -731,6 +801,8 @@ export const FEATURED_TRIP_MOBILE_SRCSETS: Readonly<Record<string, string>> = {
     '/assets/images/tour-web/b8e93c359a4d62e8.avif 320w, /assets/images/tour-web/7c80a09ffe1e40fd.avif 480w, /assets/images/tour-web/d27106b5201e1713.avif 560w, /assets/images/tour-web/106bd67e3b70acc1.avif 712w',
   '/assets/images/amelia/tours/peru/peru-card.webp':
     '/assets/images/tour-web/26fa55816fa4e162.avif 320w, /assets/images/tour-web/36420a79f1d4227a.avif 480w, /assets/images/tour-web/6ae854c21f543751.avif 560w, /assets/images/tour-web/17a2ff9e3462b6ac.avif 712w',
+  '/assets/images/amelia/tours/istanbul/istanbul-card.webp':
+    '/assets/images/tour-web/b2123e307bffc877.avif 320w, /assets/images/tour-web/268523575d7e9f7f.avif 480w, /assets/images/tour-web/a38a4b72eb7a43ee.avif 560w, /assets/images/tour-web/4ed6f41aa65904b7.avif 712w',
 };
 // Homepage carousel copies of the featured-trip card images for wider screens, at the quality matched to the originals. See FEATURED_TRIP_WIDE_WIDTHS in the generator.
 export const FEATURED_TRIP_WIDE_SRCSETS: Readonly<Record<string, string>> = {
@@ -750,6 +822,8 @@ export const FEATURED_TRIP_WIDE_SRCSETS: Readonly<Record<string, string>> = {
     '/assets/images/tour-web/c306841bbb45103c.avif 320w, /assets/images/tour-web/718afafa69013b38.avif 480w, /assets/images/tour-web/64645fc3dac551e3.avif 640w, /assets/images/tour-web/7fb08edddd4c87de.avif 712w',
   '/assets/images/amelia/tours/peru/peru-card.webp':
     '/assets/images/tour-web/56a72c1c226ba0c7.avif 320w, /assets/images/tour-web/b416e683f411d7f6.avif 480w, /assets/images/tour-web/d58018473ce956b1.avif 640w, /assets/images/tour-web/689bc8c125f5f2bd.avif 712w',
+  '/assets/images/amelia/tours/istanbul/istanbul-card.webp':
+    '/assets/images/tour-web/98346d77d2ac3055.avif 320w, /assets/images/tour-web/671a2dcbaa383128.avif 480w, /assets/images/tour-web/62d96900b391d33a.avif 640w, /assets/images/tour-web/c65c9925d11fa7e9.avif 712w',
 };
 // A capped copy of the newsletter popup photograph for phones up to 34rem. See POPUP_MOBILE_WIDTH and AMELIA_POPUP_COPIES in the generator.
 export const NEWSLETTER_POPUP_MOBILE_SRCSETS: Readonly<Record<string, string>> = {

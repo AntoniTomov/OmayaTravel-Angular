@@ -348,6 +348,23 @@ const PERU_ROUTE: TourRoute = [
   { name: { en: 'Lima', bg: 'Лима' }, lat: -12.0464, lng: -77.0428, days: [8, 9] },
 ];
 
+// A city break: arrival and departure day sit on the city itself, the touring days on the
+// neighbourhood each one visits. The Bosphorus cruise on the evening of day 4 is a side trip.
+const ISTANBUL_ROUTE: TourRoute = [
+  { name: { en: 'Istanbul', bg: 'Истанбул' }, lat: 41.0136, lng: 28.955, days: [1] },
+  { name: { en: 'Sultanahmet', bg: 'Султанахмет' }, lat: 41.0058, lng: 28.9768, days: [2] },
+  { name: { en: 'Topkapı Palace', bg: 'Топкапъ' }, lat: 41.0115, lng: 28.9834, days: [3] },
+  { name: { en: 'Balat', bg: 'Балат' }, lat: 41.0294, lng: 28.9488, days: [4] },
+  {
+    name: { en: 'Bosphorus', bg: 'Босфора' },
+    lat: 41.0451,
+    lng: 29.0346,
+    days: [],
+    sideTrip: true,
+  },
+  { name: { en: 'Istanbul', bg: 'Истанбул' }, lat: 41.0136, lng: 28.955, days: [5] },
+];
+
 /** Keyed by tour slug; tours that share an itinerary share a route. */
 const TOUR_ROUTES: Readonly<Record<string, TourRoute>> = {
   'morocco-tour': MOROCCO_ROUTE,
@@ -366,6 +383,7 @@ const TOUR_ROUTES: Readonly<Record<string, TourRoute>> = {
   'saudi-arabia-tour': SAUDI_ARABIA_ROUTE,
   'armenia-tour': ARMENIA_ROUTE,
   'peru-tour': PERU_ROUTE,
+  'istanbul-tour': ISTANBUL_ROUTE,
 };
 
 export function findTourRoute(slug: string | null | undefined): TourRoute | undefined {

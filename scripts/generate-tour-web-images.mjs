@@ -123,16 +123,36 @@ const AMELIA_PERU_GALLERY = [
   "20_maras_mountains",
   "21_altiplano",
 ].map((name) => `images/amelia/tours/peru/gallery/${name}.webp`);
+const AMELIA_ISTANBUL_GALLERY = [
+  "01_bosphorus_ferry",
+  "02_rooftop_photoshoot",
+  "03_basilica_cistern",
+  "04_old_city_skyline",
+  "05_grand_bazaar_lamps",
+  "06_balat_houses",
+  "07_whirling_dervishes",
+  "08_turkish_coffee",
+  "09_maidens_tower",
+  "10_balat_street",
+  "11_galata_tower",
+  "12_bosphorus_bridge_night",
+  "13_grand_bazaar",
+  "14_dervish",
+  "15_istiklal_tram",
+  "16_mosque_courtyard",
+].map((name) => `images/amelia/tours/istanbul/gallery/${name}.webp`);
 const AMELIA_SOURCES = [
   "images/amelia/tours/india/india-hero.webp",
   "images/amelia/tours/morocco/morocco-hero.webp",
   "images/amelia/tours/saudi-arabia/saudi-arabia-hero.webp",
   "images/amelia/tours/armenia/armenia-hero.webp",
   "images/amelia/tours/peru/peru-hero.webp",
+  "images/amelia/tours/istanbul/istanbul-hero.webp",
   ...AMELIA_TOUR_GALLERY,
   ...AMELIA_SAUDI_ARABIA_GALLERY,
   ...AMELIA_ARMENIA_GALLERY,
   ...AMELIA_PERU_GALLERY,
+  ...AMELIA_ISTANBUL_GALLERY,
   ...Array.from(
     { length: 12 },
     (_, index) =>
@@ -359,6 +379,7 @@ const HERO_SOURCES = [
   "images/amelia/tours/saudi-arabia/saudi-arabia-hero.webp",
   "images/amelia/tours/armenia/armenia-hero.webp",
   "images/amelia/tours/peru/peru-hero.webp",
+  "images/amelia/tours/istanbul/istanbul-hero.webp",
   "images/women-tours/Namibia/Fish_River_Canyon_hero.webp",
 ];
 const HERO_HEIGHT_PX = 515;
@@ -493,6 +514,7 @@ const MATCHED_QUALITY = {
   "images/amelia/tours/saudi-arabia/saudi-arabia-card.webp": 70,
   "images/amelia/tours/armenia/armenia-card.webp": 70,
   "images/amelia/tours/peru/peru-card.webp": 70,
+  "images/amelia/tours/istanbul/istanbul-card.webp": 70,
 };
 
 // Narrower copies of the same original pack more detail into each pixel and lose more at the same
@@ -641,6 +663,7 @@ const FEATURED_TRIP_SOURCES = [
   "images/amelia/tours/saudi-arabia/saudi-arabia-card.webp",
   "images/amelia/tours/armenia/armenia-card.webp",
   "images/amelia/tours/peru/peru-card.webp",
+  "images/amelia/tours/istanbul/istanbul-card.webp",
 ];
 const FEATURED_TRIP_MOBILE_RATIO = 1 / 0.9;
 // Every phone copy tops out at 632px wide, the width of the trip photographs. A phone at DPR 2 or

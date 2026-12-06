@@ -52,11 +52,25 @@ export interface TourDescriptionHighlight {
   href?: string;
 }
 
+/** An optional, separately paid activity offered on an itinerary day. */
+export interface TourItineraryExtra {
+  /** When it happens and that it is optional, e.g. "Следобед (по желание)". */
+  label: string;
+  title: string;
+  /** The price, when there is one, shown after the title, e.g. "35 EUR". */
+  price?: string;
+  description?: string;
+  /** Packages to choose between, each with its own price, shown as a list. */
+  options?: readonly string[];
+}
+
 export interface TourItineraryDay {
   day: number;
   title: string;
   description: string;
   descriptionHighlights?: readonly TourDescriptionHighlight[];
+  /** Optional activities shown under the day's description. */
+  extras?: readonly TourItineraryExtra[];
   accommodation: string | null;
   meals: readonly string[];
 }
@@ -120,6 +134,11 @@ export interface TourDetailContent {
   /** Photo for tour cards on destination pages, when the wide hero crops badly into a card. */
   cardImage?: TourImage;
   introduction: readonly TourIntroductionParagraph[];
+  /** A bulleted list shown inside the introduction, after the paragraph at index `after`. */
+  introductionList?: {
+    after: number;
+    items: readonly string[];
+  };
   highlights: readonly TourHighlight[];
   included: readonly string[];
   notIncluded: readonly string[];
@@ -162,6 +181,7 @@ const AMELIA_INDIA_ASSET_BASE = '/assets/images/amelia/tours/india';
 const AMELIA_SAUDI_ARABIA_ASSET_BASE = '/assets/images/amelia/tours/saudi-arabia';
 const AMELIA_ARMENIA_ASSET_BASE = '/assets/images/amelia/tours/armenia';
 const AMELIA_PERU_ASSET_BASE = '/assets/images/amelia/tours/peru';
+const AMELIA_ISTANBUL_ASSET_BASE = '/assets/images/amelia/tours/istanbul';
 const MOROCCO_SOLO_ASSET_BASE = '/assets/images/solo-travellers/Morocco';
 const MOROCCO_WOMEN_ASSET_BASE = '/assets/images/women-tours/Morocco';
 const MOROCCO_WOMEN_ONLY_TOUR_SLUG = 'tour-item-morocco-women-only-tour';
@@ -2912,6 +2932,10 @@ export function findTourBySlug(
     return createAmeliaPeruTour();
   }
 
+  if (siteId === 'amelia' && slug === 'istanbul-tour') {
+    return createAmeliaIstanbulTour();
+  }
+
   if (slug === MOROCCO_WOMEN_ONLY_TOUR_SLUG) {
     return createMoroccoWomenOnlyTour();
   }
@@ -5194,6 +5218,268 @@ function createAmeliaPeruTour(): TourDetailContent {
     departureReturn: {
       departure: 'Летище Лима',
       return: 'Летище Лима',
+    },
+  };
+}
+
+function createAmeliaIstanbulTour(): TourDetailContent {
+  const istanbulHighlightImage = (index: 1 | 2 | 3 | 4 | 5 | 6, alt: string): TourImage => ({
+    src: `${AMELIA_ISTANBUL_ASSET_BASE}/highlights/istanbul-highlight-${index}.webp`,
+    alt,
+    width: 300,
+    height: 300,
+  });
+  const photo = (file: string, alt: string, width: number, height: number): TourImage => ({
+    src: `${AMELIA_ISTANBUL_ASSET_BASE}/gallery/${file}.webp`,
+    alt,
+    width,
+    height,
+  });
+
+  return {
+    id: 'amelia-istanbul-tour',
+    slug: 'istanbul-tour',
+    title: 'Истанбул по женски: 8 март под светлините на Босфора',
+    fitnessLevel: 'Easy',
+    destination: {
+      country: 'Турция',
+      region: 'Истанбул – Султанахмет, „Света София“, „Топкапъ“, Балат, Босфора',
+      startLocation: 'Истанбул',
+      endLocation: 'Истанбул',
+    },
+    category: 'Само за жени',
+    duration: {
+      days: 5,
+      nights: 4,
+    },
+    price: {
+      amount: 585,
+      currency: 'EUR',
+      unit: 'човек',
+    },
+    groupSize: {
+      min: 10,
+      max: 16,
+    },
+    departures: ['2027-03-05'],
+    heroImage: {
+      src: `${AMELIA_ISTANBUL_ASSET_BASE}/istanbul-hero.webp`,
+      alt: 'Джамията „Сюлейман“ над Златния рог по здрач',
+      width: 2560,
+      height: 1183,
+    },
+    introduction: [
+      'За този 8 март решихме да подготвим нещо специално. Избрахме дестинация, която е съвсем близо до нас, но е от онези места, които преоткриваш при всяко завръщане: Истанбул.',
+      'Подготвихме програмата така, че празникът ти да бъде истински, без бързане и с много красота. Сутрините са посветени на традиционни обиколки на забележителностите с екскурзовод на български език. Следобедите оставяме на теб. Подготвили сме списък с преживявания, от които избираш онова, което ще те накара да се почувстваш специална:',
+      'А празничната вечер посрещаме на круиз по Босфора, с вечеря под светлините на града, разпрострян на два континента.',
+    ],
+    introductionList: {
+      after: 1,
+      items: [
+        '🌿 традиционен турски хамам и масаж',
+        '📸 фотосесия в женствена развята рокля с незабравима гледка към Босфора',
+        '☕ уъркшоп за турско кафе и гледане на кафе',
+        '🌀 церемония на въртящите се дервиши',
+        '…и още',
+      ],
+    },
+    highlights: [
+      {
+        title: {
+          text: 'Султанахмет – сърцето на Стария град. Хиподрумът, Синята джамия и Цистерната Базилика с 336 мраморни колони и двете глави на Медуза.',
+          linkText: '',
+          link: '',
+        },
+        image: istanbulHighlightImage(1, 'Колоните на Цистерната Базилика'),
+      },
+      {
+        title: {
+          text: 'Празнична вечер на 8 март. Круиз по Босфора с вечеря под светлините на града, разпрострян на два континента.',
+          linkText: '',
+          link: '',
+        },
+        image: istanbulHighlightImage(2, 'Мостът над Босфора през нощта'),
+      },
+      {
+        title: {
+          text: 'Балат и църквата „Свети Стефан“. Калдъръмени улички с пъстри къщи и българската желязна църква на брега на Златния рог.',
+          linkText: '',
+          link: '',
+        },
+        image: istanbulHighlightImage(3, 'Пъстри къщи в квартал Балат'),
+      },
+      {
+        title: {
+          text: 'Фотосесия на покрив с гледка. В развята рокля на фона на минаретата и Босфора.',
+          linkText: '',
+          link: '',
+        },
+        image: istanbulHighlightImage(4, 'Жена в развята рокля на покрив над Истанбул'),
+      },
+      {
+        title: {
+          text: 'Уъркшоп за турско кафе. Приготвяне на кафе на джезве и гледане на кафе накрая.',
+          linkText: '',
+          link: '',
+        },
+        image: istanbulHighlightImage(5, 'Турско кафе, налято от джезве'),
+      },
+      {
+        title: {
+          text: 'Церемонията на въртящите се дервиши. Белите одежди, бавното въртене и звукът на тръстиковата флейта ней.',
+          linkText: '',
+          link: '',
+        },
+        image: istanbulHighlightImage(6, 'Въртящи се дервиши в бели одежди'),
+      },
+    ],
+    included: [
+      'Настаняване в двойна стая в стандартен хотел',
+      'Екскурзоводско обслужване по споменатия маршрут',
+      'Входни такси за Цистерната Базилика, двореца „Топкапъ“ и църквата „Свети Стефан“',
+      'Вечеря и круиз по Босфора',
+      'Представител на Amelia Travel',
+      'Туристическа медицинска застраховка',
+    ],
+    notIncluded: [
+      'Транспорт от/до Истанбул (самолетен билет около 100 EUR в двете посоки или самостоятелно организиран транспорт)',
+      'Обяди и вечери (с изключение на вечерята на 8 март)',
+      'Други входни такси освен споменатите',
+      'Допълнителни турове извън програмата',
+      'Активности по желание',
+      'Застраховка „Отмяна на пътуване“',
+      'Доплащане за единична стая - 90 EUR',
+      'Всичко останало, което не е споменато като включено',
+    ],
+    itinerary: [
+      {
+        day: 1,
+        title: 'Добре дошла в Истанбул',
+        description:
+          'Пристигане на летището в Истанбул. Още по пътя към хотела ще усетиш мащаба на Истанбул: мегаполис с над 15 милиона жители, разпрострян по хълмовете от двете страни на Босфора. Ще прекосиш един от мостовете, които свързват Азия и Европа, а пред теб ще се появят първите силуети на минаретата. След настаняването вечерта е изцяло твоя. Можеш да се разходиш из уличките около хотела и да опиташ топъл симит или чаша ароматен турски чай от някое малко кафене. А можеш и просто да си починеш преди дните, които те очакват.',
+        accommodation: 'Нощувка в Истанбул',
+        meals: [],
+      },
+      {
+        day: 2,
+        title: 'Сърцето на Стария град',
+        description:
+          'Сутрин: пешеходна обиколка на Султанахмет. Денят започва в историческото ядро на Истанбул, което е част от световното наследство на ЮНЕСКО. На Хиподрума някога до 100 000 зрители са гледали надбягванията с колесници на Константинопол. Днес тук стои Египетският обелиск на фараона Тутмос III. Той е на повече от 3500 години, а йероглифите по него и до днес са ясни. Наблизо се издига Синята джамия, построена в началото на XVII век. Тя е една от малкото в света с шест минарета, а името си дължи на над 20 000 плочки в синьо и тюркоазено. Джамията е действащ храм, затова при влизане се изискват покрити рамене и колене и шал за главата. Обиколката завършва под земята, в Цистерната Базилика от VI век. Там 336 мраморни колони се отразяват в тиха вода, а в дъното ѝ ни очакват двете мистериозни глави на Медуза.',
+        descriptionHighlights: [
+          { term: 'пешеходна обиколка на Султанахмет' },
+          { term: 'Хиподрума' },
+          { term: 'Синята джамия' },
+          { term: 'Цистерната Базилика' },
+        ],
+        extras: [
+          {
+            label: 'Следобед (по желание)',
+            title: 'Уъркшоп за турско кафе',
+            price: '35 EUR',
+            description:
+              'Турското кафе е ритуал, вписан в нематериалното наследство на ЮНЕСКО. Ще научиш как се приготвя истинското кафе на джезве, а накрая ще обърнеш чашката и ще разберем какво ти предсказва ☕',
+          },
+          {
+            label: 'Вечер (по желание)',
+            title: 'Шоу с въртящи се дервиши',
+            price: '30 EUR',
+            description:
+              'Церемонията „сема“ на ордена Мевлеви води началото си от XIII век и е вдъхновена от поета мистик Руми. Белите одежди, бавното въртене и звукът на тръстиковата флейта ней създават почти медитативно преживяване.',
+          },
+        ],
+        accommodation: 'Нощувка в Истанбул',
+        meals: [],
+      },
+      {
+        day: 3,
+        title: 'Дворцов блясък и традиционно СПА',
+        description:
+          'Денят ни започва с посещение на храм-паметника „Света София“. Построена от император Юстиниан през VI век, почти хиляда години това е най-голямата катедрала в християнския свят. Днес под 55-метровия ѝ купол византийските мозайки стоят редом с ислямска калиграфия. Продължаваме с посещение на двореца „Топкапъ“. Почти 400 години „Топкапъ“ е домът на османските султани. В Съкровищницата блестят кинжалът „Топкапъ“ и диамантът „Кашикчъ“, а от терасите се открива гледка към Босфора и Златния рог.',
+        descriptionHighlights: [{ term: '„Света София“' }, { term: 'двореца „Топкапъ“' }],
+        extras: [
+          {
+            label: 'Следобед (по желание)',
+            title: 'Традиционен турски хамам и масаж',
+            description:
+              'Време само за теб. Първо се отпускаш на топлия мраморен камък, после идват ексфолиране и отпускащ масаж. Имаш избор между два пакета:',
+            options: [
+              '🌿 пакет 1 час традиционен турски хамам и масаж (75 EUR)',
+              '🌿 пакет 1,5 часа традиционен турски хамам и масаж (95 EUR)',
+            ],
+          },
+        ],
+        accommodation: 'Нощувка в Истанбул',
+        meals: [],
+      },
+      {
+        day: 4,
+        title: 'Балат – църквата „Свети Стефан“ – фотосесия и празнична вечеря',
+        description:
+          'Балат е квартал, в който Истанбул забавя ход. Векове наред тук са живели евреи, гърци, арменци и българи, а синагоги, църкви и джамии и до днес стоят почти една до друга. Ще се разходим по стръмни калдъръмени улички с пъстри къщи и дървени еркери, покрай антикварни магазинчета и ретро кафенета. Всеки ъгъл тук е готова снимка. На брега на Златния рог се издига българската църква „Свети Стефан“, изцяло изработена от метал и осветена през 1898 г. Място, което всеки българин трябва да види. А вечерта ще отпразнуваме празника със специална вечеря и круиз из Босфора.',
+        descriptionHighlights: [
+          { term: 'Балат' },
+          { term: '„Свети Стефан“' },
+          { term: 'специална вечеря и круиз из Босфора' },
+        ],
+        extras: [
+          {
+            label: 'Следобед (по желание)',
+            title: 'Фотосесия на покрив с гледка',
+            price: 'между 60 и 120 EUR в зависимост от броя и концепцията',
+            description:
+              'Позираш в развята рокля на фона на минаретата и Босфора, за снимки, които ще пазиш цял живот.',
+          },
+        ],
+        accommodation: 'Нощувка в Истанбул',
+        meals: ['вечеря'],
+      },
+      {
+        day: 5,
+        title: 'Заминаване',
+        description:
+          'Свободно време за последно кафе с гледка, последни покупки или просто разходка без посока. Трансфер до летището за полет обратно до София.',
+        accommodation: null,
+        meals: [],
+      },
+    ],
+    gallery: [
+      photo('01_bosphorus_ferry', 'Корабче на Босфора пред Стария град по здрач', 1600, 1067),
+      photo(
+        '02_rooftop_photoshoot',
+        'Фотосесия в развята рокля на покрив над Истанбул',
+        1600,
+        1067,
+      ),
+      photo('03_basilica_cistern', 'Мраморните колони на Цистерната Базилика', 1300, 900),
+      photo('04_old_city_skyline', 'Джамиите на Стария град над Златния рог', 1300, 900),
+      photo('05_grand_bazaar_lamps', 'Мозаечни лампи в магазин на Капалъ чарши', 800, 1100),
+      photo('06_balat_houses', 'Пъстри къщи с еркери в Балат', 1300, 900),
+      photo('07_whirling_dervishes', 'Церемонията на въртящите се дервиши', 1300, 900),
+      photo('08_turkish_coffee', 'Турско кафе, налято от медно джезве', 1300, 900),
+      photo('09_maidens_tower', 'Момината кула на Босфора по залез', 1300, 900),
+      photo('10_balat_street', 'Улица с цветни къщи в Балат', 1300, 900),
+      photo('11_galata_tower', 'Кулата Галата над покривите на Истанбул', 1600, 1067),
+      photo('12_bosphorus_bridge_night', 'Мостът над Босфора през нощта', 1600, 1067),
+      photo('13_grand_bazaar', 'Покритите улици на Капалъ чарши', 1300, 900),
+      photo('14_dervish', 'Въртящ се дервиш', 1300, 900),
+      photo('15_istiklal_tram', 'Червеният трамвай на „Истиклял“', 1300, 900),
+      photo('16_mosque_courtyard', 'Джамия, видяна през арките на двора ѝ', 1300, 900),
+    ],
+    enquiry: {
+      enabled: false,
+      cta: 'Изпрати запитване',
+    },
+    seo: {
+      title: 'Истанбул по женски: 8 март под светлините на Босфора | Amelia Travel',
+      description:
+        '5-дневно пътуване до Истанбул само за жени за 8 март: Султанахмет, „Света София“, „Топкапъ“ и Балат с екскурзовод на български, круиз и празнична вечеря на Босфора.',
+    },
+    source: {
+      legacyUrl: 'https://ameliatravel.bg/tour-item/istanbul-tour/',
+    },
+    departureReturn: {
+      departure: 'Летище Истанбул',
+      return: 'Летище Истанбул',
     },
   };
 }
