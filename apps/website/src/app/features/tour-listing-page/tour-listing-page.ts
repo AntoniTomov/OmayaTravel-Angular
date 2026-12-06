@@ -13,6 +13,7 @@ import {
 } from '../../shared/content/tour-departures';
 import { tourDepartureDate } from '../../shared/content/tour-content';
 import { OmayaAnalytics } from '../../shared/analytics/omaya-analytics';
+import { OmayaI18n } from '../../shared/i18n/omaya-i18n';
 import {
   TOUR_CARDS,
   TourCardContent,
@@ -67,6 +68,7 @@ const CATEGORIES: readonly TourCategory[] = [
 export class TourListingPage {
   private readonly route = inject(ActivatedRoute);
   private readonly analytics = inject(OmayaAnalytics);
+  protected readonly i18n = inject(OmayaI18n);
   private readonly routeData = toSignal(this.route.data, {
     initialValue: this.route.snapshot.data,
   });
@@ -241,7 +243,10 @@ export class TourListingPage {
         location.length === 0 || card.destination.toLowerCase().includes(location);
       const matchesCategory =
         filters.categories.length === 0 || filters.categories.includes(card.category);
-      const matchesPrice = price >= filters.minPrice && price <= filters.maxPrice;
+      // The price range spans Omaya's tour cards, so only pages with the filter sidebar apply it:
+      // a fixed list such as Amelia's short trips must not drop a tour priced outside that range.
+      const matchesPrice =
+        !this.page().showFilters || (price >= filters.minPrice && price <= filters.maxPrice);
       const tour = tourForPath(card.target);
       const monthNumber = DEPARTURE_MONTH_NAMES.findIndex((name) => name === filters.month) + 1;
       const year = this.calendarYear();

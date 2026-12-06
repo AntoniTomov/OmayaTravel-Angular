@@ -36,6 +36,8 @@ export function tourDepartureDate(departure: TourDeparture): string {
 }
 
 export interface TourHighlight {
+  /** Shown in bold before the title text, e.g. the place a highlight is about. */
+  lead?: string;
   title: TourLinkedTitle;
   image: TourImage;
   icon?: string;
@@ -2931,6 +2933,10 @@ export function findTourBySlug(
     return createAmeliaIstanbulTour();
   }
 
+  if (siteId === 'amelia' && slug === 'morocco-short-tour') {
+    return createAmeliaMoroccoShortTour();
+  }
+
   if (slug === MOROCCO_WOMEN_ONLY_TOUR_SLUG) {
     return createMoroccoWomenOnlyTour();
   }
@@ -5464,6 +5470,311 @@ function createAmeliaIstanbulTour(): TourDetailContent {
     departureReturn: {
       departure: 'Летище Истанбул',
       return: 'Летище Истанбул',
+    },
+  };
+}
+
+// Amelia's five-day Marrakech, Agafay and Essaouira trip, listed under Кратки пътувания.
+// The 12-day Morocco tour's questions that hold for this trip as they are. Left out: those about
+// setting off together from Sofia, the two age-band dates, the route's fitness and season, and
+// withdrawing cash or buying a SIM in Casablanca or Fes.
+const AMELIA_MOROCCO_SHORT_FAQ_QUESTIONS: readonly string[] = [
+  'Мога ли да доведа сина си, партньора си или мъж от семейството?',
+  'Какво да очаквам от престоя в риад?',
+  'Как да се обличам по време на пътуването?',
+  'Нужна ли ми е виза за Мароко?',
+  'Откъде да изтегля или обменя пари в брой за пътуването?',
+  'Трябва ли ми адаптер за контактите?',
+  'Може ли да се пие вода от чешмата?',
+  'Как да се пазаря в суковете?',
+  'Какво да знам за бакшишите?',
+  'Безопасно ли е да се пътува в Мароко?',
+  'Нужни ли са ваксини или здравни предпазни мерки?',
+  'На какъв език се говори и трябва ли да знам арабски?',
+  'Каква храна да очаквам и съобразявате ли се с хранителни режими?',
+];
+
+function createAmeliaMoroccoShortTour(): TourDetailContent {
+  const moroccoFaq = createAmeliaMoroccoTour()?.faq;
+  const highlightImage = (name: string, alt: string): TourImage => ({
+    src: `/assets/images/amelia/tours/morocco-short/highlights/${name}.webp`,
+    alt,
+    width: 300,
+    height: 300,
+  });
+
+  return {
+    id: 'amelia-morocco-short-tour',
+    slug: 'morocco-short-tour',
+    title: 'Кратко бягство в Мароко',
+    fitnessLevel: 'Easy',
+    destination: {
+      country: 'Мароко',
+      region: 'Маракеш, пустинята Агафай, Есауира',
+      startLocation: 'Маракеш',
+      endLocation: 'Маракеш',
+    },
+    category: 'Само за жени',
+    duration: {
+      days: 5,
+      nights: 4,
+    },
+    price: {
+      amount: 1150,
+      currency: 'EUR',
+      unit: 'човек',
+    },
+    groupSize: {
+      min: 10,
+      max: 16,
+    },
+    departures: ['2027-02-09'],
+    departureNotes: { '2027-02-09': 'всички възрасти' },
+    heroImage: {
+      src: '/assets/images/amelia/tours/morocco-short/morocco-short-hero.webp',
+      alt: 'Зала в риад с мозайки зелидж, резбован таван и марокански фенери',
+      width: 1600,
+      height: 1067,
+    },
+    introduction: [
+      'Пет дни, три съвсем различни лица на Мароко.',
+      'Започваме в Маракеш – с мозайките на Бен Юсеф, скритите градини на медината и традиционен хамам. После се отправяме към каменистата пустиня Агафай, където ще готвим заедно, ще посрещнем залеза сред хълмовете и ще спим под звездите. Завършваме на брега на Атлантика, в Есауира – с бяла медина, сини лодки и океански вятър.',
+      'Пътуването е кратко, но не и претъпкано. Нужни са ти само няколко дни отпуск, а се връщаш с усещането, че си била далеч по-дълго. Подходящо е, ако за първи път обмисляш пътуване в група от жени, ако искаш да опознаеш Мароко, преди да се впуснеш в по-голямо приключение, или просто имаш нужда от глътка въздух, без да пренареждаш целия си живот.',
+      'Пътуваме в малка група, с местна екскурзоводка и жена от нашия екип.',
+    ],
+    highlights: [
+      {
+        lead: "Обяд в Amal Women's Training Center.",
+        title: {
+          text: 'Първият ти обяд в Маракеш е в кухня, в която жени учат занаят и си стъпват на краката.',
+          linkText: '',
+          link: '',
+        },
+        image: highlightImage(
+          'amal-lunch',
+          'Марокански обяд с таджин, супа и сладкиши на кръгла маса',
+        ),
+      },
+      {
+        lead: 'Медресето Бен Юсеф.',
+        title: {
+          text: 'Мозайки зелидж, резбован кедър и тишина насред шума на медината.',
+          linkText: '',
+          link: '',
+        },
+        image: highlightImage(
+          'ben-youssef',
+          'Дворът на медресето Бен Юсеф с мозайки зелидж и басейн',
+        ),
+      },
+      {
+        lead: 'Традиционен хамам.',
+        title: {
+          text: 'Мароканският ритуал, след който ще се чувстваш като нова.',
+          linkText: '',
+          link: '',
+        },
+        image: highlightImage('hammam', 'Мраморна зала на традиционен хамам'),
+      },
+      {
+        lead: 'Готварски уоркшоп в пустинята Агафай.',
+        title: {
+          text: '',
+          linkText: '',
+          link: '',
+        },
+        image: highlightImage(
+          'agafay-cooking',
+          'Тераса на пустинния лагер в Агафай с гледка към хълмовете и Високия Атлас',
+        ),
+      },
+      {
+        lead: 'Есауира.',
+        title: {
+          text: 'Океански вятър, сини врати, сини лодки и свободен следобед, който сама решаваш как да прекараш.',
+          linkText: '',
+          link: '',
+        },
+        image: highlightImage('essaouira', 'Сини рибарски лодки пред крепостта Скала в Есауира'),
+      },
+    ],
+    included: [
+      'Англоговоряща жена екскурзовод през цялата 5-дневна програма (при наличност)',
+      'Частен транспорт по време на целия маршрут, включително летищни трансфери',
+      'Обиколка на Маракеш с екскурзовод (включително входни такси за медресето Бен Юсеф и Le Jardin Secret)',
+      "Обяд в Amal Women's Training Center на ден 1",
+      'Разходка по залез с екскурзовод в пустинята Агафай',
+      'Пешеходна обиколка на Есауира с екскурзовод',
+      'Кулинарен клас в Агафай',
+      'Вечеря в Агафай',
+      'Хамам в Маракеш',
+      'Представител на Amelia Travel',
+      'Туристическа медицинска застраховка',
+    ],
+    notIncluded: [
+      'Международни полети',
+      'Трансфер от/до летище София',
+      'Хранения, които не са споменати в програмата',
+      'Напитки, лични разходи и бакшиши',
+      'Доплащане за единична стая - 350 EUR',
+    ],
+    itinerary: [
+      {
+        day: 1,
+        title: 'Пристигане в Маракеш и първи открития',
+        description:
+          "Сутринта пристигаме на летище Маракеш Менара, където те посреща нашата местна представителка. С частен трансфер се отправяме към риада в сърцето на медината (около 20–30 минути). Обядваме в Amal Women's Training Center в квартал Гелиз. Това е социално предприятие, което подкрепя жени в неравностойно положение в Мароко, като ги обучава за работа в кухнята и им помага да си намерят работа. Обядът се сервира в тих вътрешен двор с градина и е чудесно първо запознанство с мароканското гостоприемство и кухня. Следобедът е свободен. Можеш да си починеш след пътуването или да се разходиш из Казбата или Мелах – историческия еврейски квартал на Маракеш. Вечерта също е свободна.",
+        descriptionHighlights: [{ term: "Amal Women's Training Center" }],
+        accommodation: 'Нощувка в Маракеш',
+        meals: ['обяд'],
+      },
+      {
+        day: 2,
+        title: 'Маракеш: история, градини и традиционен хамам',
+        description:
+          'Започваме деня с медресето Бен Юсеф – някогашно ислямско училище и един от най-забележителните исторически паметници на Маракеш, запазен и до днес във впечатляващ вид. Ще видиш фините мозайки в традиционната техника зелидж, резбования кедър и тихите вътрешни дворове. Продължаваме към Le Jardin Secret („Тайната градина“) – реставрирана историческа градина, скрита в медината, където можеш да избягаш за малко от шума на суковете. Обядът е свободен, в местен ресторант по твой избор. Следобед ще имаш възможност да посетиш традиционен марокански хамам – един от най-обичаните ритуали за грижа за тялото в Мароко. Останалата част от следобеда и вечерта е свободна.',
+        descriptionHighlights: [{ term: 'медресето Бен Юсеф' }, { term: 'Le Jardin Secret' }],
+        extras: [
+          {
+            label: 'Следобед (включено)',
+            title: 'Традиционен хамам в Les Bains de Azahara – Clay Pack (1 ч. 45 мин.)',
+            description:
+              'Традиционен хамам, ексфолиране с ръкавица кеса и черен евкалиптов сапун, маска с зелена, червена, розова или бяла глина и 1 час релаксиращ или дрениращ масаж.',
+          },
+        ],
+        accommodation: 'Нощувка в Маракеш',
+        meals: ['закуска'],
+      },
+      {
+        day: 3,
+        title: 'Пустинята Агафай: почивка и нощ под звездите',
+        description:
+          'След закуска се отправяме към пустинята Агафай, на около 45–60 минути югозападно от Маракеш. По пътя градът постепенно остава зад нас, а пред очите ни се разкриват скалисти пустинни хълмове с хубава гледка към Високия Атлас. В пустинния лагер се настаняваме, когато стаите са готови, а след това имаш свободно време да си починеш край басейна или да се наслаждаваш на гледката. По залез се отправяме на спокойна разходка с екскурзовод из хълмовете на Агафай, докато слънцето оцветява скалистата пустиня в златисто. Вечерта вечеряме в лагера с традиционна музика на живо, а после оставаме под звездите.',
+        descriptionHighlights: [{ term: 'пустинята Агафай' }],
+        accommodation: 'Нощувка в пустинята Агафай',
+        meals: ['закуска', 'вечеря'],
+      },
+      {
+        day: 4,
+        title: 'Есауира: атлантическото крайбрежие и медината',
+        description:
+          'След закуска тръгваме от Агафай към Есауира, на атлантическото крайбрежие. Пътуването с буса е около 3–3,5 часа. Около обяд се отправяме на пешеходна обиколка на Есауира с екскурзовод. Разглеждаме крепостните стени Скала дьо ла Вил от XVIII век, издигащи се над океана, с редицата бронзови оръдия, медината (обект на ЮНЕСКО) с белите улички, сините врати, занаятчийските работилници и художествените галерии, както и оживеното рибарско пристанище със сините лодки и местните рибари, които разтоварват улова си. Обядът е свободен, в местен ресторант, и е добър момент да опиташ пресни морски дарове. Следобед имаш свободно време: можеш сама да разгледаш медината и магазинчетата на занаятчиите, да се разходиш по плажа или да седнеш в кафене край морето. Късно следобед потегляме обратно към Маракеш и пристигаме вечерта, около 19:30–20:00.',
+        descriptionHighlights: [
+          { term: 'пешеходна обиколка на Есауира' },
+          { term: 'Скала дьо ла Вил' },
+        ],
+        accommodation: 'Нощувка в Маракеш',
+        meals: ['закуска'],
+      },
+      {
+        day: 5,
+        title: 'Отпътуване от Маракеш',
+        description:
+          'Рано сутринта освобождаваме стаите и те отвеждаме с частен трансфер до летище Маракеш Менара за обратния полет.',
+        accommodation: null,
+        meals: [],
+      },
+    ],
+    // The gallery grid repeats a six-photo pattern: the 1st and 3rd get a tall slot and the 5th a
+    // wide one, so portrait photos sit at 1, 3, 7 and 9 and wide ones (rugs, Essaouira) at 5 and 11. Twelve
+    // photos fill the pattern twice over, leaving no empty slot in the last row.
+    // The souk and rugs are copies of the 12-day tour's only Marrakech photos: under its paths they
+    // would be served as that tour's small AVIF copies and look soft in this grid's larger slots.
+    gallery: [
+      {
+        src: '/assets/images/amelia/tours/morocco-short/gallery/01_moroccan-lunch.webp',
+        alt: 'Марокански обяд с таджин, супа и сладкиши на кръгла маса',
+        width: 734,
+        height: 1100,
+      },
+      {
+        src: '/assets/images/amelia/tours/morocco-short/gallery/06_marrakech-souk.webp',
+        alt: 'Сук в медината на Маракеш',
+        width: 1100,
+        height: 550,
+      },
+      {
+        src: '/assets/images/amelia/tours/morocco-short/gallery/08_jardin-secret.webp',
+        alt: 'Кафене под чадъри в Le Jardin Secret, Маракеш',
+        width: 825,
+        height: 1100,
+      },
+      {
+        src: '/assets/images/amelia/tours/morocco-short/gallery/02_ben-youssef.webp',
+        alt: 'Дворът на медресето Бен Юсеф с мозайки зелидж и басейн',
+        width: 1100,
+        height: 730,
+      },
+      {
+        src: '/assets/images/amelia/tours/morocco-short/gallery/07_marrakech-rugs.webp',
+        alt: 'Килими под минаре в Маракеш',
+        width: 1100,
+        height: 550,
+      },
+      {
+        src: '/assets/images/amelia/tours/morocco-short/gallery/03_hammam.webp',
+        alt: 'Мраморна зала на традиционен хамам',
+        width: 1100,
+        height: 1100,
+      },
+      {
+        src: '/assets/images/amelia/tours/morocco-short/gallery/09_woodcarver.webp',
+        alt: 'Майстор резбар в работилницата си в медината',
+        width: 825,
+        height: 1100,
+      },
+      {
+        src: '/assets/images/amelia/tours/morocco-short/gallery/10_souk-masks.webp',
+        alt: 'Дървени маски на сергия в сука на Маракеш',
+        width: 825,
+        height: 1100,
+      },
+      {
+        src: '/assets/images/amelia/tours/morocco-short/gallery/04_agafay-camp.webp',
+        alt: 'Тераса на пустинния лагер в Агафай с гледка към хълмовете и Високия Атлас',
+        width: 825,
+        height: 1100,
+      },
+      {
+        src: '/assets/images/amelia/tours/morocco-short/gallery/11_agafay-sunset.webp',
+        alt: 'Залез над пустинния лагер в Агафай',
+        width: 825,
+        height: 1100,
+      },
+      {
+        src: '/assets/images/amelia/tours/morocco-short/gallery/05_essaouira.webp',
+        alt: 'Сини рибарски лодки пред крепостта Скала в Есауира',
+        width: 1100,
+        height: 733,
+      },
+      {
+        src: '/assets/images/amelia/tours/morocco-short/gallery/12_agafay-hills.webp',
+        alt: 'Хълмовете на пустинята Агафай с Високия Атлас на хоризонта',
+        width: 825,
+        height: 1100,
+      },
+    ],
+    faq: moroccoFaq && {
+      ...moroccoFaq,
+      items: moroccoFaq.items.filter((item) =>
+        AMELIA_MOROCCO_SHORT_FAQ_QUESTIONS.includes(item.question),
+      ),
+    },
+    enquiry: {
+      enabled: false,
+      cta: 'Изпрати запитване',
+    },
+    seo: {
+      title: 'Кратко бягство в Мароко | Amelia Travel',
+      description:
+        '5-дневно пътуване до Мароко само за жени: Маракеш, хамам, нощ в пустинния лагер в Агафай и Есауира на атлантическото крайбрежие.',
+    },
+    source: {
+      legacyUrl: 'https://ameliatravel.bg/tour-item/morocco-short-tour/',
+    },
+    departureReturn: {
+      departure: 'Летище София',
+      return: 'Летище София',
     },
   };
 }

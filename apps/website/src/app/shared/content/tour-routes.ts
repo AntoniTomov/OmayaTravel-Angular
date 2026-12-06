@@ -365,6 +365,16 @@ const ISTANBUL_ROUTE: TourRoute = [
   { name: { en: 'Istanbul', bg: 'Истанбул' }, lat: 41.0136, lng: 28.955, days: [5] },
 ];
 
+// Marrakech is the base: the group sleeps there on days 1, 2 and 4, with one night at a desert camp
+// in Agafay between. Essaouira is reached from Agafay on day 4, and the group drives back to
+// Marrakech that evening.
+const AMELIA_MOROCCO_SHORT_ROUTE: TourRoute = [
+  { name: { en: 'Marrakech', bg: 'Маракеш' }, lat: 31.6295, lng: -7.9811, days: [1, 2] },
+  { name: { en: 'Agafay Desert', bg: 'Пустинята Агафай' }, lat: 31.4386, lng: -8.1813, days: [3] },
+  { name: { en: 'Essaouira', bg: 'Есауира' }, lat: 31.5085, lng: -9.7595, days: [4] },
+  { name: { en: 'Marrakech', bg: 'Маракеш' }, lat: 31.6295, lng: -7.9811, days: [5] },
+];
+
 /** Keyed by tour slug; tours that share an itinerary share a route. */
 const TOUR_ROUTES: Readonly<Record<string, TourRoute>> = {
   'morocco-tour': MOROCCO_ROUTE,
@@ -384,6 +394,7 @@ const TOUR_ROUTES: Readonly<Record<string, TourRoute>> = {
   'armenia-tour': ARMENIA_ROUTE,
   'peru-tour': PERU_ROUTE,
   'istanbul-tour': ISTANBUL_ROUTE,
+  'morocco-short-tour': AMELIA_MOROCCO_SHORT_ROUTE,
 };
 
 export function findTourRoute(slug: string | null | undefined): TourRoute | undefined {

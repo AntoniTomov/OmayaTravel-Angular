@@ -52,6 +52,7 @@ const tourListingPageRoutes = [
   'tours-list',
   'classic-tours',
   'women-only-tours',
+  'short-trips',
   'solo-travellers-tours',
   'all-ages-tours',
   'calendar-2027/september',
