@@ -40,6 +40,7 @@ export const PUBLIC_TOUR_SLUGS = [
   'bulgaria-beyond-the-ordinary',
   'india-mumbai-ajanta-ellora-kanha-tour',
   'india-tour',
+  'istanbul-tour',
   'kyrgyzstan-tour',
   'morocco-tour',
   'namibia-tour',

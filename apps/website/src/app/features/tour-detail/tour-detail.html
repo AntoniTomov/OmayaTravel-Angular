@@ -179,7 +179,11 @@
               }
             </p>
 
-            @for (paragraph of tour.introduction; track introductionTrackText(paragraph)) {
+            @for (
+              paragraph of tour.introduction;
+              track introductionTrackText(paragraph);
+              let paragraphIndex = $index
+            ) {
               <p>
                 @if (isLinkedParagraph(paragraph)) {
                   {{ paragraph.text }}
@@ -191,6 +195,13 @@
                   {{ paragraph }}
                 }
               </p>
+              @if (tour.introductionList?.after === paragraphIndex) {
+                <ul class="tour-detail__intro-list">
+                  @for (item of tour.introductionList?.items; track item) {
+                    <li>{{ item }}</li>
+                  }
+                </ul>
+              }
             }
           </section>
 
@@ -436,6 +447,27 @@
                         }
                       }
                     </p>
+                    @for (extra of day.extras ?? []; track extra.title) {
+                      <div class="tour-detail__day-extra">
+                        <p class="tour-detail__day-extra-title">
+                          <span class="tour-detail__day-extra-label">{{ extra.label }}:&nbsp;</span>
+                          <strong>{{ extra.title }}</strong>
+                          @if (extra.price) {
+                            ({{ extra.price }})
+                          }
+                        </p>
+                        @if (extra.description) {
+                          <p>{{ extra.description }}</p>
+                        }
+                        @if (extra.options?.length) {
+                          <ul>
+                            @for (option of extra.options; track option) {
+                              <li>{{ option }}</li>
+                            }
+                          </ul>
+                        }
+                      </div>
+                    }
                     @if (day.accommodation) {
                       <p class="tour-detail__day-detail">
                         <mat-icon aria-hidden="true">home</mat-icon>

@@ -138,6 +138,7 @@ describe('app routes', () => {
           ![
             'armenia-tour',
             'india-tour',
+            'istanbul-tour',
             'namibia-tour',
             'peru-tour',
             'saudi-arabia-tour',

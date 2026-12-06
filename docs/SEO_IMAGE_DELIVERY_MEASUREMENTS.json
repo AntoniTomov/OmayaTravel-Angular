@@ -5175,6 +5175,55 @@
       "webBytes": 131544
     },
     {
+      "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
+      "width": 2560,
+      "height": 1183,
+      "originalBytes": 397512,
+      "webBytes": 241319
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
+      "width": 320,
+      "variant": "responsive",
+      "webBytes": 8847
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
+      "width": 480,
+      "variant": "responsive",
+      "webBytes": 16856
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
+      "width": 640,
+      "variant": "responsive",
+      "webBytes": 27952
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
+      "width": 800,
+      "variant": "responsive",
+      "webBytes": 40700
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
+      "width": 960,
+      "variant": "responsive",
+      "webBytes": 54199
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
+      "width": 1440,
+      "variant": "responsive",
+      "webBytes": 101231
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
+      "width": 1920,
+      "variant": "responsive",
+      "webBytes": 148684
+    },
+    {
       "source": "/assets/images/amelia/tours/peru/gallery/01_machu_picchu_llama.webp",
       "width": 1300,
       "height": 867,
@@ -5940,6 +5989,610 @@
       "webBytes": 85483
     },
     {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/01_bosphorus_ferry.webp",
+      "width": 1600,
+      "height": 1067,
+      "originalBytes": 291552,
+      "webBytes": 155672
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/01_bosphorus_ferry.webp",
+      "width": 320,
+      "variant": "responsive",
+      "webBytes": 11254
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/01_bosphorus_ferry.webp",
+      "width": 480,
+      "variant": "responsive",
+      "webBytes": 21137
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/01_bosphorus_ferry.webp",
+      "width": 640,
+      "variant": "responsive",
+      "webBytes": 34828
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/01_bosphorus_ferry.webp",
+      "width": 800,
+      "variant": "responsive",
+      "webBytes": 52025
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/01_bosphorus_ferry.webp",
+      "width": 960,
+      "variant": "responsive",
+      "webBytes": 65981
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/01_bosphorus_ferry.webp",
+      "width": 1440,
+      "variant": "responsive",
+      "webBytes": 114913
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/02_rooftop_photoshoot.webp",
+      "width": 1600,
+      "height": 1067,
+      "originalBytes": 380600,
+      "webBytes": 203515
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/02_rooftop_photoshoot.webp",
+      "width": 320,
+      "variant": "responsive",
+      "webBytes": 11074
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/02_rooftop_photoshoot.webp",
+      "width": 480,
+      "variant": "responsive",
+      "webBytes": 22648
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/02_rooftop_photoshoot.webp",
+      "width": 640,
+      "variant": "responsive",
+      "webBytes": 39038
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/02_rooftop_photoshoot.webp",
+      "width": 800,
+      "variant": "responsive",
+      "webBytes": 58772
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/02_rooftop_photoshoot.webp",
+      "width": 960,
+      "variant": "responsive",
+      "webBytes": 76628
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/02_rooftop_photoshoot.webp",
+      "width": 1440,
+      "variant": "responsive",
+      "webBytes": 143319
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/03_basilica_cistern.webp",
+      "width": 1300,
+      "height": 900,
+      "originalBytes": 272136,
+      "webBytes": 139350
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/03_basilica_cistern.webp",
+      "width": 320,
+      "variant": "responsive",
+      "webBytes": 12329
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/03_basilica_cistern.webp",
+      "width": 480,
+      "variant": "responsive",
+      "webBytes": 25860
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/03_basilica_cistern.webp",
+      "width": 640,
+      "variant": "responsive",
+      "webBytes": 42746
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/03_basilica_cistern.webp",
+      "width": 800,
+      "variant": "responsive",
+      "webBytes": 60624
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/03_basilica_cistern.webp",
+      "width": 960,
+      "variant": "responsive",
+      "webBytes": 79998
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/04_old_city_skyline.webp",
+      "width": 1300,
+      "height": 900,
+      "originalBytes": 183016,
+      "webBytes": 105180
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/04_old_city_skyline.webp",
+      "width": 320,
+      "variant": "responsive",
+      "webBytes": 8934
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/04_old_city_skyline.webp",
+      "width": 480,
+      "variant": "responsive",
+      "webBytes": 17549
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/04_old_city_skyline.webp",
+      "width": 640,
+      "variant": "responsive",
+      "webBytes": 28970
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/04_old_city_skyline.webp",
+      "width": 800,
+      "variant": "responsive",
+      "webBytes": 41492
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/04_old_city_skyline.webp",
+      "width": 960,
+      "variant": "responsive",
+      "webBytes": 56306
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/05_grand_bazaar_lamps.webp",
+      "width": 800,
+      "height": 1100,
+      "originalBytes": 240710,
+      "webBytes": 133872
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/05_grand_bazaar_lamps.webp",
+      "width": 320,
+      "variant": "responsive",
+      "webBytes": 26093
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/05_grand_bazaar_lamps.webp",
+      "width": 480,
+      "variant": "responsive",
+      "webBytes": 52415
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/05_grand_bazaar_lamps.webp",
+      "width": 640,
+      "variant": "responsive",
+      "webBytes": 80393
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/06_balat_houses.webp",
+      "width": 1300,
+      "height": 900,
+      "originalBytes": 269710,
+      "webBytes": 145257
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/06_balat_houses.webp",
+      "width": 320,
+      "variant": "responsive",
+      "webBytes": 13022
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/06_balat_houses.webp",
+      "width": 480,
+      "variant": "responsive",
+      "webBytes": 25532
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/06_balat_houses.webp",
+      "width": 640,
+      "variant": "responsive",
+      "webBytes": 41842
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/06_balat_houses.webp",
+      "width": 800,
+      "variant": "responsive",
+      "webBytes": 58270
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/06_balat_houses.webp",
+      "width": 960,
+      "variant": "responsive",
+      "webBytes": 77122
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/07_whirling_dervishes.webp",
+      "width": 1300,
+      "height": 900,
+      "originalBytes": 74554,
+      "webBytes": 49451
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/07_whirling_dervishes.webp",
+      "width": 320,
+      "variant": "responsive",
+      "webBytes": 7525
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/07_whirling_dervishes.webp",
+      "width": 480,
+      "variant": "responsive",
+      "webBytes": 13396
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/07_whirling_dervishes.webp",
+      "width": 640,
+      "variant": "responsive",
+      "webBytes": 19191
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/07_whirling_dervishes.webp",
+      "width": 800,
+      "variant": "responsive",
+      "webBytes": 26004
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/07_whirling_dervishes.webp",
+      "width": 960,
+      "variant": "responsive",
+      "webBytes": 33191
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/08_turkish_coffee.webp",
+      "width": 1300,
+      "height": 900,
+      "originalBytes": 113232,
+      "webBytes": 63636
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/08_turkish_coffee.webp",
+      "width": 320,
+      "variant": "responsive",
+      "webBytes": 8140
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/08_turkish_coffee.webp",
+      "width": 480,
+      "variant": "responsive",
+      "webBytes": 14232
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/08_turkish_coffee.webp",
+      "width": 640,
+      "variant": "responsive",
+      "webBytes": 21739
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/08_turkish_coffee.webp",
+      "width": 800,
+      "variant": "responsive",
+      "webBytes": 29710
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/08_turkish_coffee.webp",
+      "width": 960,
+      "variant": "responsive",
+      "webBytes": 38581
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/09_maidens_tower.webp",
+      "width": 1300,
+      "height": 900,
+      "originalBytes": 74388,
+      "webBytes": 40042
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/09_maidens_tower.webp",
+      "width": 320,
+      "variant": "responsive",
+      "webBytes": 4450
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/09_maidens_tower.webp",
+      "width": 480,
+      "variant": "responsive",
+      "webBytes": 8390
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/09_maidens_tower.webp",
+      "width": 640,
+      "variant": "responsive",
+      "webBytes": 12950
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/09_maidens_tower.webp",
+      "width": 800,
+      "variant": "responsive",
+      "webBytes": 18718
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/09_maidens_tower.webp",
+      "width": 960,
+      "variant": "responsive",
+      "webBytes": 24889
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/10_balat_street.webp",
+      "width": 1300,
+      "height": 900,
+      "originalBytes": 239970,
+      "webBytes": 126630
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/10_balat_street.webp",
+      "width": 320,
+      "variant": "responsive",
+      "webBytes": 11819
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/10_balat_street.webp",
+      "width": 480,
+      "variant": "responsive",
+      "webBytes": 23188
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/10_balat_street.webp",
+      "width": 640,
+      "variant": "responsive",
+      "webBytes": 36377
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/10_balat_street.webp",
+      "width": 800,
+      "variant": "responsive",
+      "webBytes": 51370
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/10_balat_street.webp",
+      "width": 960,
+      "variant": "responsive",
+      "webBytes": 68837
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/11_galata_tower.webp",
+      "width": 1600,
+      "height": 1067,
+      "originalBytes": 251056,
+      "webBytes": 131617
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/11_galata_tower.webp",
+      "width": 320,
+      "variant": "responsive",
+      "webBytes": 8360
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/11_galata_tower.webp",
+      "width": 480,
+      "variant": "responsive",
+      "webBytes": 15523
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/11_galata_tower.webp",
+      "width": 640,
+      "variant": "responsive",
+      "webBytes": 25913
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/11_galata_tower.webp",
+      "width": 800,
+      "variant": "responsive",
+      "webBytes": 39489
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/11_galata_tower.webp",
+      "width": 960,
+      "variant": "responsive",
+      "webBytes": 49816
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/11_galata_tower.webp",
+      "width": 1440,
+      "variant": "responsive",
+      "webBytes": 93017
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/12_bosphorus_bridge_night.webp",
+      "width": 1600,
+      "height": 1067,
+      "originalBytes": 109106,
+      "webBytes": 59899
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/12_bosphorus_bridge_night.webp",
+      "width": 320,
+      "variant": "responsive",
+      "webBytes": 4643
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/12_bosphorus_bridge_night.webp",
+      "width": 480,
+      "variant": "responsive",
+      "webBytes": 9239
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/12_bosphorus_bridge_night.webp",
+      "width": 640,
+      "variant": "responsive",
+      "webBytes": 14314
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/12_bosphorus_bridge_night.webp",
+      "width": 800,
+      "variant": "responsive",
+      "webBytes": 21932
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/12_bosphorus_bridge_night.webp",
+      "width": 960,
+      "variant": "responsive",
+      "webBytes": 26693
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/12_bosphorus_bridge_night.webp",
+      "width": 1440,
+      "variant": "responsive",
+      "webBytes": 47293
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/13_grand_bazaar.webp",
+      "width": 1300,
+      "height": 900,
+      "originalBytes": 242878,
+      "webBytes": 127584
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/13_grand_bazaar.webp",
+      "width": 320,
+      "variant": "responsive",
+      "webBytes": 14572
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/13_grand_bazaar.webp",
+      "width": 480,
+      "variant": "responsive",
+      "webBytes": 27682
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/13_grand_bazaar.webp",
+      "width": 640,
+      "variant": "responsive",
+      "webBytes": 43260
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/13_grand_bazaar.webp",
+      "width": 800,
+      "variant": "responsive",
+      "webBytes": 59147
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/13_grand_bazaar.webp",
+      "width": 960,
+      "variant": "responsive",
+      "webBytes": 76332
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/14_dervish.webp",
+      "width": 1300,
+      "height": 900,
+      "originalBytes": 94492,
+      "webBytes": 28868
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/14_dervish.webp",
+      "width": 320,
+      "variant": "responsive",
+      "webBytes": 3020
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/14_dervish.webp",
+      "width": 480,
+      "variant": "responsive",
+      "webBytes": 5243
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/14_dervish.webp",
+      "width": 640,
+      "variant": "responsive",
+      "webBytes": 7482
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/14_dervish.webp",
+      "width": 800,
+      "variant": "responsive",
+      "webBytes": 10525
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/14_dervish.webp",
+      "width": 960,
+      "variant": "responsive",
+      "webBytes": 14110
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/15_istiklal_tram.webp",
+      "width": 1300,
+      "height": 900,
+      "originalBytes": 240838,
+      "webBytes": 123102
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/15_istiklal_tram.webp",
+      "width": 320,
+      "variant": "responsive",
+      "webBytes": 14107
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/15_istiklal_tram.webp",
+      "width": 480,
+      "variant": "responsive",
+      "webBytes": 27046
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/15_istiklal_tram.webp",
+      "width": 640,
+      "variant": "responsive",
+      "webBytes": 41214
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/15_istiklal_tram.webp",
+      "width": 800,
+      "variant": "responsive",
+      "webBytes": 57382
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/15_istiklal_tram.webp",
+      "width": 960,
+      "variant": "responsive",
+      "webBytes": 73480
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/16_mosque_courtyard.webp",
+      "width": 1300,
+      "height": 900,
+      "originalBytes": 152806,
+      "webBytes": 87785
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/16_mosque_courtyard.webp",
+      "width": 320,
+      "variant": "responsive",
+      "webBytes": 8849
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/16_mosque_courtyard.webp",
+      "width": 480,
+      "variant": "responsive",
+      "webBytes": 16901
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/16_mosque_courtyard.webp",
+      "width": 640,
+      "variant": "responsive",
+      "webBytes": 25902
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/16_mosque_courtyard.webp",
+      "width": 800,
+      "variant": "responsive",
+      "webBytes": 36505
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/gallery/16_mosque_courtyard.webp",
+      "width": 960,
+      "variant": "responsive",
+      "webBytes": 48372
+    },
+    {
       "source": "/assets/images/amelia/tours/peru/peru-hero.webp",
       "width": 320,
       "variant": "hero-mobile",
@@ -5976,6 +6629,42 @@
       "webBytes": 117131
     },
     {
+      "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
+      "width": 320,
+      "variant": "hero-mobile",
+      "webBytes": 15964
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
+      "width": 480,
+      "variant": "hero-mobile",
+      "webBytes": 30219
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
+      "width": 640,
+      "variant": "hero-mobile",
+      "webBytes": 46500
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
+      "width": 840,
+      "variant": "hero-mobile",
+      "webBytes": 68495
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
+      "width": 960,
+      "variant": "hero-mobile",
+      "webBytes": 81075
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
+      "width": 1103,
+      "variant": "hero-mobile",
+      "webBytes": 99608
+    },
+    {
       "source": "/assets/images/amelia/tours/peru/peru-card.webp",
       "width": 320,
       "height": 288,
@@ -6006,6 +6695,38 @@
       "variant": "featured-trip-mobile",
       "quality": 70,
       "webBytes": 96280
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/istanbul-card.webp",
+      "width": 320,
+      "height": 288,
+      "variant": "featured-trip-mobile",
+      "quality": 70,
+      "webBytes": 28625
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/istanbul-card.webp",
+      "width": 480,
+      "height": 432,
+      "variant": "featured-trip-mobile",
+      "quality": 70,
+      "webBytes": 58407
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/istanbul-card.webp",
+      "width": 560,
+      "height": 504,
+      "variant": "featured-trip-mobile",
+      "quality": 70,
+      "webBytes": 74866
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/istanbul-card.webp",
+      "width": 712,
+      "height": 641,
+      "variant": "featured-trip-mobile",
+      "quality": 70,
+      "webBytes": 117349
     },
     {
       "source": "/assets/images/amelia/tours/peru/peru-card.webp",
@@ -6042,6 +6763,42 @@
       "quality": 70,
       "originalBytes": 163534,
       "webBytes": 137108
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/istanbul-card.webp",
+      "width": 320,
+      "height": 400,
+      "variant": "featured-trip-wide",
+      "quality": 70,
+      "originalBytes": 148892,
+      "webBytes": 33887
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/istanbul-card.webp",
+      "width": 480,
+      "height": 600,
+      "variant": "featured-trip-wide",
+      "quality": 70,
+      "originalBytes": 148892,
+      "webBytes": 66248
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/istanbul-card.webp",
+      "width": 640,
+      "height": 800,
+      "variant": "featured-trip-wide",
+      "quality": 70,
+      "originalBytes": 148892,
+      "webBytes": 100240
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/istanbul-card.webp",
+      "width": 712,
+      "height": 890,
+      "variant": "featured-trip-wide",
+      "quality": 70,
+      "originalBytes": 148892,
+      "webBytes": 146224
     }
   ]
 }

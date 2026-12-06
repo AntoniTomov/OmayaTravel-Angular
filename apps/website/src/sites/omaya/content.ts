@@ -50,6 +50,7 @@ export const OMAYA_SITE_CONTENT: SiteContent = {
     '/tour-item/namibia-tour/',
     '/tour-item/armenia-tour/',
     '/tour-item/peru-tour/',
+    '/tour-item/istanbul-tour/',
   ],
   pageSeo: [
     {
