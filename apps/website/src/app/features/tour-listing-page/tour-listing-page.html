@@ -93,7 +93,9 @@
                   />
                 </picture>
                 <div class="tour-listing__card-overlay">
-                  <span class="tour-listing__card-category">{{ card.category }}</span>
+                  @if (card.categoryLabel ?? card.category; as categoryLabel) {
+                    <span class="tour-listing__card-category">{{ categoryLabel }}</span>
+                  }
                   @if (isTourListPage()) {
                     <h2>{{ card.title }}</h2>
                     <p>{{ card.excerpt }}</p>
@@ -104,7 +106,9 @@
               @if (!isTourListPage()) {
                 <div class="tour-listing__card-body">
                   <h2>{{ card.title }}</h2>
-                  <strong>{{ card.price }} <span>/ per person</span></strong>
+                  <strong
+                    >{{ card.price }} <span>{{ i18n.t('homepage.perPerson') }}</span></strong
+                  >
                   <p>{{ card.excerpt }}</p>
                   <span class="tour-listing__duration">
                     <mat-icon aria-hidden="true">schedule</mat-icon>

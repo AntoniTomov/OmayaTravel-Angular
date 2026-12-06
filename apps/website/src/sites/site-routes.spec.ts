@@ -169,6 +169,14 @@ describe('Amelia tour content', () => {
     expect(isSiteRouteEnabled(OMAYA_SITE_CONFIG, '/tour-item/istanbul-tour/')).toBe(false);
   });
 
+  it('gives the Amelia Morocco short tour the 12-day tour questions that fit it', () => {
+    const tour = findTourBySlug('morocco-short-tour', 'amelia');
+
+    // Thirteen picked by question text: a renamed question in the 12-day tour drops out here.
+    expect(tour?.faq?.items).toHaveLength(13);
+    expect(tour?.faq?.heading).toBe(findTourBySlug('morocco-tour', 'amelia')?.faq?.heading);
+  });
+
   it('never mentions Omaya in Amelia tour copy or assets', () => {
     for (const slug of [
       'morocco-tour',
@@ -178,6 +186,7 @@ describe('Amelia tour content', () => {
       'armenia-tour',
       'peru-tour',
       'istanbul-tour',
+      'morocco-short-tour',
     ]) {
       const tour = findTourBySlug(slug, 'amelia');
 

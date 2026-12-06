@@ -86,7 +86,12 @@ const AMELIA_NAVIGATION_GROUPS: readonly NavigationGroup[] = [
   },
 ];
 
+// Standalone links render after the Дестинации dropdown, so Кратки пътувания sits right after it.
 const AMELIA_NAVIGATION_LINKS: readonly NavigationLink[] = [
+  {
+    label: 'Кратки пътувания',
+    target: '/short-trips/',
+  },
   {
     label: 'За нас',
     target: '/our-story/',
@@ -412,11 +417,13 @@ export const AMELIA_SITE_CONTENT: SiteContent = {
     '/armeniya-kratko-patuvane/',
     '/not-yet-but-soon/',
     '/destinations/',
+    '/short-trips/',
     '/tour-item/algeria-desert-expedition-tadrart-rouge/',
     '/tour-item/armenia-tour/',
     '/tour-item/india-tour/',
     '/tour-item/istanbul-tour/',
     '/tour-item/kyrgyzstan-tour/',
+    '/tour-item/morocco-short-tour/',
     '/tour-item/morocco-tour/',
     '/tour-item/namibia-tour/',
     '/tour-item/peru-tour/',
@@ -429,6 +436,12 @@ export const AMELIA_SITE_CONTENT: SiteContent = {
     '/404/',
   ],
   pageSeo: [
+    {
+      canonicalPath: '/short-trips/',
+      title: 'Кратки пътувания',
+      description:
+        'Кратки пътувания за жени в малки групи с Amelia Travel - няколко дни далеч от ежедневието, с внимателно подбрани маршрути и преживявания.',
+    },
     {
       canonicalPath: '/our-story/',
       title: 'За нас',

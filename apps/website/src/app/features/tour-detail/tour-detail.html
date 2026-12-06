@@ -210,6 +210,9 @@
                     @if (highlight.icon) {
                       <mat-icon aria-hidden="true">{{ highlight.icon }}</mat-icon>
                     }
+                    @if (highlight.lead) {
+                      <strong>{{ highlight.lead }}</strong>
+                    }
                     {{ highlight.title.text }}
                     @if (highlight.title.link) {
                       @if (isExternalLink(highlight.title.link)) {
