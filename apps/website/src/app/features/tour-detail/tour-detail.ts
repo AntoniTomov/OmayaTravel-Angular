@@ -120,7 +120,12 @@ const FITNESS_LEVEL_KEYS: Readonly<Record<string, `tourDetail.${string}`>> = {
     TourMap,
   ],
   templateUrl: './tour-detail.html',
-  styleUrls: ['./tour-detail.scss', './tour-detail-dates.scss', './tour-detail-rows.scss'],
+  styleUrls: [
+    './tour-detail.scss',
+    './tour-detail-dates.scss',
+    './tour-detail-rows.scss',
+    './tour-detail-extras.scss',
+  ],
 })
 export class TourDetail {
   private readonly route = inject(ActivatedRoute);

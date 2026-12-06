@@ -146,6 +146,29 @@ describe('Amelia tour content', () => {
     expect(isSiteRouteEnabled(OMAYA_SITE_CONFIG, '/tour-item/peru-tour/')).toBe(false);
   });
 
+  it('serves the Amelia Istanbul tour on Amelia only', () => {
+    const tour = findTourBySlug('istanbul-tour', 'amelia');
+
+    expect(tour?.title).toBe('Истанбул по женски: 8 март под светлините на Босфора');
+    expect(tour?.duration).toEqual({ days: 5, nights: 4 });
+    expect(tour?.price).toEqual({ amount: 585, currency: 'EUR', unit: 'човек' });
+    expect(tour?.groupSize).toEqual({ min: 10, max: 16 });
+    expect(tour?.departures).toEqual(['2027-03-05']);
+    expect(tour?.itinerary).toHaveLength(5);
+    // Breakfast after every night; the 8 March dinner and cruise is the one other meal.
+    expect(tour?.itinerary.map((day) => day.meals)).toEqual([
+      [],
+      ['закуска'],
+      ['закуска'],
+      ['закуска', 'вечеря'],
+      ['закуска'],
+    ]);
+    expect(tour?.highlights).toHaveLength(5);
+    expect(findTourBySlug('istanbul-tour', 'omaya')).toBeUndefined();
+    expect(isSiteRouteEnabled(AMELIA_SITE_CONFIG, '/tour-item/istanbul-tour/')).toBe(true);
+    expect(isSiteRouteEnabled(OMAYA_SITE_CONFIG, '/tour-item/istanbul-tour/')).toBe(false);
+  });
+
   it('never mentions Omaya in Amelia tour copy or assets', () => {
     for (const slug of [
       'morocco-tour',
@@ -154,6 +177,7 @@ describe('Amelia tour content', () => {
       'namibia-tour',
       'armenia-tour',
       'peru-tour',
+      'istanbul-tour',
     ]) {
       const tour = findTourBySlug(slug, 'amelia');
 

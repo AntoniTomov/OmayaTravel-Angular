@@ -13,6 +13,7 @@ import { DESTINATION_CONTENT } from './destination-content';
 const AMELIA_ONLY_TOUR_SLUGS = [
   'armenia-tour',
   'india-tour',
+  'istanbul-tour',
   'namibia-tour',
   'peru-tour',
   'saudi-arabia-tour',

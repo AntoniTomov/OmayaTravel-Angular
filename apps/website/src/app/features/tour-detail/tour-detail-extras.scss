@@ -1,0 +1,35 @@
+@use '../../../styles/tokens' as tokens;
+
+// The optional activities listed under an itinerary day (Amelia's Istanbul tour:
+// "Следобед (по желание)" with a price or packages).
+//
+// A separate stylesheet because tour-detail.scss already sits at its 16 kB component budget.
+
+.tour-detail__day-extra {
+  margin-top: 1.1rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--omaya-color-accent);
+}
+
+.tour-detail__day-extra p {
+  margin: 0;
+}
+
+.tour-detail__day-extra p + p,
+.tour-detail__day-extra ul {
+  margin-top: 0.4rem;
+}
+
+.tour-detail__day-extra-title strong {
+  color: tokens.$omaya-color-ink;
+}
+
+.tour-detail__day-extra-label {
+  color: var(--omaya-color-muted);
+}
+
+.tour-detail__day-extra ul {
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+}
