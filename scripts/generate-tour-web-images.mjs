@@ -382,6 +382,11 @@ const HERO_SOURCES = [
   "images/amelia/tours/istanbul/istanbul-hero.webp",
   "images/women-tours/Namibia/Fish_River_Canyon_hero.webp",
 ];
+// Where across the photograph the phone slice sits, 0 (left edge) to 1 (right edge), for heroes whose
+// subject is off centre. Must match the x of the tour's `heroImage.objectPosition`. Default 0.5.
+const HERO_MOBILE_ANCHOR_X = {
+  "images/amelia/tours/istanbul/istanbul-hero.webp": 0.2,
+};
 const HERO_HEIGHT_PX = 515;
 const MOBILE_HERO_MAX_VIEWPORT = 480;
 const MOBILE_HERO_WIDTHS = [320, 480, 640, 840, 960];
@@ -393,7 +398,9 @@ for (const relativePath of HERO_SOURCES) {
     meta.width,
     Math.round((meta.height * MOBILE_HERO_MAX_VIEWPORT) / HERO_HEIGHT_PX),
   );
-  const left = Math.round((meta.width - cropWidth) / 2);
+  const left = Math.round(
+    (meta.width - cropWidth) * (HERO_MOBILE_ANCHOR_X[relativePath] ?? 0.5),
+  );
   const widths = [
     ...MOBILE_HERO_WIDTHS.filter((width) => width < cropWidth),
     cropWidth,

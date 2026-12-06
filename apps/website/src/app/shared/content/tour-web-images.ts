@@ -196,7 +196,7 @@ export const TOUR_WEB_IMAGES: Readonly<Record<string, string>> = {
   '/assets/images/amelia/tours/peru/peru-hero.webp':
     '/assets/images/tour-web/51b8515e6971db31.avif',
   '/assets/images/amelia/tours/istanbul/istanbul-hero.webp':
-    '/assets/images/tour-web/a2af17ac222048e4.avif',
+    '/assets/images/tour-web/0a36bf879a4f0728.avif',
   '/assets/images/amelia/tours/armenia/gallery/01_sevanavank_path.webp':
     '/assets/images/tour-web/e6fc205df293d270.avif',
   '/assets/images/amelia/tours/armenia/gallery/02_khor_virap_ararat.webp':
@@ -508,7 +508,7 @@ export const TOUR_WEB_IMAGE_SRCSETS: Readonly<Record<string, string>> = {
   '/assets/images/amelia/tours/peru/peru-hero.webp':
     '/assets/images/tour-web/2b69f422f4dc6747.avif 320w, /assets/images/tour-web/677239d7d9b7ee3b.avif 480w, /assets/images/tour-web/ba67de4f1bdfa6a4.avif 640w, /assets/images/tour-web/b85103408402453d.avif 800w, /assets/images/tour-web/0ff4a5d3a4e02226.avif 960w, /assets/images/tour-web/9157c2262c467177.avif 1440w, /assets/images/tour-web/75645595ccfa1378.avif 1920w, /assets/images/tour-web/51b8515e6971db31.avif 2560w',
   '/assets/images/amelia/tours/istanbul/istanbul-hero.webp':
-    '/assets/images/tour-web/e68d06a94d76a22c.avif 320w, /assets/images/tour-web/b61854fb8e680f22.avif 480w, /assets/images/tour-web/b31d530a66e1ada3.avif 640w, /assets/images/tour-web/111bdd5012d24789.avif 800w, /assets/images/tour-web/9a13c2ce36480dd5.avif 960w, /assets/images/tour-web/b1fb1e27e9e31959.avif 1440w, /assets/images/tour-web/46525add65cd83a6.avif 1920w, /assets/images/tour-web/a2af17ac222048e4.avif 2560w',
+    '/assets/images/tour-web/934ee0f215717829.avif 320w, /assets/images/tour-web/6501b1a7d1e4d294.avif 480w, /assets/images/tour-web/321d64dbabc3075a.avif 640w, /assets/images/tour-web/45cba614fd0a6d98.avif 800w, /assets/images/tour-web/49587d5a4394143e.avif 960w, /assets/images/tour-web/8eef2cb667d33f41.avif 1440w, /assets/images/tour-web/0b581bf105b145d9.avif 1920w, /assets/images/tour-web/0a36bf879a4f0728.avif 2560w',
   '/assets/images/amelia/tours/armenia/gallery/01_sevanavank_path.webp':
     '/assets/images/tour-web/d56862edb43fb3db.avif 320w, /assets/images/tour-web/541f96947ce49a0e.avif 480w, /assets/images/tour-web/fc3e2f2d72851ffe.avif 640w, /assets/images/tour-web/e6fc205df293d270.avif 800w',
   '/assets/images/amelia/tours/armenia/gallery/02_khor_virap_ararat.webp':
@@ -686,7 +686,7 @@ export const TOUR_WEB_HERO_MOBILE_SRCSETS: Readonly<Record<string, string>> = {
   '/assets/images/amelia/tours/peru/peru-hero.webp':
     '/assets/images/tour-web/016d94e8d13cc72f.avif 320w, /assets/images/tour-web/3bf15c3ea45a4932.avif 480w, /assets/images/tour-web/021beb22667ee0bb.avif 640w, /assets/images/tour-web/3195158ba80b6bd9.avif 840w, /assets/images/tour-web/197bfaea1445d195.avif 960w, /assets/images/tour-web/a2cb5879bedd7c99.avif 1103w',
   '/assets/images/amelia/tours/istanbul/istanbul-hero.webp':
-    '/assets/images/tour-web/4877617e4aae772c.avif 320w, /assets/images/tour-web/bd4d2486e1e6a2a6.avif 480w, /assets/images/tour-web/d0b4156d09f0b7d7.avif 640w, /assets/images/tour-web/5d708fff783b6fef.avif 840w, /assets/images/tour-web/cdf2f51eff413223.avif 960w, /assets/images/tour-web/f3d1e8864395f9ea.avif 1103w',
+    '/assets/images/tour-web/9f144e8e5ec0ebb7.avif 320w, /assets/images/tour-web/263cadd623fcbdc8.avif 480w, /assets/images/tour-web/072dda410358d651.avif 640w, /assets/images/tour-web/08964be773449bc7.avif 840w, /assets/images/tour-web/ebaffa880bafc531.avif 960w, /assets/images/tour-web/26944605401662f0.avif 1103w',
 };
 // Centred crops of the blog, our-story and not-yet-but-soon heroes: phone up to 30rem, tablet up to 48rem. See PAGE_HERO_SOURCES in the generator.
 export const PAGE_HERO_CROP_SRCSETS: Readonly<Record<string, { phone: string; tablet: string }>> = {
