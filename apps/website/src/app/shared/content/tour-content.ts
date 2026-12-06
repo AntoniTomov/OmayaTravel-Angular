@@ -5218,8 +5218,8 @@ function createAmeliaPeruTour(): TourDetailContent {
 }
 
 function createAmeliaIstanbulTour(): TourDetailContent {
-  const istanbulHighlightImage = (index: 1 | 2 | 3 | 4 | 5, alt: string): TourImage => ({
-    src: `${AMELIA_ISTANBUL_ASSET_BASE}/highlights/istanbul-highlight-${index}.webp`,
+  const istanbulHighlightImage = (name: string, alt: string): TourImage => ({
+    src: `${AMELIA_ISTANBUL_ASSET_BASE}/highlights/istanbul-${name}.webp`,
     alt,
     width: 300,
     height: 300,
@@ -5278,7 +5278,7 @@ function createAmeliaIstanbulTour(): TourDetailContent {
           linkText: '',
           link: '',
         },
-        image: istanbulHighlightImage(1, 'Колоните на Цистерната Базилика'),
+        image: istanbulHighlightImage('sultanahmet', 'Колоните на Цистерната Базилика'),
       },
       {
         title: {
@@ -5286,7 +5286,7 @@ function createAmeliaIstanbulTour(): TourDetailContent {
           linkText: '',
           link: '',
         },
-        image: istanbulHighlightImage(2, 'Мостът над Босфора през нощта'),
+        image: istanbulHighlightImage('bosphorus-night', 'Мостът над Босфора през нощта'),
       },
       {
         title: {
@@ -5294,7 +5294,10 @@ function createAmeliaIstanbulTour(): TourDetailContent {
           linkText: '',
           link: '',
         },
-        image: istanbulHighlightImage(3, 'Жена в развята рокля на покрив над Истанбул'),
+        image: istanbulHighlightImage(
+          'rooftop-photoshoot',
+          'Жена в развята рокля на покрив над Истанбул',
+        ),
       },
       {
         title: {
@@ -5302,7 +5305,7 @@ function createAmeliaIstanbulTour(): TourDetailContent {
           linkText: '',
           link: '',
         },
-        image: istanbulHighlightImage(4, 'Турско кафе, налято от джезве'),
+        image: istanbulHighlightImage('turkish-coffee', 'Турско кафе, налято от джезве'),
       },
       {
         title: {
@@ -5310,7 +5313,7 @@ function createAmeliaIstanbulTour(): TourDetailContent {
           linkText: '',
           link: '',
         },
-        image: istanbulHighlightImage(5, 'Въртящи се дервиши в бели одежди'),
+        image: istanbulHighlightImage('whirling-dervishes', 'Въртящи се дервиши в бели одежди'),
       },
     ],
     included: [
