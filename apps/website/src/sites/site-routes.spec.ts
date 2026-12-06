@@ -155,9 +155,15 @@ describe('Amelia tour content', () => {
     expect(tour?.groupSize).toEqual({ min: 10, max: 16 });
     expect(tour?.departures).toEqual(['2027-03-05']);
     expect(tour?.itinerary).toHaveLength(5);
-    // The 8 March dinner and cruise is the one included meal.
-    expect(tour?.itinerary.map((day) => day.meals)).toEqual([[], [], [], ['вечеря'], []]);
-    expect(tour?.introductionList?.items).toHaveLength(5);
+    // Breakfast after every night; the 8 March dinner and cruise is the one other meal.
+    expect(tour?.itinerary.map((day) => day.meals)).toEqual([
+      [],
+      ['закуска'],
+      ['закуска'],
+      ['закуска', 'вечеря'],
+      ['закуска'],
+    ]);
+    expect(tour?.highlights).toHaveLength(5);
     expect(findTourBySlug('istanbul-tour', 'omaya')).toBeUndefined();
     expect(isSiteRouteEnabled(AMELIA_SITE_CONFIG, '/tour-item/istanbul-tour/')).toBe(true);
     expect(isSiteRouteEnabled(OMAYA_SITE_CONFIG, '/tour-item/istanbul-tour/')).toBe(false);

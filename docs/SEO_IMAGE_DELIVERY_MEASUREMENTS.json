@@ -5178,50 +5178,86 @@
       "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
       "width": 2560,
       "height": 1183,
-      "originalBytes": 397512,
-      "webBytes": 241319
+      "originalBytes": 270126,
+      "webBytes": 144931
     },
     {
       "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
       "width": 320,
       "variant": "responsive",
-      "webBytes": 8847
+      "webBytes": 4506
     },
     {
       "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
       "width": 480,
       "variant": "responsive",
-      "webBytes": 16856
+      "webBytes": 8244
     },
     {
       "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
       "width": 640,
       "variant": "responsive",
-      "webBytes": 27952
+      "webBytes": 13256
     },
     {
       "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
       "width": 800,
       "variant": "responsive",
-      "webBytes": 40700
+      "webBytes": 18681
     },
     {
       "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
       "width": 960,
       "variant": "responsive",
-      "webBytes": 54199
+      "webBytes": 25203
     },
     {
       "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
       "width": 1440,
       "variant": "responsive",
-      "webBytes": 101231
+      "webBytes": 48126
     },
     {
       "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
       "width": 1920,
       "variant": "responsive",
-      "webBytes": 148684
+      "webBytes": 73309
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
+      "width": 320,
+      "variant": "hero-mobile",
+      "webBytes": 9266
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
+      "width": 480,
+      "variant": "hero-mobile",
+      "webBytes": 18055
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
+      "width": 640,
+      "variant": "hero-mobile",
+      "webBytes": 28944
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
+      "width": 840,
+      "variant": "hero-mobile",
+      "webBytes": 44661
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
+      "width": 960,
+      "variant": "hero-mobile",
+      "webBytes": 56044
+    },
+    {
+      "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
+      "width": 1103,
+      "variant": "hero-mobile",
+      "webBytes": 74780
     },
     {
       "source": "/assets/images/amelia/tours/peru/gallery/01_machu_picchu_llama.webp",
@@ -6627,42 +6663,6 @@
       "width": 1103,
       "variant": "hero-mobile",
       "webBytes": 117131
-    },
-    {
-      "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
-      "width": 320,
-      "variant": "hero-mobile",
-      "webBytes": 15964
-    },
-    {
-      "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
-      "width": 480,
-      "variant": "hero-mobile",
-      "webBytes": 30219
-    },
-    {
-      "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
-      "width": 640,
-      "variant": "hero-mobile",
-      "webBytes": 46500
-    },
-    {
-      "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
-      "width": 840,
-      "variant": "hero-mobile",
-      "webBytes": 68495
-    },
-    {
-      "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
-      "width": 960,
-      "variant": "hero-mobile",
-      "webBytes": 81075
-    },
-    {
-      "source": "/assets/images/amelia/tours/istanbul/istanbul-hero.webp",
-      "width": 1103,
-      "variant": "hero-mobile",
-      "webBytes": 99608
     },
     {
       "source": "/assets/images/amelia/tours/peru/peru-card.webp",

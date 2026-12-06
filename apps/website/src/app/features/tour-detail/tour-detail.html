@@ -179,11 +179,7 @@
               }
             </p>
 
-            @for (
-              paragraph of tour.introduction;
-              track introductionTrackText(paragraph);
-              let paragraphIndex = $index
-            ) {
+            @for (paragraph of tour.introduction; track introductionTrackText(paragraph)) {
               <p>
                 @if (isLinkedParagraph(paragraph)) {
                   {{ paragraph.text }}
@@ -195,13 +191,6 @@
                   {{ paragraph }}
                 }
               </p>
-              @if (tour.introductionList?.after === paragraphIndex) {
-                <ul class="tour-detail__intro-list">
-                  @for (item of tour.introductionList?.items; track item) {
-                    <li>{{ item }}</li>
-                  }
-                </ul>
-              }
             }
           </section>
 

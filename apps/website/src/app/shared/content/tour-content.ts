@@ -134,11 +134,6 @@ export interface TourDetailContent {
   /** Photo for tour cards on destination pages, when the wide hero crops badly into a card. */
   cardImage?: TourImage;
   introduction: readonly TourIntroductionParagraph[];
-  /** A bulleted list shown inside the introduction, after the paragraph at index `after`. */
-  introductionList?: {
-    after: number;
-    items: readonly string[];
-  };
   highlights: readonly TourHighlight[];
   included: readonly string[];
   notIncluded: readonly string[];
@@ -5223,7 +5218,7 @@ function createAmeliaPeruTour(): TourDetailContent {
 }
 
 function createAmeliaIstanbulTour(): TourDetailContent {
-  const istanbulHighlightImage = (index: 1 | 2 | 3 | 4 | 5 | 6, alt: string): TourImage => ({
+  const istanbulHighlightImage = (index: 1 | 2 | 3 | 4 | 5, alt: string): TourImage => ({
     src: `${AMELIA_ISTANBUL_ASSET_BASE}/highlights/istanbul-highlight-${index}.webp`,
     alt,
     width: 300,
@@ -5264,25 +5259,18 @@ function createAmeliaIstanbulTour(): TourDetailContent {
     departures: ['2027-03-05'],
     heroImage: {
       src: `${AMELIA_ISTANBUL_ASSET_BASE}/istanbul-hero.webp`,
-      alt: 'Джамията „Сюлейман“ над Златния рог по здрач',
+      alt: 'Кулата Галата и чайки над покривите на Истанбул',
       width: 2560,
       height: 1183,
+      // The tower stands left of centre: keep it in the phone slice (see HERO_MOBILE_ANCHOR_X in
+      // the image generator) and its spire in the shallower desktop crop.
+      objectPosition: '20% 15%',
     },
     introduction: [
       'За този 8 март решихме да подготвим нещо специално. Избрахме дестинация, която е съвсем близо до нас, но е от онези места, които преоткриваш при всяко завръщане: Истанбул.',
-      'Подготвихме програмата така, че празникът ти да бъде истински, без бързане и с много красота. Сутрините са посветени на традиционни обиколки на забележителностите с екскурзовод на български език. Следобедите оставяме на теб. Подготвили сме списък с преживявания, от които избираш онова, което ще те накара да се почувстваш специална:',
+      'Подготвихме програмата така, че празникът ти да бъде истински, без бързане и с много красота. Сутрините са посветени на традиционни обиколки на забележителностите с екскурзовод на български език. Следобедите оставяме на теб. Подготвили сме списък с преживявания, от които избираш онова, което ще те накара да се почувстваш специална: традиционен турски хамам и масаж, фотосесия в женствена развята рокля с незабравима гледка към Босфора, уъркшоп за турско кафе и гледане на кафе, церемония на въртящите се дервиши и още.',
       'А празничната вечер посрещаме на круиз по Босфора, с вечеря под светлините на града, разпрострян на два континента.',
     ],
-    introductionList: {
-      after: 1,
-      items: [
-        '🌿 традиционен турски хамам и масаж',
-        '📸 фотосесия в женствена развята рокля с незабравима гледка към Босфора',
-        '☕ уъркшоп за турско кафе и гледане на кафе',
-        '🌀 церемония на въртящите се дервиши',
-        '…и още',
-      ],
-    },
     highlights: [
       {
         title: {
@@ -5302,19 +5290,11 @@ function createAmeliaIstanbulTour(): TourDetailContent {
       },
       {
         title: {
-          text: 'Балат и църквата „Свети Стефан“. Калдъръмени улички с пъстри къщи и българската желязна църква на брега на Златния рог.',
-          linkText: '',
-          link: '',
-        },
-        image: istanbulHighlightImage(3, 'Пъстри къщи в квартал Балат'),
-      },
-      {
-        title: {
           text: 'Фотосесия на покрив с гледка. В развята рокля на фона на минаретата и Босфора.',
           linkText: '',
           link: '',
         },
-        image: istanbulHighlightImage(4, 'Жена в развята рокля на покрив над Истанбул'),
+        image: istanbulHighlightImage(3, 'Жена в развята рокля на покрив над Истанбул'),
       },
       {
         title: {
@@ -5322,7 +5302,7 @@ function createAmeliaIstanbulTour(): TourDetailContent {
           linkText: '',
           link: '',
         },
-        image: istanbulHighlightImage(5, 'Турско кафе, налято от джезве'),
+        image: istanbulHighlightImage(4, 'Турско кафе, налято от джезве'),
       },
       {
         title: {
@@ -5330,12 +5310,13 @@ function createAmeliaIstanbulTour(): TourDetailContent {
           linkText: '',
           link: '',
         },
-        image: istanbulHighlightImage(6, 'Въртящи се дервиши в бели одежди'),
+        image: istanbulHighlightImage(5, 'Въртящи се дервиши в бели одежди'),
       },
     ],
     included: [
-      'Настаняване в двойна стая в стандартен хотел',
+      'Настаняване в двойна стая в стандартен хотел със закуска',
       'Екскурзоводско обслужване по споменатия маршрут',
+      'Трансфер по време на програмата',
       'Входни такси за Цистерната Базилика, двореца „Топкапъ“ и църквата „Свети Стефан“',
       'Вечеря и круиз по Босфора',
       'Представител на Amelia Travel',
@@ -5388,7 +5369,7 @@ function createAmeliaIstanbulTour(): TourDetailContent {
           },
         ],
         accommodation: 'Нощувка в Истанбул',
-        meals: [],
+        meals: ['закуска'],
       },
       {
         day: 3,
@@ -5409,7 +5390,7 @@ function createAmeliaIstanbulTour(): TourDetailContent {
           },
         ],
         accommodation: 'Нощувка в Истанбул',
-        meals: [],
+        meals: ['закуска'],
       },
       {
         day: 4,
@@ -5431,7 +5412,7 @@ function createAmeliaIstanbulTour(): TourDetailContent {
           },
         ],
         accommodation: 'Нощувка в Истанбул',
-        meals: ['вечеря'],
+        meals: ['закуска', 'вечеря'],
       },
       {
         day: 5,
@@ -5439,7 +5420,7 @@ function createAmeliaIstanbulTour(): TourDetailContent {
         description:
           'Свободно време за последно кафе с гледка, последни покупки или просто разходка без посока. Трансфер до летището за полет обратно до София.',
         accommodation: null,
-        meals: [],
+        meals: ['закуска'],
       },
     ],
     gallery: [
