@@ -1,5 +1,6 @@
 import { toursInMonth } from './tour-departures';
 import { TOUR_CARDS, TourCardContent } from './tour-cards';
+import { AMELIA_SHORT_TRIP_CARDS } from './amelia-short-trips';
 
 export { TOUR_CARDS };
 export type { TourCardContent };
@@ -48,6 +49,16 @@ export const TOUR_LISTING_PAGES: readonly TourListingPageContent[] = [
     heroImage: '/assets/images/women-tours/women-tours-bgr.webp',
     heroAlt: 'Women-only tour group',
     cards: TOUR_CARDS.filter((card) => card.category === 'Women only'),
+    showFilters: false,
+  },
+  {
+    // Amelia only (Bulgarian): shows just the tours picked in amelia-short-trips.ts.
+    slug: 'short-trips',
+    title: 'Кратки пътувания',
+    subtitle: '',
+    heroImage: '/assets/images/amelia/short-trips-hero.webp',
+    heroAlt: 'Кулата Галата и брегът на Златния рог по залез, Истанбул',
+    cards: AMELIA_SHORT_TRIP_CARDS,
     showFilters: false,
   },
   {

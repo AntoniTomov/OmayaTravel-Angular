@@ -45,12 +45,14 @@ export const OMAYA_SITE_CONTENT: SiteContent = {
     '/patuvane-do-namibiya/',
     '/armeniya-kratko-patuvane/',
     '/standarten-formulyar/',
+    '/short-trips/',
     '/tour-item/india-tour/',
     '/tour-item/saudi-arabia-tour/',
     '/tour-item/namibia-tour/',
     '/tour-item/armenia-tour/',
     '/tour-item/peru-tour/',
     '/tour-item/istanbul-tour/',
+    '/tour-item/morocco-short-tour/',
   ],
   pageSeo: [
     {

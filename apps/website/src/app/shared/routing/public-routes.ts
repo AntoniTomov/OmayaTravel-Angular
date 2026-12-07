@@ -42,6 +42,7 @@ export const PUBLIC_TOUR_SLUGS = [
   'india-tour',
   'istanbul-tour',
   'kyrgyzstan-tour',
+  'morocco-short-tour',
   'morocco-tour',
   'namibia-tour',
   'peru-tour',
@@ -57,6 +58,7 @@ export const PUBLIC_TOUR_SLUGS = [
 export const PUBLIC_TOUR_CATEGORY_SLUGS = [
   'solo-travellers-tours',
   'women-only-tours',
+  'short-trips',
   'classic-tours',
   'all-ages-tours',
 ] as const;

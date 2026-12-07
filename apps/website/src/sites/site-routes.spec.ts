@@ -169,6 +169,23 @@ describe('Amelia tour content', () => {
     expect(isSiteRouteEnabled(OMAYA_SITE_CONFIG, '/tour-item/istanbul-tour/')).toBe(false);
   });
 
+  it('gives the Amelia Morocco short tour the 12-day tour questions that fit it', () => {
+    const tour = findTourBySlug('morocco-short-tour', 'amelia');
+
+    // Fifteen picked from the 12-day tour by question text, so a renamed question there drops out
+    // here, plus this trip's own Ramadan, age and flight questions.
+    expect(tour?.faq?.items).toHaveLength(18);
+    expect(tour?.faq?.items.map((item) => item.question).slice(0, 6)).toEqual([
+      'Какво означава да пътуваме до Мароко по време на Рамадан?',
+      'Какво прави това пътуване „само за жени“ и кой ще води групата?',
+      'Мога ли да доведа сина си, партньора си или мъж от семейството?',
+      'Подходящо ли е за жени, които пътуват сами?',
+      'На каква възраст са жените в групата?',
+      'Как се организират полетите?',
+    ]);
+    expect(tour?.faq?.heading).toBe(findTourBySlug('morocco-tour', 'amelia')?.faq?.heading);
+  });
+
   it('never mentions Omaya in Amelia tour copy or assets', () => {
     for (const slug of [
       'morocco-tour',
@@ -178,6 +195,7 @@ describe('Amelia tour content', () => {
       'armenia-tour',
       'peru-tour',
       'istanbul-tour',
+      'morocco-short-tour',
     ]) {
       const tour = findTourBySlug(slug, 'amelia');
 

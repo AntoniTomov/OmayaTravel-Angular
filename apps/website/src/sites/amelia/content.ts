@@ -3,6 +3,7 @@ import {
   NavigationGroup,
   NavigationLink,
 } from '../../app/shared/content/homepage-content';
+import { AMELIA_ISTANBUL_CARD } from '../../app/shared/content/amelia-short-trips';
 import { TourCardContent } from '../../app/shared/content/tour-cards';
 import { SiteContent } from '../site.types';
 
@@ -86,7 +87,12 @@ const AMELIA_NAVIGATION_GROUPS: readonly NavigationGroup[] = [
   },
 ];
 
+// Standalone links render after the Дестинации dropdown, so Кратки пътувания sits right after it.
 const AMELIA_NAVIGATION_LINKS: readonly NavigationLink[] = [
+  {
+    label: 'Кратки пътувания',
+    target: '/short-trips/',
+  },
   {
     label: 'За нас',
     target: '/our-story/',
@@ -193,19 +199,7 @@ const AMELIA_FEATURED_TOURS: readonly TourCardContent[] = [
     duration: '9 дни / 8 нощувки',
     target: '/tour-item/peru-tour/',
   },
-  {
-    title: 'Истанбул по женски: 8 март под светлините на Босфора',
-    category: 'Women only',
-    categoryLabel: '',
-    destination: 'Турция',
-    excerpt:
-      'Празникът на 8 март в Истанбул – сутрини със забележителностите на Стария град, следобеди за хамам, фотосесия или турско кафе и празнична вечер на круиз по Босфора.',
-    image: '/assets/images/amelia/tours/istanbul/istanbul-card.webp',
-    alt: 'Жена в развята рокля на покрив с гледка към Босфора, Истанбул',
-    price: 'EUR585',
-    duration: '5 дни / 4 нощувки',
-    target: '/tour-item/istanbul-tour/',
-  },
+  AMELIA_ISTANBUL_CARD,
 ];
 
 export const AMELIA_SITE_CONTENT: SiteContent = {
@@ -412,11 +406,13 @@ export const AMELIA_SITE_CONTENT: SiteContent = {
     '/armeniya-kratko-patuvane/',
     '/not-yet-but-soon/',
     '/destinations/',
+    '/short-trips/',
     '/tour-item/algeria-desert-expedition-tadrart-rouge/',
     '/tour-item/armenia-tour/',
     '/tour-item/india-tour/',
     '/tour-item/istanbul-tour/',
     '/tour-item/kyrgyzstan-tour/',
+    '/tour-item/morocco-short-tour/',
     '/tour-item/morocco-tour/',
     '/tour-item/namibia-tour/',
     '/tour-item/peru-tour/',
@@ -429,6 +425,12 @@ export const AMELIA_SITE_CONTENT: SiteContent = {
     '/404/',
   ],
   pageSeo: [
+    {
+      canonicalPath: '/short-trips/',
+      title: 'Кратки пътувания',
+      description:
+        'Кратки пътувания за жени в малки групи с Amelia Travel - няколко дни далеч от ежедневието, с внимателно подбрани маршрути и преживявания.',
+    },
     {
       canonicalPath: '/our-story/',
       title: 'За нас',
