@@ -172,8 +172,17 @@ describe('Amelia tour content', () => {
   it('gives the Amelia Morocco short tour the 12-day tour questions that fit it', () => {
     const tour = findTourBySlug('morocco-short-tour', 'amelia');
 
-    // Thirteen picked by question text: a renamed question in the 12-day tour drops out here.
-    expect(tour?.faq?.items).toHaveLength(13);
+    // Fifteen picked from the 12-day tour by question text, so a renamed question there drops out
+    // here, plus this trip's own Ramadan, age and flight questions.
+    expect(tour?.faq?.items).toHaveLength(18);
+    expect(tour?.faq?.items.map((item) => item.question).slice(0, 6)).toEqual([
+      'Какво означава да пътуваме до Мароко по време на Рамадан?',
+      'Какво прави това пътуване „само за жени“ и кой ще води групата?',
+      'Мога ли да доведа сина си, партньора си или мъж от семейството?',
+      'Подходящо ли е за жени, които пътуват сами?',
+      'На каква възраст са жените в групата?',
+      'Как се организират полетите?',
+    ]);
     expect(tour?.faq?.heading).toBe(findTourBySlug('morocco-tour', 'amelia')?.faq?.heading);
   });
 

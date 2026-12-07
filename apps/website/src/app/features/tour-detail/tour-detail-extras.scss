@@ -20,6 +20,15 @@
   margin-top: 0.4rem;
 }
 
+// A blank line in a day's description starts a new paragraph.
+.tour-detail__day-description {
+  white-space: pre-line;
+}
+
+.tour-detail__day-after-extras {
+  margin-top: 1.1rem;
+}
+
 .tour-detail__day-extra-title strong {
   color: tokens.$omaya-color-ink;
 }

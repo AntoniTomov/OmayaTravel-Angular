@@ -422,7 +422,7 @@
                   <span class="tour-detail__day">{{ day.day }}</span>
                   <div>
                     <h3>{{ day.title }}</h3>
-                    <p>
+                    <p class="tour-detail__day-description">
                       @for (segment of descriptionSegments(day); track $index) {
                         @if (segment.href) {
                           <a
@@ -459,6 +459,9 @@
                           </ul>
                         }
                       </div>
+                    }
+                    @for (paragraph of day.afterExtras ?? []; track $index) {
+                      <p class="tour-detail__day-after-extras">{{ paragraph }}</p>
                     }
                     @if (day.accommodation) {
                       <p class="tour-detail__day-detail">

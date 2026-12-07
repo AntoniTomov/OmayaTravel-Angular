@@ -3,6 +3,7 @@ import {
   NavigationGroup,
   NavigationLink,
 } from '../../app/shared/content/homepage-content';
+import { AMELIA_ISTANBUL_CARD } from '../../app/shared/content/amelia-short-trips';
 import { TourCardContent } from '../../app/shared/content/tour-cards';
 import { SiteContent } from '../site.types';
 
@@ -198,19 +199,7 @@ const AMELIA_FEATURED_TOURS: readonly TourCardContent[] = [
     duration: '9 дни / 8 нощувки',
     target: '/tour-item/peru-tour/',
   },
-  {
-    title: 'Истанбул по женски: 8 март под светлините на Босфора',
-    category: 'Women only',
-    categoryLabel: '',
-    destination: 'Турция',
-    excerpt:
-      'Празникът на 8 март в Истанбул – сутрини със забележителностите на Стария град, следобеди за хамам, фотосесия или турско кафе и празнична вечер на круиз по Босфора.',
-    image: '/assets/images/amelia/tours/istanbul/istanbul-card.webp',
-    alt: 'Жена в развята рокля на покрив с гледка към Босфора, Истанбул',
-    price: 'EUR585',
-    duration: '5 дни / 4 нощувки',
-    target: '/tour-item/istanbul-tour/',
-  },
+  AMELIA_ISTANBUL_CARD,
 ];
 
 export const AMELIA_SITE_CONTENT: SiteContent = {
