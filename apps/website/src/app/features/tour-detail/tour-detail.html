@@ -253,7 +253,9 @@
                     [disabled]="highlightIndex() === 0"
                     (click)="showHighlight(highlightIndex() - 1)"
                   >
-                    <span aria-hidden="true">←</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M15 6l-6 6 6 6" />
+                    </svg>
                   </button>
                   <button
                     type="button"
@@ -262,7 +264,9 @@
                     [disabled]="highlightIndex() === tour.highlights.length - 1"
                     (click)="showHighlight(highlightIndex() + 1)"
                   >
-                    <span aria-hidden="true">→</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M9 6l6 6-6 6" />
+                    </svg>
                   </button>
                 </div>
               </div>
