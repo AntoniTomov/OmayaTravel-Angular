@@ -1,5 +1,11 @@
 [data-theme='amelia'] {
   --omaya-color-accent: #e8836b;
+  // The coral darkened until small text on white passes 4.5:1 (5.4:1), for "Only 2 places left"
+  // and the "Guaranteed" label; without it Amelia inherits Omaya's dark gold.
+  --omaya-color-accent-text: #b04a33;
+  // Booking calendar and "Dates & availability" tiles in Amelia's corals rather than Omaya's golds.
+  --omaya-color-calendar-start: #f4b5a4;
+  --omaya-color-calendar-period: #fbe3dc;
   --omaya-color-dark: #30252c;
   --omaya-color-ink: #211820;
   --omaya-color-text: #2f2730;

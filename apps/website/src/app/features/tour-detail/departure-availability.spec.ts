@@ -1,5 +1,5 @@
 import { TOUR_DETAIL_CONTENT, tourDepartureDate } from '../../shared/content/tour-content';
-import { formatDateRange, placesLeftStatus } from './departure-availability';
+import { formatDateRange, placesLeftStatus, tileMonth } from './departure-availability';
 
 describe('placesLeftStatus', () => {
   it('maps each stored value to what the row shows', () => {
@@ -47,5 +47,14 @@ describe('tour placesLeft data', () => {
     }
 
     expect(strays).toEqual([]);
+  });
+});
+
+describe('tileMonth', () => {
+  it('shows a short month name in both locales, never a number', () => {
+    expect(tileMonth(new Date(2027, 3, 21), 'bg-BG')).toBe('апр');
+    expect(tileMonth(new Date(2027, 4, 26), 'bg-BG')).toBe('май');
+    expect(tileMonth(new Date(2027, 8, 10), 'bg-BG')).toBe('сеп');
+    expect(tileMonth(new Date(2027, 1, 24), 'en-GB')).toBe('Feb');
   });
 });
