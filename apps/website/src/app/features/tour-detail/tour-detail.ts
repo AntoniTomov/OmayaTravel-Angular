@@ -7,6 +7,8 @@ import {
   effect,
   inject,
   signal,
+  untracked,
+  viewChild,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatIconModule } from '@angular/material/icon';
@@ -130,6 +132,7 @@ const FITNESS_LEVEL_KEYS: Readonly<Record<string, `tourDetail.${string}`>> = {
     './tour-detail-dates.scss',
     './tour-detail-rows.scss',
     './tour-detail-extras.scss',
+    './tour-detail-highlights.scss',
   ],
 })
 export class TourDetail {
@@ -467,8 +470,29 @@ export class TourDetail {
     'tour-detail__content--gallery': this.activeTab() === 'gallery',
   }));
   private trackedTourSlug: string | null = null;
+  /**
+   * Amelia's highlights are a swipe slider on phones (the stylesheet only turns it on there);
+   * Omaya keeps its stacked layout.
+   */
+  protected readonly highlightsSlider = computed(() => !this.isOmaya());
+  /** The highlight the slider is showing, from its scroll position. */
+  protected readonly highlightIndex = signal(0);
+  private readonly highlightsTrack = viewChild<ElementRef<HTMLElement>>('highlightsTrack');
 
   constructor() {
+    // A new tour, or the slider coming back with the Information tab, starts at the first photo.
+    effect(() => {
+      this.tourSlug();
+      const track = this.highlightsTrack()?.nativeElement;
+
+      untracked(() => {
+        this.highlightIndex.set(0);
+        if (track) {
+          track.scrollLeft = 0;
+        }
+      });
+    });
+
     effect(() => {
       this.tourSlug();
       this.activeTab.set('information');
@@ -590,6 +614,35 @@ export class TourDetail {
    * Sets the signals directly rather than going through `selectBookingDate`, which only accepts
    * dates in the month the calendar is currently showing.
    */
+  /** Keeps the counter and arrows in step with a swipe. Above phone width nothing scrolls. */
+  protected onHighlightsScroll(): void {
+    const track = this.highlightsTrack()?.nativeElement;
+
+    if (track && track.clientWidth > 0) {
+      this.highlightIndex.set(Math.round(track.scrollLeft / track.clientWidth));
+    }
+  }
+
+  /** The arrows: one slide is the track's full width. */
+  protected showHighlight(index: number): void {
+    const track = this.highlightsTrack()?.nativeElement;
+
+    if (!track) {
+      return;
+    }
+
+    const last = track.children.length - 1;
+    const target = Math.min(Math.max(index, 0), last);
+
+    this.highlightIndex.set(target);
+    track.scrollTo({ left: target * track.clientWidth, behavior: 'smooth' });
+  }
+
+  /** "01", "02" … for the slider counter. */
+  protected highlightNumber(value: number): string {
+    return String(value).padStart(2, '0');
+  }
+
   protected enquireAboutDeparture(window: TourDepartureWindow): void {
     this.calendarMonth.set(this.startOfMonth(window.start));
     this.selectedBookingDate.set(window.iso);

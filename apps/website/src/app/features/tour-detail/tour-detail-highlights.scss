@@ -1,0 +1,126 @@
+// Amelia's highlights on phones: a swipe slider of blush cards, photo on the left and its sentence
+// on the right, then a "01 / 05" counter, coral arrows and a progress line. Above phone width the
+// controls are hidden and the track is the usual grid, so desktop is unchanged.
+//
+// The photo is 135px because the highlight files are only 300px square: at a phone's 3x density
+// that is about as large as they go before they soften. A full-width photo looked blocky. Make it
+// larger only once every Amelia highlight is re-exported at 600px or more.
+
+.tour-detail__highlights-controls,
+.tour-detail__highlights-progress {
+  display: none;
+}
+
+@media (max-width: 48rem) {
+  .tour-detail__highlights.tour-detail__highlights--slider {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    // Each card keeps its own height; the controls sit under the tallest, so they never jump.
+    align-items: flex-start;
+
+    article {
+      display: flex;
+      flex: 0 0 100%;
+      gap: 14px;
+      align-items: center;
+      box-sizing: border-box;
+      min-width: 0;
+      padding: 12px;
+      background: var(--omaya-color-surface-alt);
+      scroll-snap-align: start;
+    }
+
+    img {
+      display: block;
+      flex: 0 0 135px;
+      width: 135px;
+      max-width: none;
+      height: 135px;
+      aspect-ratio: 1;
+      object-fit: cover;
+    }
+
+    h3 {
+      display: block;
+      min-width: 0;
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+  }
+
+  .tour-detail__highlights-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1rem;
+  }
+
+  .tour-detail__highlights-count {
+    color: var(--omaya-color-heading);
+    font-family: var(--omaya-font-heading-family);
+    font-size: 1.15rem;
+
+    small {
+      color: var(--omaya-color-subtle);
+      font-size: 0.85rem;
+    }
+  }
+
+  .tour-detail__highlights-arrows {
+    display: flex;
+    gap: 0.65rem;
+
+    button {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid var(--omaya-color-accent);
+      border-radius: 50%;
+      color: #fff;
+      background: var(--omaya-color-accent);
+      font-size: 1.15rem;
+      cursor: pointer;
+      transition:
+        background-color 0.2s,
+        color 0.2s;
+    }
+
+    // The end of the row: an outline rather than a solid coral, so the arrow still to use stands out.
+    button:disabled {
+      color: var(--omaya-color-accent);
+      background: transparent;
+      cursor: default;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--omaya-color-heading);
+      outline-offset: 2px;
+    }
+  }
+
+  .tour-detail__highlights-progress {
+    display: block;
+    height: 2px;
+    margin-top: 0.85rem;
+    background: var(--omaya-color-border-light);
+
+    span {
+      display: block;
+      height: 100%;
+      background: var(--omaya-color-accent);
+      transition: width 0.3s;
+    }
+  }
+}
