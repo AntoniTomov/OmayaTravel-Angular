@@ -57,6 +57,7 @@ export class PublicFooter {
     ),
   );
   protected readonly isHomepage = computed(() => this.currentUrl() === '/');
+  protected readonly isAmelia = computed(() => this.activeSite.site().id === 'amelia');
   protected readonly brand = computed(() => this.activeSite.site().brand);
   protected readonly contact = computed(() => this.activeSite.site().contact);
   protected readonly socialLinks = computed(() => this.activeSite.site().socialLinks);

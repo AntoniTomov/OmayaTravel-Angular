@@ -166,6 +166,15 @@
   cursor: pointer;
 }
 
+// Amelia's chevron is drawn, not a text caret, so it needs no nudge to sit in the middle.
+.public-footer__bottom button.public-footer__back-to-top--amelia {
+  padding-top: 0;
+
+  svg {
+    display: block;
+  }
+}
+
 @media (max-width: 60rem) {
   .public-footer__columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -193,5 +202,13 @@
     right: 1rem;
     width: 2.75rem;
     height: 2.75rem;
+  }
+
+  // On Amelia phones it matches the WhatsApp button above it (3.25rem at 1.125rem from the edge),
+  // so the two circles are the same size and share one centre line.
+  .public-footer__bottom button.public-footer__back-to-top--amelia {
+    right: 1.125rem;
+    width: 3.25rem;
+    height: 3.25rem;
   }
 }

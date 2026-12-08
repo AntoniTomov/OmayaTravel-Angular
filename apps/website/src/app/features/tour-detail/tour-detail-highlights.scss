@@ -99,6 +99,18 @@
         color 0.2s;
     }
 
+    // A drawn chevron rather than a text arrow, which sat off-centre on its font's baseline.
+    svg {
+      display: block;
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
     // The end of the row: an outline rather than a solid coral, so the arrow still to use stands out.
     button:disabled {
       color: var(--omaya-color-accent);
