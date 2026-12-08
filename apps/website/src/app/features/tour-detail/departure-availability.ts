@@ -1,5 +1,5 @@
 /**
- * Pure helpers for Omaya's "Dates & availability" section on tour pages, kept out of the
+ * Pure helpers for the "Dates & availability" section on tour pages, kept out of the
  * component so they can be tested without rendering it.
  */
 
@@ -24,6 +24,19 @@ export function placesLeftStatus(value: unknown): PlacesLeftStatus {
     default:
       return { kind: 'many' };
   }
+}
+
+/**
+ * The month on a departure's date tile: "Sept" in English, "апр" in Bulgarian. Bulgarian's
+ * `month: 'short'` is the month's number ("04"), so it takes the first three letters of the
+ * full name instead, which are the standard Bulgarian abbreviations (яну, фев … сеп … дек).
+ */
+export function tileMonth(date: Date, locale: string): string {
+  if (locale.startsWith('bg')) {
+    return date.toLocaleDateString(locale, { month: 'long' }).slice(0, 3);
+  }
+
+  return date.toLocaleDateString(locale, { month: 'short' });
 }
 
 /**
