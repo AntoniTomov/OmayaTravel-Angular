@@ -151,7 +151,7 @@ const EN: TranslationDictionary = {
       "Book your preferred date. If not enough people join it, we'll tell you at least 45 days before departure and ",
     refundNoteEmphasis: "refund everything you've paid.",
     refundNoteGuaranteed: ' Guaranteed dates run whatever the numbers.',
-    // "Dates & availability" (Omaya only). Normal case: the stylesheet sets the capitals, so
+    // "Dates & availability". Normal case: the stylesheet sets the capitals, so
     // screen readers read words rather than spelling them out.
     availabilityTitle: 'Dates & availability',
     availabilityDeparture: 'Departure',
@@ -460,6 +460,17 @@ const BG: TranslationDictionary = {
     durationDays: 'дни',
     durationNights: 'нощувки',
     availableDates: 'Дати:',
+    availabilityTitle: 'Дати и свободни места',
+    availabilityDeparture: 'Тръгване',
+    availabilityColumn: 'Свободни места',
+    availabilityGuaranteed: 'Гарантирано',
+    availabilityPlacesMany: '5+ свободни места',
+    availabilityPlacesFew: 'Само {n} свободни места',
+    availabilityPlacesOne: 'Само 1 свободно място',
+    availabilityFull: 'Няма места',
+    availabilityEnquire: 'Запитване',
+    availabilityEnquireAria: 'Запитване за {dates}',
+    availabilityJump: 'Виж датите и свободните места',
     priceUnitPrefix: '/ на',
     groupSize: 'Група:',
     people: 'души',

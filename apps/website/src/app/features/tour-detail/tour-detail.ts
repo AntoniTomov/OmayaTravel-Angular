@@ -51,7 +51,12 @@ import { faqTextSegments } from '../../shared/content/faq-text';
 
 import { findTourRoute } from '../../shared/content/tour-routes';
 import { TourMap } from './tour-map/tour-map';
-import { PlacesLeftStatus, formatDateRange, placesLeftStatus } from './departure-availability';
+import {
+  PlacesLeftStatus,
+  formatDateRange,
+  placesLeftStatus,
+  tileMonth,
+} from './departure-availability';
 
 type TourTab = 'information' | 'tour-plan' | 'map' | 'gallery' | 'faq';
 
@@ -73,7 +78,7 @@ interface TourDepartureWindow {
   tourTitle: string;
 }
 
-/** One row of Omaya's "Dates & availability" section. */
+/** One row of the "Dates & availability" section. */
 interface AvailabilityRow {
   window: TourDepartureWindow;
   dates: string;
@@ -423,13 +428,13 @@ export class TourDetail {
     },
   );
   /**
-   * Omaya's "Dates & availability" rows: upcoming departures only, in date order, each with the
-   * places left rather than the number booked. Empty on Amelia, which keeps its page as it was.
+   * The "Dates & availability" rows, on both sites: upcoming departures only, in date order, each
+   * with the places left rather than the number booked.
    */
   protected readonly availabilityRows = computed<readonly AvailabilityRow[]>(() => {
     const tour = this.tour();
 
-    if (!tour || !this.isOmaya()) {
+    if (!tour) {
       return [];
     }
 
@@ -447,7 +452,7 @@ export class TourDetail {
           places,
           placesLabel: this.placesLeftLabel(places),
           enquireLabel: this.i18n.t('tourDetail.availabilityEnquireAria').replace('{dates}', dates),
-          tileMonth: window.start.toLocaleDateString(this.dateLocale(), { month: 'short' }),
+          tileMonth: tileMonth(window.start, this.dateLocale()),
         };
       });
   });
