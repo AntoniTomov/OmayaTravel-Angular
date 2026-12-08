@@ -10,8 +10,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, NavigationStart, Router, RouterLink } from '@angular/router';
 import { DomSanitizer } from '@angular/platform-browser';
 import { MatIconModule, MatIconRegistry } from '@angular/material/icon';
 import { filter, map, startWith } from 'rxjs';
@@ -142,6 +142,24 @@ export class PublicHeader implements AfterViewInit {
       this.sanitizer.bypassSecurityTrustHtml(SEARCH_ICON_SVG),
     );
     registerSocialIcons(this.iconRegistry, this.sanitizer);
+
+    // Menu links close the menu on click, but the phone's Back button navigates without one, and
+    // the previous page used to come up under a menu still open. Any navigation closes it.
+    this.router.events
+      .pipe(
+        filter((event) => event instanceof NavigationStart),
+        takeUntilDestroyed(),
+      )
+      .subscribe(() => this.closeMenus());
+  }
+
+  // Back to a page the browser kept in its back/forward cache restores it as it was left, open
+  // menu included, without any router navigation.
+  @HostListener('window:pageshow', ['$event'])
+  onPageShow(event: PageTransitionEvent): void {
+    if (event.persisted) {
+      this.closeMenus();
+    }
   }
 
   ngAfterViewInit(): void {

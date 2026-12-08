@@ -91,6 +91,23 @@ describe('PublicHeader', () => {
     expect(fixture.nativeElement.textContent).not.toContain('Type a search term.');
   });
 
+  it('closes the mobile menu on a navigation it did not start, such as the Back button', async () => {
+    component['toggleMobileMenu']();
+    expect(component['isMobileMenuOpen']()).toBe(true);
+
+    await router.navigateByUrl('/');
+
+    expect(component['isMobileMenuOpen']()).toBe(false);
+  });
+
+  it('closes the mobile menu when the browser restores the page from its back/forward cache', () => {
+    component['toggleMobileMenu']();
+
+    window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+
+    expect(component['isMobileMenuOpen']()).toBe(false);
+  });
+
   it('submits header search to the static search route', () => {
     const navigate = vi.spyOn(router, 'navigate').mockResolvedValue(true);
 
