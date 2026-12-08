@@ -1,6 +1,7 @@
 import { DatePipe, NgClass, NgTemplateOutlet } from '@angular/common';
 import {
   Component,
+  DestroyRef,
   ElementRef,
   HostListener,
   computed,
@@ -478,8 +479,11 @@ export class TourDetail {
   /** The highlight the slider is showing, from its scroll position. */
   protected readonly highlightIndex = signal(0);
   private readonly highlightsTrack = viewChild<ElementRef<HTMLElement>>('highlightsTrack');
+  private highlightsSettle: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.highlightsSettle));
+
     // A new tour, or the slider coming back with the Information tab, starts at the first photo.
     effect(() => {
       this.tourSlug();
@@ -610,17 +614,21 @@ export class TourDetail {
   }
 
   /**
-   * A row's Enquire: preselect that departure in the booking form and take the reader there.
-   * Sets the signals directly rather than going through `selectBookingDate`, which only accepts
-   * dates in the month the calendar is currently showing.
+   * Keeps the counter and arrows in step with a swipe. Above phone width nothing scrolls.
+   *
+   * It waits for the scroll to settle: read mid-swipe, the position rounds back and forth around
+   * the halfway point, and an arrow's smooth scroll passes the slide it started from, so the
+   * counter flickered between numbers.
    */
-  /** Keeps the counter and arrows in step with a swipe. Above phone width nothing scrolls. */
   protected onHighlightsScroll(): void {
-    const track = this.highlightsTrack()?.nativeElement;
+    clearTimeout(this.highlightsSettle);
+    this.highlightsSettle = setTimeout(() => {
+      const track = this.highlightsTrack()?.nativeElement;
 
-    if (track && track.clientWidth > 0) {
-      this.highlightIndex.set(Math.round(track.scrollLeft / track.clientWidth));
-    }
+      if (track && track.clientWidth > 0) {
+        this.highlightIndex.set(Math.round(track.scrollLeft / track.clientWidth));
+      }
+    }, 120);
   }
 
   /** The arrows: one slide is the track's full width. */
@@ -643,6 +651,11 @@ export class TourDetail {
     return String(value).padStart(2, '0');
   }
 
+  /**
+   * A row's Enquire: preselect that departure in the booking form and take the reader there.
+   * Sets the signals directly rather than going through `selectBookingDate`, which only accepts
+   * dates in the month the calendar is currently showing.
+   */
   protected enquireAboutDeparture(window: TourDepartureWindow): void {
     this.calendarMonth.set(this.startOfMonth(window.start));
     this.selectedBookingDate.set(window.iso);

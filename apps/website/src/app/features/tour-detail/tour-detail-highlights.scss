@@ -24,8 +24,9 @@
       display: none;
     }
 
-    // Each card keeps its own height; the controls sit under the tallest, so they never jump.
-    align-items: flex-start;
+    // Every card stretches to the tallest one, and centres its photo and sentence inside, so a short
+    // sentence sits in the middle of the card instead of leaving a gap above the controls.
+    align-items: stretch;
 
     article {
       display: flex;
@@ -69,6 +70,7 @@
     color: var(--omaya-color-heading);
     font-family: var(--omaya-font-heading-family);
     font-size: 1.15rem;
+    font-variant-numeric: tabular-nums;
 
     small {
       color: var(--omaya-color-subtle);
