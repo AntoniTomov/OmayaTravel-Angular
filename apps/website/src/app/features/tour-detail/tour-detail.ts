@@ -1,12 +1,15 @@
 import { DatePipe, NgClass, NgTemplateOutlet } from '@angular/common';
 import {
   Component,
+  DestroyRef,
   ElementRef,
   HostListener,
   computed,
   effect,
   inject,
   signal,
+  untracked,
+  viewChild,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatIconModule } from '@angular/material/icon';
@@ -130,6 +133,7 @@ const FITNESS_LEVEL_KEYS: Readonly<Record<string, `tourDetail.${string}`>> = {
     './tour-detail-dates.scss',
     './tour-detail-rows.scss',
     './tour-detail-extras.scss',
+    './tour-detail-highlights.scss',
   ],
 })
 export class TourDetail {
@@ -467,8 +471,32 @@ export class TourDetail {
     'tour-detail__content--gallery': this.activeTab() === 'gallery',
   }));
   private trackedTourSlug: string | null = null;
+  /**
+   * Amelia's highlights are a swipe slider on phones (the stylesheet only turns it on there);
+   * Omaya keeps its stacked layout.
+   */
+  protected readonly highlightsSlider = computed(() => !this.isOmaya());
+  /** The highlight the slider is showing, from its scroll position. */
+  protected readonly highlightIndex = signal(0);
+  private readonly highlightsTrack = viewChild<ElementRef<HTMLElement>>('highlightsTrack');
+  private highlightsSettle: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.highlightsSettle));
+
+    // A new tour, or the slider coming back with the Information tab, starts at the first photo.
+    effect(() => {
+      this.tourSlug();
+      const track = this.highlightsTrack()?.nativeElement;
+
+      untracked(() => {
+        this.highlightIndex.set(0);
+        if (track) {
+          track.scrollLeft = 0;
+        }
+      });
+    });
+
     effect(() => {
       this.tourSlug();
       this.activeTab.set('information');
@@ -583,6 +611,44 @@ export class TourDetail {
 
     this.selectedBookingDate.set(iso);
     this.isBookingCalendarOpen.set(false);
+  }
+
+  /**
+   * Keeps the counter and arrows in step with a swipe. Above phone width nothing scrolls.
+   *
+   * It waits for the scroll to settle: read mid-swipe, the position rounds back and forth around
+   * the halfway point, and an arrow's smooth scroll passes the slide it started from, so the
+   * counter flickered between numbers.
+   */
+  protected onHighlightsScroll(): void {
+    clearTimeout(this.highlightsSettle);
+    this.highlightsSettle = setTimeout(() => {
+      const track = this.highlightsTrack()?.nativeElement;
+
+      if (track && track.clientWidth > 0) {
+        this.highlightIndex.set(Math.round(track.scrollLeft / track.clientWidth));
+      }
+    }, 120);
+  }
+
+  /** The arrows: one slide is the track's full width. */
+  protected showHighlight(index: number): void {
+    const track = this.highlightsTrack()?.nativeElement;
+
+    if (!track) {
+      return;
+    }
+
+    const last = track.children.length - 1;
+    const target = Math.min(Math.max(index, 0), last);
+
+    this.highlightIndex.set(target);
+    track.scrollTo({ left: target * track.clientWidth, behavior: 'smooth' });
+  }
+
+  /** "01", "02" … for the slider counter. */
+  protected highlightNumber(value: number): string {
+    return String(value).padStart(2, '0');
   }
 
   /**

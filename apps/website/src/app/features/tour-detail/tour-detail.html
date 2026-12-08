@@ -196,7 +196,17 @@
 
           <section class="tour-detail__section">
             <h2>{{ highlightsHeading(tour) }}</h2>
-            <div class="tour-detail__highlights">
+            <!--
+              On Amelia phones the highlights become a swipe slider, one photo at a time with its
+              sentence underneath, plus a counter and arrows below. Desktop keeps the grid.
+            -->
+            <div
+              #highlightsTrack
+              id="tour-highlights"
+              class="tour-detail__highlights"
+              [class.tour-detail__highlights--slider]="highlightsSlider()"
+              (scroll)="onHighlightsScroll()"
+            >
               @for (highlight of tour.highlights; track highlightTitleText(highlight)) {
                 <article>
                   <img
@@ -229,6 +239,39 @@
                 </article>
               }
             </div>
+            @if (highlightsSlider() && tour.highlights.length > 1) {
+              <div class="tour-detail__highlights-controls">
+                <span class="tour-detail__highlights-count" aria-live="polite">
+                  {{ highlightNumber(highlightIndex() + 1) }}
+                  <small>/ {{ highlightNumber(tour.highlights.length) }}</small>
+                </span>
+                <div class="tour-detail__highlights-arrows">
+                  <button
+                    type="button"
+                    aria-controls="tour-highlights"
+                    [attr.aria-label]="i18n.t('tourDetail.highlightsPrevious')"
+                    [disabled]="highlightIndex() === 0"
+                    (click)="showHighlight(highlightIndex() - 1)"
+                  >
+                    <span aria-hidden="true">←</span>
+                  </button>
+                  <button
+                    type="button"
+                    aria-controls="tour-highlights"
+                    [attr.aria-label]="i18n.t('tourDetail.highlightsNext')"
+                    [disabled]="highlightIndex() === tour.highlights.length - 1"
+                    (click)="showHighlight(highlightIndex() + 1)"
+                  >
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+              <div class="tour-detail__highlights-progress" aria-hidden="true">
+                <span
+                  [style.width.%]="((highlightIndex() + 1) / tour.highlights.length) * 100"
+                ></span>
+              </div>
+            }
           </section>
 
           @if (tour.departureReturn) {
