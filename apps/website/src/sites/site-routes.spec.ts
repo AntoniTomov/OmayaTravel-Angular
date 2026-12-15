@@ -169,6 +169,24 @@ describe('Amelia tour content', () => {
     expect(isSiteRouteEnabled(OMAYA_SITE_CONFIG, '/tour-item/istanbul-tour/')).toBe(false);
   });
 
+  it('serves the Amelia Cyprus Easter tour on Amelia only', () => {
+    const tour = findTourBySlug('cyprus-tour', 'amelia');
+
+    expect(tour?.title).toBe('Кипър за Великден: природа, вино и кипърска кухня');
+    expect(tour?.duration).toEqual({ days: 5, nights: 4 });
+    expect(tour?.price).toEqual({ amount: 1345, currency: 'EUR', unit: 'човек' });
+    expect(tour?.departures).toEqual(['2027-05-02']);
+    expect(tour?.itinerary).toHaveLength(5);
+    expect(tour?.highlights).toHaveLength(4);
+    expect(tour?.notIncluded).toContain('Доплащане за единична стая - 200 EUR');
+    expect(tour?.faq?.items).toHaveLength(20);
+    // The FAQ says medical insurance is included, so the inclusions must say so too.
+    expect(tour?.included).toContain('Туристическа медицинска застраховка');
+    expect(findTourBySlug('cyprus-tour', 'omaya')).toBeUndefined();
+    expect(isSiteRouteEnabled(AMELIA_SITE_CONFIG, '/tour-item/cyprus-tour/')).toBe(true);
+    expect(isSiteRouteEnabled(OMAYA_SITE_CONFIG, '/tour-item/cyprus-tour/')).toBe(false);
+  });
+
   it('gives the Amelia Morocco short tour the 12-day tour questions that fit it', () => {
     const tour = findTourBySlug('morocco-short-tour', 'amelia');
 
@@ -196,6 +214,7 @@ describe('Amelia tour content', () => {
       'peru-tour',
       'istanbul-tour',
       'morocco-short-tour',
+      'cyprus-tour',
     ]) {
       const tour = findTourBySlug(slug, 'amelia');
 
