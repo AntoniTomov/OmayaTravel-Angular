@@ -368,6 +368,41 @@ const ISTANBUL_ROUTE: TourRoute = [
 // Marrakech is the base: the group sleeps there on days 1, 2 and 4, with one night at a desert camp
 // in Agafay between. Essaouira is reached from Agafay on day 4, and the group drives back to
 // Marrakech that evening.
+// All four nights are near Paphos. The Blue Lagoon (day 2) and the Polis dinner (day 3) are trips
+// out from there; the day 2 waterfall and the day 3 fishing harbour, winery and village are not
+// named in the itinerary, so they have no stop. Day 5 visits Nea Paphos, then drives to Larnaca
+// airport, stopping at Aphrodite's Rock if the flight times allow.
+const AMELIA_CYPRUS_ROUTE: TourRoute = [
+  {
+    name: { en: 'Larnaca Airport', bg: 'Летище Ларнака' },
+    lat: 34.8751,
+    lng: 33.6249,
+    days: [1],
+  },
+  { name: { en: 'Paphos', bg: 'Пафос' }, lat: 34.7754, lng: 32.4245, days: [1, 2, 3, 4] },
+  {
+    name: { en: 'Blue Lagoon', bg: 'Синята лагуна' },
+    lat: 35.0743,
+    lng: 32.3063,
+    days: [2],
+    sideTrip: true,
+  },
+  { name: { en: 'Polis', bg: 'Полис' }, lat: 35.0365, lng: 32.4256, days: [3], sideTrip: true },
+  { name: { en: 'Nea Paphos', bg: 'Неа Пафос' }, lat: 34.7568, lng: 32.4065, days: [5] },
+  {
+    name: { en: "Aphrodite's Rock", bg: 'Скалата на Афродита' },
+    lat: 34.6641,
+    lng: 32.6271,
+    days: [],
+  },
+  {
+    name: { en: 'Larnaca Airport', bg: 'Летище Ларнака' },
+    lat: 34.8751,
+    lng: 33.6249,
+    days: [5],
+  },
+];
+
 const AMELIA_MOROCCO_SHORT_ROUTE: TourRoute = [
   { name: { en: 'Marrakech', bg: 'Маракеш' }, lat: 31.6295, lng: -7.9811, days: [1, 2] },
   { name: { en: 'Agafay Desert', bg: 'Пустинята Агафай' }, lat: 31.4386, lng: -8.1813, days: [3] },
@@ -395,6 +430,7 @@ const TOUR_ROUTES: Readonly<Record<string, TourRoute>> = {
   'peru-tour': PERU_ROUTE,
   'istanbul-tour': ISTANBUL_ROUTE,
   'morocco-short-tour': AMELIA_MOROCCO_SHORT_ROUTE,
+  'cyprus-tour': AMELIA_CYPRUS_ROUTE,
 };
 
 export function findTourRoute(slug: string | null | undefined): TourRoute | undefined {

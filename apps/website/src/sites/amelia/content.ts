@@ -48,6 +48,7 @@ const AMELIA_DESTINATION_LINKS = [
     queryParams: { d: 'Грузия' },
   },
   { label: 'Индия', target: '/tour-item/india-tour/' },
+  { label: 'Кипър', target: '/tour-item/cyprus-tour/' },
   { label: 'Киргистан', target: '/tour-item/kyrgyzstan-tour/' },
   { label: 'Мароко', target: '/tour-item/morocco-tour/' },
   { label: 'Намибия', target: '/tour-item/namibia-tour/' },
@@ -324,6 +325,13 @@ export const AMELIA_SITE_CONTENT: SiteContent = {
       canonicalPath: '/tour-item/istanbul-tour/',
     },
     {
+      type: 'Tour',
+      title: 'Кипър за Великден: природа, вино и кипърска кухня',
+      excerpt:
+        '5 дни около Пафос за Великден - водопад, лодка до Синята лагуна, местни вина, урок по кипърска кухня, вечеря в Полис и Неа Пафос.',
+      canonicalPath: '/tour-item/cyprus-tour/',
+    },
+    {
       type: 'Article',
       title: 'Мароко за жени пътешественички: безопасност, облекло и какво да очакваш',
       excerpt:
@@ -409,6 +417,7 @@ export const AMELIA_SITE_CONTENT: SiteContent = {
     '/short-trips/',
     '/tour-item/algeria-desert-expedition-tadrart-rouge/',
     '/tour-item/armenia-tour/',
+    '/tour-item/cyprus-tour/',
     '/tour-item/india-tour/',
     '/tour-item/istanbul-tour/',
     '/tour-item/kyrgyzstan-tour/',

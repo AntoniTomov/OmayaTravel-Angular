@@ -78,6 +78,7 @@ describe('itinerary highlight terms', () => {
     'peru-tour',
     'istanbul-tour',
     'morocco-short-tour',
+    'cyprus-tour',
   ]
     .map((slug) => findTourBySlug(slug, 'amelia'))
     .filter((tour) => tour !== undefined);

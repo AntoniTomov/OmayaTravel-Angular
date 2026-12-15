@@ -38,6 +38,7 @@ export const PUBLIC_TOUR_SLUGS = [
   'algeria-desert-expedition-tadrart-rouge',
   'armenia-tour',
   'bulgaria-beyond-the-ordinary',
+  'cyprus-tour',
   'india-mumbai-ajanta-ellora-kanha-tour',
   'india-tour',
   'istanbul-tour',
