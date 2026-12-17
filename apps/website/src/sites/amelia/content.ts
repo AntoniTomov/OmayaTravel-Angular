@@ -51,6 +51,7 @@ const AMELIA_DESTINATION_LINKS = [
   { label: 'Кипър', target: '/tour-item/cyprus-tour/' },
   { label: 'Киргистан', target: '/tour-item/kyrgyzstan-tour/' },
   { label: 'Мароко', target: '/tour-item/morocco-tour/' },
+  { label: 'Мозамбик', target: '/tour-item/mozambique-tour/' },
   { label: 'Намибия', target: '/tour-item/namibia-tour/' },
   {
     label: 'Оман',
@@ -200,6 +201,19 @@ const AMELIA_FEATURED_TOURS: readonly TourCardContent[] = [
     duration: '9 дни / 8 нощувки',
     target: '/tour-item/peru-tour/',
   },
+  {
+    title: 'Мозамбик отблизо: от белите плажове на Базаруто до сърцето на Мапуто',
+    category: 'Women only',
+    categoryLabel: '',
+    destination: 'Мозамбик',
+    excerpt:
+      'В следващите 9 дни ще пътуваме по южното крайбрежие на страната – от оживеното Мапуто до плажовете на Виланкулос и водите на архипелага Базаруто, с време за почивка, срещи с местната култура и приключения край океана.',
+    image: '/assets/images/amelia/tours/mozambique/mozambique-card.webp',
+    alt: 'Дау лодка с платно в спокойни води, Мозамбик',
+    price: 'EUR1990',
+    duration: '9 дни / 8 нощувки',
+    target: '/tour-item/mozambique-tour/',
+  },
   AMELIA_ISTANBUL_CARD,
 ];
 
@@ -332,6 +346,13 @@ export const AMELIA_SITE_CONTENT: SiteContent = {
       canonicalPath: '/tour-item/cyprus-tour/',
     },
     {
+      type: 'Tour',
+      title: 'Мозамбик отблизо: от белите плажове на Базаруто до сърцето на Мапуто',
+      excerpt:
+        '9 дни по крайбрежието на Мозамбик - Мапуто, Шай-Шай, Виланкулос, дау лодка до остров Магаруке, плаж Бара и Тофо.',
+      canonicalPath: '/tour-item/mozambique-tour/',
+    },
+    {
       type: 'Article',
       title: 'Мароко за жени пътешественички: безопасност, облекло и какво да очакваш',
       excerpt:
@@ -423,6 +444,7 @@ export const AMELIA_SITE_CONTENT: SiteContent = {
     '/tour-item/kyrgyzstan-tour/',
     '/tour-item/morocco-short-tour/',
     '/tour-item/morocco-tour/',
+    '/tour-item/mozambique-tour/',
     '/tour-item/namibia-tour/',
     '/tour-item/peru-tour/',
     '/tour-item/saudi-arabia-tour/',

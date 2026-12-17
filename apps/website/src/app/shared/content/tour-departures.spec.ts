@@ -16,6 +16,7 @@ const AMELIA_ONLY_TOUR_SLUGS = [
   'india-tour',
   'istanbul-tour',
   'morocco-short-tour',
+  'mozambique-tour',
   'namibia-tour',
   'peru-tour',
   'saudi-arabia-tour',
