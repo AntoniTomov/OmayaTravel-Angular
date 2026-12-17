@@ -410,6 +410,26 @@ const AMELIA_MOROCCO_SHORT_ROUTE: TourRoute = [
   { name: { en: 'Marrakech', bg: 'Маракеш' }, lat: 31.6295, lng: -7.9811, days: [5] },
 ];
 
+// The flights from Sofia are not drawn: the route starts and ends in Maputo. Magaruque (day 4) is a
+// dhow trip out from Vilanculos and Tofo (day 7) a day out from Barra, so both are side trips. Day 5
+// drives into the Inhambane area on the way to Barra Beach, where the lodge is for three nights.
+const AMELIA_MOZAMBIQUE_ROUTE: TourRoute = [
+  { name: { en: 'Maputo', bg: 'Мапуто' }, lat: -25.9692, lng: 32.5732, days: [1] },
+  { name: { en: 'Xai-Xai', bg: 'Шай-Шай' }, lat: -25.0519, lng: 33.6442, days: [2] },
+  { name: { en: 'Vilanculos', bg: 'Виланкулос' }, lat: -22.0, lng: 35.3167, days: [3, 4] },
+  {
+    name: { en: 'Magaruque Island', bg: 'Остров Магаруке' },
+    lat: -21.9667,
+    lng: 35.4239,
+    days: [4],
+    sideTrip: true,
+  },
+  { name: { en: 'Inhambane', bg: 'Инямбане' }, lat: -23.865, lng: 35.3833, days: [] },
+  { name: { en: 'Barra Beach', bg: 'Плаж Бара' }, lat: -23.79, lng: 35.52, days: [5, 6, 7] },
+  { name: { en: 'Tofo', bg: 'Тофо' }, lat: -23.8526, lng: 35.5464, days: [7], sideTrip: true },
+  { name: { en: 'Maputo', bg: 'Мапуто' }, lat: -25.9692, lng: 32.5732, days: [8, 9] },
+];
+
 /** Keyed by tour slug; tours that share an itinerary share a route. */
 const TOUR_ROUTES: Readonly<Record<string, TourRoute>> = {
   'morocco-tour': MOROCCO_ROUTE,
@@ -431,6 +451,7 @@ const TOUR_ROUTES: Readonly<Record<string, TourRoute>> = {
   'istanbul-tour': ISTANBUL_ROUTE,
   'morocco-short-tour': AMELIA_MOROCCO_SHORT_ROUTE,
   'cyprus-tour': AMELIA_CYPRUS_ROUTE,
+  'mozambique-tour': AMELIA_MOZAMBIQUE_ROUTE,
 };
 
 export function findTourRoute(slug: string | null | undefined): TourRoute | undefined {

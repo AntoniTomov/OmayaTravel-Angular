@@ -54,6 +54,7 @@ export const OMAYA_SITE_CONTENT: SiteContent = {
     '/tour-item/istanbul-tour/',
     '/tour-item/morocco-short-tour/',
     '/tour-item/cyprus-tour/',
+    '/tour-item/mozambique-tour/',
   ],
   pageSeo: [
     {
