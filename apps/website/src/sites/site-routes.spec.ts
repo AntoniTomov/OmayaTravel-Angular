@@ -187,6 +187,34 @@ describe('Amelia tour content', () => {
     expect(isSiteRouteEnabled(OMAYA_SITE_CONFIG, '/tour-item/cyprus-tour/')).toBe(false);
   });
 
+  it('serves the Amelia Mozambique tour on Amelia only', () => {
+    const tour = findTourBySlug('mozambique-tour', 'amelia');
+
+    expect(tour?.title).toBe(
+      'Мозамбик отблизо: от белите плажове на Базаруто до сърцето на Мапуто',
+    );
+    expect(tour?.duration).toEqual({ days: 9, nights: 8 });
+    expect(tour?.price).toEqual({ amount: 1990, currency: 'EUR', unit: 'човек' });
+    expect(tour?.groupSize).toEqual({ min: 10, max: 16 });
+    expect(tour?.departures).toEqual([
+      { date: '2027-05-03', ageGroupLabel: 'Група 40-65 г.' },
+      { date: '2027-06-09', ageGroupLabel: 'Група 20-45 г.' },
+      { date: '2027-10-03', ageGroupLabel: 'Група 20-45 г.' },
+      { date: '2027-11-10', ageGroupLabel: 'Група 40-65 г.' },
+    ]);
+    expect(tour?.itinerary).toHaveLength(9);
+    expect(tour?.highlights).toHaveLength(5);
+    expect(tour?.notIncluded).toContain(
+      'Доплащане за единична стая - 300 EUR (до 4 единични стаи в група)',
+    );
+    expect(tour?.faq?.items).toHaveLength(19);
+    // The FAQ says medical insurance is included, so the inclusions must say so too.
+    expect(tour?.included).toContain('Медицинска застраховка');
+    expect(findTourBySlug('mozambique-tour', 'omaya')).toBeUndefined();
+    expect(isSiteRouteEnabled(AMELIA_SITE_CONFIG, '/tour-item/mozambique-tour/')).toBe(true);
+    expect(isSiteRouteEnabled(OMAYA_SITE_CONFIG, '/tour-item/mozambique-tour/')).toBe(false);
+  });
+
   it('gives the Amelia Morocco short tour the 12-day tour questions that fit it', () => {
     const tour = findTourBySlug('morocco-short-tour', 'amelia');
 
@@ -215,6 +243,7 @@ describe('Amelia tour content', () => {
       'istanbul-tour',
       'morocco-short-tour',
       'cyprus-tour',
+      'mozambique-tour',
     ]) {
       const tour = findTourBySlug(slug, 'amelia');
 

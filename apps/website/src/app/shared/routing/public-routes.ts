@@ -45,6 +45,7 @@ export const PUBLIC_TOUR_SLUGS = [
   'kyrgyzstan-tour',
   'morocco-short-tour',
   'morocco-tour',
+  'mozambique-tour',
   'namibia-tour',
   'peru-tour',
   'saudi-arabia-tour',
