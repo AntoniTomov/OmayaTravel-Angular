@@ -204,8 +204,10 @@ describe('Amelia tour content', () => {
     ]);
     expect(tour?.itinerary).toHaveLength(9);
     expect(tour?.highlights).toHaveLength(5);
-    expect(tour?.notIncluded).toContain('Доплащане за единична стая - 300 EUR');
-    expect(tour?.faq?.items).toHaveLength(18);
+    expect(tour?.notIncluded).toContain(
+      'Доплащане за единична стая - 300 EUR (до 4 единични стаи в група)',
+    );
+    expect(tour?.faq?.items).toHaveLength(19);
     // The FAQ says medical insurance is included, so the inclusions must say so too.
     expect(tour?.included).toContain('Медицинска застраховка');
     expect(findTourBySlug('mozambique-tour', 'omaya')).toBeUndefined();
