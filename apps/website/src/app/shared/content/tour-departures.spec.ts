@@ -12,6 +12,7 @@ import { DESTINATION_CONTENT } from './destination-content';
 /** The route table also carries tours only Amelia publishes; Omaya's data covers the rest. */
 const AMELIA_ONLY_TOUR_SLUGS = [
   'armenia-tour',
+  'cyprus-tour',
   'india-tour',
   'istanbul-tour',
   'morocco-short-tour',

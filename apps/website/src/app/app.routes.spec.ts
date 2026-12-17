@@ -137,6 +137,7 @@ describe('app routes', () => {
         (tourSlug) =>
           ![
             'armenia-tour',
+            'cyprus-tour',
             'india-tour',
             'istanbul-tour',
             'morocco-short-tour',
