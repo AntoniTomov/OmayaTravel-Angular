@@ -1,29 +1,84 @@
 @if (reviews().length) {
   <section class="trustpilot-reviews" aria-labelledby="trustpilot-reviews-heading">
-    <h2 id="trustpilot-reviews-heading">Your words, not ours</h2>
-    <div class="trustpilot-reviews__grid">
-      @for (review of reviews(); track review.author) {
-        <article class="trustpilot-reviews__card">
-          <p class="trustpilot-reviews__trip">{{ review.trip }}</p>
-          <div
-            class="trustpilot-reviews__stars"
-            role="img"
-            [attr.aria-label]="review.rating + ' out of 5 stars'"
+    <div class="trustpilot-reviews__header">
+      <h2 id="trustpilot-reviews-heading">Your words, not ours</h2>
+      @if (isSlider()) {
+        <div class="trustpilot-reviews__arrows">
+          <button
+            type="button"
+            aria-controls="trustpilot-reviews-track"
+            aria-label="Previous reviews"
+            [disabled]="atStart()"
+            (click)="slide(-1)"
           >
-            @for (star of stars; track star) {
-              <span
-                class="trustpilot-reviews__star"
-                [class.trustpilot-reviews__star--empty]="star > review.rating"
-                aria-hidden="true"
-                >★</span
-              >
-            }
-          </div>
-          <h3>“{{ review.title }}”</h3>
-          <p class="trustpilot-reviews__text">{{ review.text }}</p>
-          <p class="trustpilot-reviews__author">{{ review.author }} · verified on Trustpilot</p>
-        </article>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M15 6l-6 6 6 6" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            aria-controls="trustpilot-reviews-track"
+            aria-label="Next reviews"
+            [disabled]="atEnd()"
+            (click)="slide(1)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M9 6l6 6-6 6" />
+            </svg>
+          </button>
+        </div>
       }
+    </div>
+    <div class="trustpilot-reviews__frame">
+      <div
+        #track
+        id="trustpilot-reviews-track"
+        class="trustpilot-reviews__grid"
+        [class.trustpilot-reviews__grid--slider]="isSlider()"
+        (scroll)="onScroll()"
+      >
+        @for (review of reviews(); track review.author; let i = $index) {
+          <article class="trustpilot-reviews__card">
+            <p class="trustpilot-reviews__trip">{{ review.trip }}</p>
+            <div
+              class="trustpilot-reviews__stars"
+              role="img"
+              [attr.aria-label]="review.rating + ' out of 5 stars'"
+            >
+              @for (star of stars; track star) {
+                <span
+                  class="trustpilot-reviews__star"
+                  [class.trustpilot-reviews__star--empty]="star > review.rating"
+                  aria-hidden="true"
+                  >★</span
+                >
+              }
+            </div>
+            <h3>“{{ review.title }}”</h3>
+            <p
+              #reviewText
+              class="trustpilot-reviews__text"
+              [class.trustpilot-reviews__text--expanded]="isExpanded(review.author)"
+              [id]="'trustpilot-review-text-' + i"
+              [attr.data-author]="review.author"
+            >
+              {{ review.text }}
+            </p>
+            @if (clamped().has(review.author)) {
+              <button
+                type="button"
+                class="trustpilot-reviews__toggle"
+                [attr.aria-controls]="'trustpilot-review-text-' + i"
+                [attr.aria-expanded]="isExpanded(review.author)"
+                (click)="toggle(review.author)"
+              >
+                {{ isExpanded(review.author) ? 'Read less' : 'Read more' }}
+              </button>
+            }
+            <p class="trustpilot-reviews__author">{{ review.author }} · verified on Trustpilot</p>
+          </article>
+        }
+      </div>
     </div>
     <a class="trustpilot-reviews__more" [href]="profileUrl" target="_blank" rel="noopener"
       >Read more reviews</a

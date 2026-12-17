@@ -6,17 +6,111 @@
   margin-block: 2.5rem;
 
   h2 {
-    margin: 0 0 1.25rem;
+    margin: 0;
     font:
       400 1.5rem/1.3 Georgia,
       serif;
   }
 }
 
+.trustpilot-reviews__header {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+// The reviews sit on destination pages and in the narrower tour-detail column, so card widths and
+// how many lines a review shows follow the width of this frame, not of the viewport.
+.trustpilot-reviews__frame {
+  container-type: inline-size;
+}
+
 .trustpilot-reviews__grid {
   display: grid;
   gap: 1rem;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
+// More than three reviews: one swipeable row, three cards to a view when there is room, two on
+// medium widths, and on a phone one card with the edge of the next showing so the row reads as more.
+.trustpilot-reviews__grid--slider {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  // Room for the focus ring of "Read more", which the scrolling box would otherwise clip.
+  padding-block: 3px;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  .trustpilot-reviews__card {
+    flex: 0 0 85%;
+    box-sizing: border-box;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  @container (min-width: 34rem) {
+    .trustpilot-reviews__card {
+      flex-basis: calc((100% - 1rem) / 2);
+    }
+  }
+
+  @container (min-width: 54rem) {
+    .trustpilot-reviews__card {
+      flex-basis: calc((100% - 2rem) / 3);
+    }
+  }
+}
+
+.trustpilot-reviews__arrows {
+  display: flex;
+  flex: none;
+  gap: 0.5rem;
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--omaya-color-accent);
+    border-radius: 50%;
+    color: #fff;
+    background: var(--omaya-color-accent);
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+
+  svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  // The end of the row: an outline, so the arrow still to use stands out.
+  button:disabled {
+    color: var(--omaya-color-accent);
+    background: transparent;
+    cursor: default;
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--omaya-color-heading);
+    outline-offset: 2px;
+  }
 }
 
 .trustpilot-reviews__card {
@@ -65,9 +159,48 @@
   }
 }
 
+// Long reviews fold to a few lines, fewer on a phone-width frame; "Read more" opens the rest. The
+// component only shows that button when the text is actually cut short.
 .trustpilot-reviews__text {
+  display: -webkit-box;
+  overflow: hidden;
   color: var(--omaya-color-body);
   line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+
+  @container (min-width: 34rem) {
+    -webkit-line-clamp: 7;
+    line-clamp: 7;
+  }
+
+  &--expanded {
+    display: block;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+    line-clamp: none;
+  }
+}
+
+.trustpilot-reviews__toggle {
+  align-self: flex-start;
+  margin-top: -0.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--omaya-color-accent);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--omaya-color-heading);
+    outline-offset: 2px;
+  }
 }
 
 .trustpilot-reviews__author {
