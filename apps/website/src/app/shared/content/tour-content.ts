@@ -3267,8 +3267,8 @@ function createAmeliaMoroccoTour(): TourDetailContent | undefined {
     destination: {
       country: 'Мароко',
       region: 'Казабланка, Шефшауен, Фес, Мерзуга, Маракеш',
-      startLocation: 'София',
-      endLocation: 'София',
+      startLocation: 'Маракеш',
+      endLocation: 'Маракеш',
     },
     category: 'Само за жени',
     duration: {
