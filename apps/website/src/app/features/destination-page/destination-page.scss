@@ -156,6 +156,52 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
 }
+// Amelia only: the three planning tips sit as numbered cards on a tinted band, in its coral.
+:host-context([data-theme='amelia']) {
+  .destination-page__planning {
+    margin: 72px 0;
+    padding: 56px 48px;
+    background: var(--omaya-color-surface-alt);
+  }
+  .destination-page__planning > h2 {
+    margin: 0 0 36px;
+  }
+  .destination-page__planning-grid {
+    gap: 24px;
+    counter-reset: planning-step;
+  }
+  .destination-page__planning-grid > div {
+    counter-increment: planning-step;
+    display: flex;
+    flex-direction: column;
+    padding: 32px 28px 28px;
+    background: var(--omaya-color-surface);
+    border-top: 3px solid var(--omaya-color-accent);
+    box-shadow: 0 12px 32px rgb(var(--omaya-color-overlay-rgb) / 6%);
+  }
+  .destination-page__planning-grid > div::before {
+    content: counter(planning-step, decimal-leading-zero);
+    margin-bottom: 20px;
+    font-family: var(--omaya-font-heading-family);
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--omaya-color-accent);
+  }
+  .destination-page__planning-grid h3 {
+    margin: 0 0 12px;
+  }
+  .destination-page__planning-grid p {
+    margin: 0;
+    color: var(--omaya-color-body);
+  }
+  // The contact link closes the last card, held to its foot so the three cards end level.
+  .destination-page__planning-grid a {
+    margin-top: auto;
+    padding-top: 24px;
+    font-weight: 600;
+    color: var(--omaya-color-accent-text, var(--omaya-color-text));
+  }
+}
 .destination-page__guides,
 .destination-page__destinations {
   display: grid;
@@ -221,6 +267,13 @@
   }
   .destination-page__intro {
     gap: 20px;
+  }
+  :host-context([data-theme='amelia']) .destination-page__planning {
+    margin: 56px 0;
+    padding: 36px 20px;
+  }
+  :host-context([data-theme='amelia']) .destination-page__planning-grid > div {
+    padding: 26px 22px 24px;
   }
   .destination-page__tour-image {
     min-height: 0;

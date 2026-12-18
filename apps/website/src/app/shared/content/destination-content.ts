@@ -1,5 +1,11 @@
-import { BLOG_POST_SUMMARIES } from './blog-summary-content';
+import { SiteId } from '../../../sites/site.types';
+import {
+  BLOG_POST_SUMMARIES,
+  BlogPostSummary,
+  blogPostSummariesForSite,
+} from './blog-summary-content';
 import { PUBLIC_TOURS } from './tour-departures';
+import { findTourBySlug, TourDetailContent, TourImage } from './tour-content';
 
 const DESTINATION_BRIEFS = [
   {
@@ -78,3 +84,56 @@ export const DESTINATION_CONTENT = DESTINATION_BRIEFS.map((brief) => {
     ),
   };
 });
+
+/** One destination page: its copy, the tours it lists, its hero and its guides. */
+export interface DestinationContent {
+  slug: string;
+  name: string;
+  /** Short line under the page title and above the hub card's name; left out, neither shows. */
+  theme?: string;
+  introduction: string;
+  /** Replaces the page's general "Choose your journey" line for this destination. */
+  chooseCopy?: string;
+  tours: readonly TourDetailContent[];
+  heroImage: TourImage;
+  guides: readonly BlogPostSummary[];
+}
+
+/**
+ * Amelia's destination pages, in Bulgarian. Amelia's tours are its own records (looked up with the
+ * `amelia` site id), so each destination names its tours rather than matching them by country.
+ * A destination listed here also needs its `/destinations/<slug>/` path in Amelia's enabledRoutes.
+ */
+const AMELIA_DESTINATION_BRIEFS = [
+  {
+    slug: 'morocco',
+    name: 'Мароко',
+    introduction:
+      'С Amelia можеш да опознаеш Мароко с две различни пътувания. Едното е 12-дневно и започва от Казабланка, преминава през сините улички на Шефшауен и медината на Фес и стига чак до пустинята Сахара и дюните на Ерг Шеби. Другото е по-кратко – 5 дни около Маракеш, с разходки из града, посещение на каменистата пустиня Агафай и време за Есауира на брега на Атлантическия океан.',
+    chooseCopy:
+      'Две програми, два различни маршрута и различна продължителност. Разгледай възможностите или ни пиши, ако се чудиш кое пътуване е по-подходящо за теб.',
+    tourSlugs: ['morocco-tour', 'morocco-short-tour'],
+    guideSlugs: ['maroko-za-zheni-pateshestvenichki'],
+  },
+] as const;
+
+export const AMELIA_DESTINATION_CONTENT: readonly DestinationContent[] =
+  AMELIA_DESTINATION_BRIEFS.map((brief) => {
+    const tours = brief.tourSlugs.map((slug) => {
+      const tour = findTourBySlug(slug, 'amelia');
+      if (!tour) throw new Error(`Missing Amelia tour ${slug} for destination ${brief.slug}`);
+      return tour;
+    });
+    return {
+      ...brief,
+      tours,
+      heroImage: tours[0].heroImage,
+      guides: blogPostSummariesForSite('amelia').filter((post) =>
+        (brief.guideSlugs as readonly string[]).includes(post.slug),
+      ),
+    };
+  });
+
+export function destinationsForSite(siteId: SiteId): readonly DestinationContent[] {
+  return siteId === 'amelia' ? AMELIA_DESTINATION_CONTENT : DESTINATION_CONTENT;
+}
