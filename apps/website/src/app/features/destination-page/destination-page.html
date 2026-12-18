@@ -8,7 +8,10 @@
       <h1>
         {{ destination() ? text().heroTitle(destination()!.name) : text().hubTitle }}
       </h1>
-      <span>{{ destination()?.theme ?? text().hubTheme }}</span>
+      @let subtitle = destination() ? destination()!.theme : text().hubTheme;
+      @if (subtitle) {
+        <span>{{ subtitle }}</span>
+      }
     </div>
   </section>
 
@@ -204,7 +207,9 @@
                 />
               </picture>
               <div>
-                <p class="destination-page__eyebrow">{{ country.theme }}</p>
+                @if (country.theme) {
+                  <p class="destination-page__eyebrow">{{ country.theme }}</p>
+                }
                 <h2>{{ country.name }}</h2>
                 <p>{{ country.introduction }}</p>
                 <span>{{ text().exploreTours(country.tours.length) }}</span>

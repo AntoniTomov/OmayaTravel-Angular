@@ -89,7 +89,8 @@ export const DESTINATION_CONTENT = DESTINATION_BRIEFS.map((brief) => {
 export interface DestinationContent {
   slug: string;
   name: string;
-  theme: string;
+  /** Short line under the page title and above the hub card's name; left out, neither shows. */
+  theme?: string;
   introduction: string;
   /** Replaces the page's general "Choose your journey" line for this destination. */
   chooseCopy?: string;
@@ -107,7 +108,6 @@ const AMELIA_DESTINATION_BRIEFS = [
   {
     slug: 'morocco',
     name: 'Мароко',
-    theme: 'Сини градове, медини и златни дюни',
     introduction:
       'С Amelia можеш да опознаеш Мароко с две различни пътувания. Едното е 12-дневно и започва от Казабланка, преминава през сините улички на Шефшауен и медината на Фес и стига чак до пустинята Сахара и дюните на Ерг Шеби. Другото е по-кратко – 5 дни около Маракеш, с разходки из града, посещение на каменистата пустиня Агафай и време за Есауира на брега на Атлантическия океан.',
     chooseCopy:
