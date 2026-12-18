@@ -49,7 +49,7 @@ const AMELIA_DESTINATION_LINKS = [
   },
   { label: 'Индия', target: '/tour-item/india-tour/' },
   { label: 'Киргистан', target: '/tour-item/kyrgyzstan-tour/' },
-  { label: 'Мароко', target: '/tour-item/morocco-tour/' },
+  { label: 'Мароко', target: '/destinations/morocco/' },
   { label: 'Мозамбик', target: '/tour-item/mozambique-tour/' },
   { label: 'Намибия', target: '/tour-item/namibia-tour/' },
   {
@@ -427,6 +427,7 @@ export const AMELIA_SITE_CONTENT: SiteContent = {
     '/armeniya-kratko-patuvane/',
     '/not-yet-but-soon/',
     '/destinations/',
+    '/destinations/morocco/',
     '/short-trips/',
     '/tour-item/algeria-desert-expedition-tadrart-rouge/',
     '/tour-item/armenia-tour/',
@@ -447,6 +448,18 @@ export const AMELIA_SITE_CONTENT: SiteContent = {
     '/404/',
   ],
   pageSeo: [
+    {
+      canonicalPath: '/destinations/',
+      title: 'Дестинации',
+      description:
+        'Дестинациите на Amelia Travel - пътувания в малки групи само за жени, с планирани дати през цялата година.',
+    },
+    {
+      canonicalPath: '/destinations/morocco/',
+      title: 'Пътувания до Мароко само за жени',
+      description:
+        'Две пътувания до Мароко в малка група само за жени: 12 дни от Казабланка през Шефшауен, Фес и дюните на Сахара до Маракеш и 5 дни в Маракеш, Агафай и Есауира.',
+    },
     {
       canonicalPath: '/short-trips/',
       title: 'Кратки пътувания',

@@ -50,7 +50,7 @@ describe('Amelia tour content', () => {
     const omayaTour = findTourBySlug('morocco-tour', 'omaya');
 
     expect(ameliaTour?.title).toBe('Мароко - сини градове и златни дюни');
-    expect(ameliaTour?.destination.startLocation).toBe('София');
+    expect(ameliaTour?.destination.startLocation).toBe('Маракеш');
     expect(ameliaTour?.duration).toEqual({ days: 12, nights: 11 });
     expect(ameliaTour?.departures).toEqual([
       { date: '2027-04-21', ageGroupLabel: 'Група 20-45 г.' },

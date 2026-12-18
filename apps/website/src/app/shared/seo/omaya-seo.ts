@@ -294,11 +294,20 @@ export class OmayaSeo {
 
     if (!isOmaya) {
       const metadata = this.brandPageMetadata(site, routeKey, canonicalPath);
+      const breadcrumbs = this.staticBreadcrumbs(metadata, canonicalPath, labels.home);
 
       return {
         metadata,
         canonicalPath,
-        breadcrumbs: this.staticBreadcrumbs(metadata, canonicalPath, labels.home),
+        // A destination page sits under the destinations hub, as its visible breadcrumbs show.
+        breadcrumbs:
+          routeKey === 'destination-detail'
+            ? [
+                breadcrumbs[0],
+                { name: labels.destinations, path: '/destinations/' },
+                breadcrumbs[1],
+              ]
+            : breadcrumbs,
         jsonLd: this.staticJsonLd(identity, routeKey, canonicalPath),
       };
     }
