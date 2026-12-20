@@ -36,7 +36,17 @@ export const AMELIA_SHORT_TRIP_CARDS: readonly TourCardContent[] = [
     target: '/tour-item/morocco-short-tour/',
   },
   AMELIA_ISTANBUL_CARD,
-  // The Cyprus Easter tour was taken down in December 2026. Its page content, photos and route
-  // are still in the code: to bring it back, restore its card here, its Кипър menu link and
-  // search entry in sites/amelia/content.ts, and '/tour-item/cyprus-tour/' in enabledRoutes there.
+  {
+    title: 'Кипър за Великден: природа, вино и кипърска кухня',
+    category: 'Women only',
+    categoryLabel: '',
+    destination: 'Кипър',
+    excerpt:
+      'Великден в западен Кипър – лодка до Синята лагуна, местни вина, урок по кипърска кухня, традиционно село и античните руини на Неа Пафос.',
+    image: '/assets/images/amelia/tours/cyprus/cyprus-card.webp',
+    alt: 'Лодка в тюркоазените води край бреговете на Кипър',
+    price: 'EUR1195',
+    duration: '5 дни / 4 нощувки',
+    target: '/tour-item/cyprus-tour/',
+  },
 ];

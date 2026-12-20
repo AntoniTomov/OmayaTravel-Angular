@@ -368,9 +368,9 @@ const ISTANBUL_ROUTE: TourRoute = [
 // Marrakech is the base: the group sleeps there on days 1, 2 and 4, with one night at a desert camp
 // in Agafay between. Essaouira is reached from Agafay on day 4, and the group drives back to
 // Marrakech that evening.
-// All four nights are near Paphos. The Blue Lagoon (day 2) and the Polis dinner (day 3) are trips
-// out from there; the day 2 waterfall and the day 3 fishing harbour, winery and village are not
-// named in the itinerary, so they have no stop. Day 5 visits Nea Paphos, then drives to Larnaca
+// All four nights are near Paphos. The Kritou Terra waterfall and the Blue Lagoon (day 2), and the
+// Agios Georgios harbour and Kathikas (day 3), are trips out from there; the day 3 winery is not
+// named in the itinerary, so it has no stop. Day 5 visits Nea Paphos, then drives to Larnaca
 // airport, stopping at Aphrodite's Rock if the flight times allow.
 const AMELIA_CYPRUS_ROUTE: TourRoute = [
   {
@@ -381,13 +381,33 @@ const AMELIA_CYPRUS_ROUTE: TourRoute = [
   },
   { name: { en: 'Paphos', bg: 'Пафос' }, lat: 34.7754, lng: 32.4245, days: [1, 2, 3, 4] },
   {
+    name: { en: 'Kritou Terra Waterfall', bg: 'Водопад Криту Тера' },
+    lat: 34.9611,
+    lng: 32.4297,
+    days: [2],
+    sideTrip: true,
+  },
+  {
     name: { en: 'Blue Lagoon', bg: 'Синята лагуна' },
     lat: 35.0743,
     lng: 32.3063,
     days: [2],
     sideTrip: true,
   },
-  { name: { en: 'Polis', bg: 'Полис' }, lat: 35.0365, lng: 32.4256, days: [3], sideTrip: true },
+  {
+    name: { en: 'Agios Georgios', bg: 'Агиос Георгиос' },
+    lat: 34.9027,
+    lng: 32.3198,
+    days: [3],
+    sideTrip: true,
+  },
+  {
+    name: { en: 'Kathikas', bg: 'Катикас' },
+    lat: 34.9124,
+    lng: 32.4256,
+    days: [3],
+    sideTrip: true,
+  },
   { name: { en: 'Nea Paphos', bg: 'Неа Пафос' }, lat: 34.7568, lng: 32.4065, days: [5] },
   {
     name: { en: "Aphrodite's Rock", bg: 'Скалата на Афродита' },
