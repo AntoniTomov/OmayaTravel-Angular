@@ -145,6 +145,7 @@ describe('app routes', () => {
             'namibia-tour',
             'peru-tour',
             'saudi-arabia-tour',
+            'uzbekistan-tour',
           ].includes(tourSlug),
       ).map((tourSlug) => ({
         tourSlug,

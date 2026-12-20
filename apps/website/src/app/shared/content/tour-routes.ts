@@ -450,6 +450,44 @@ const AMELIA_MOZAMBIQUE_ROUTE: TourRoute = [
   { name: { en: 'Maputo', bg: 'Мапуто' }, lat: -25.9692, lng: 32.5732, days: [8, 9] },
 ];
 
+// The flights from Bulgaria are not included: the route starts and ends in Tashkent. Day 2 flies
+// to Urgench and drives on to Khiva. Ayaz Kala and Toprak Kala (day 3) are a desert day out from
+// Khiva, so both are side trips. Day 6 stops at Gijduvan and Rabat-i Malik on the road from
+// Bukhara and passes Nurata on the way to the yurt camp at Lake Aydarkul; Konigil (day 8) is a
+// village just outside Samarkand. Day 9 takes the evening train back to Tashkent.
+const AMELIA_UZBEKISTAN_ROUTE: TourRoute = [
+  {
+    name: { en: 'Tashkent', bg: 'Ташкент' },
+    lat: 41.2995,
+    lng: 69.2401,
+    days: [1],
+    next: 'flight',
+  },
+  { name: { en: 'Urgench', bg: 'Ургенч' }, lat: 41.55, lng: 60.6333, days: [] },
+  { name: { en: 'Khiva', bg: 'Хива' }, lat: 41.3783, lng: 60.3639, days: [2, 3] },
+  {
+    name: { en: 'Ayaz Kala', bg: 'Аяз Кала' },
+    lat: 42.0025,
+    lng: 61.0128,
+    days: [3],
+    sideTrip: true,
+  },
+  {
+    name: { en: 'Toprak Kala', bg: 'Топрак Кала' },
+    lat: 41.9267,
+    lng: 60.8214,
+    days: [3],
+    sideTrip: true,
+  },
+  { name: { en: 'Bukhara', bg: 'Бухара' }, lat: 39.7747, lng: 64.4286, days: [4, 5] },
+  { name: { en: 'Gijduvan', bg: 'Гиждуван' }, lat: 40.1, lng: 64.6833, days: [] },
+  { name: { en: 'Rabat-i Malik', bg: 'Рабат-и Малик' }, lat: 40.0119, lng: 65.1311, days: [] },
+  { name: { en: 'Nurata', bg: 'Нурата' }, lat: 40.5614, lng: 65.6886, days: [] },
+  { name: { en: 'Lake Aydarkul', bg: 'Езерото Айдаркул' }, lat: 40.82, lng: 66.0, days: [6] },
+  { name: { en: 'Samarkand', bg: 'Самарканд' }, lat: 39.6542, lng: 66.9597, days: [7, 8, 9] },
+  { name: { en: 'Tashkent', bg: 'Ташкент' }, lat: 41.2995, lng: 69.2401, days: [9, 10] },
+];
+
 /** Keyed by tour slug; tours that share an itinerary share a route. */
 const TOUR_ROUTES: Readonly<Record<string, TourRoute>> = {
   'morocco-tour': MOROCCO_ROUTE,
@@ -472,6 +510,7 @@ const TOUR_ROUTES: Readonly<Record<string, TourRoute>> = {
   'morocco-short-tour': AMELIA_MOROCCO_SHORT_ROUTE,
   'cyprus-tour': AMELIA_CYPRUS_ROUTE,
   'mozambique-tour': AMELIA_MOZAMBIQUE_ROUTE,
+  'uzbekistan-tour': AMELIA_UZBEKISTAN_ROUTE,
 };
 
 export function findTourRoute(slug: string | null | undefined): TourRoute | undefined {

@@ -20,6 +20,7 @@ const AMELIA_ONLY_TOUR_SLUGS = [
   'namibia-tour',
   'peru-tour',
   'saudi-arabia-tour',
+  'uzbekistan-tour',
 ];
 const OMAYA_TOUR_SLUGS = PUBLIC_TOUR_SLUGS.filter((slug) => !AMELIA_ONLY_TOUR_SLUGS.includes(slug));
 

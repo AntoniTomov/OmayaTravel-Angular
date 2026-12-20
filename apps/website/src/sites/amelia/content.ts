@@ -61,12 +61,7 @@ const AMELIA_DESTINATION_LINKS = [
   { label: 'Перу', target: '/tour-item/peru-tour/' },
   { label: 'Саудитска Арабия', target: '/tour-item/saudi-arabia-tour/' },
   { label: 'Турция', target: '/tour-item/istanbul-tour/' },
-  {
-    label: 'Узбекистан',
-    target: '/not-yet-but-soon/',
-    badge: AMELIA_COMING_SOON_BADGE,
-    queryParams: { d: 'Узбекистан' },
-  },
+  { label: 'Узбекистан', target: '/tour-item/uzbekistan-tour/' },
   {
     label: 'Южна Корея',
     target: '/not-yet-but-soon/',
@@ -213,6 +208,19 @@ const AMELIA_FEATURED_TOURS: readonly TourCardContent[] = [
     duration: '9 дни / 8 нощувки',
     target: '/tour-item/mozambique-tour/',
   },
+  {
+    title: 'Узбекистан – по Пътя на коприната',
+    category: 'Women only',
+    categoryLabel: '',
+    destination: 'Узбекистан',
+    excerpt:
+      'Узбекистан е сърцето на Централна Азия и на древния Път на коприната. Ще видите тюркоазени куполи и мозайки, глинени крепости сред пустинята и базари, в които се търгува както преди стотици години.',
+    image: '/assets/images/amelia/tours/uzbekistan/uzbekistan-card.webp',
+    alt: 'Тюркоазени куполи в некропола Шахи Зинда, Самарканд, Узбекистан',
+    price: 'EUR1050',
+    duration: '10 дни / 9 нощувки',
+    target: '/tour-item/uzbekistan-tour/',
+  },
   AMELIA_ISTANBUL_CARD,
 ];
 
@@ -345,6 +353,13 @@ export const AMELIA_SITE_CONTENT: SiteContent = {
       canonicalPath: '/tour-item/mozambique-tour/',
     },
     {
+      type: 'Tour',
+      title: 'Узбекистан – по Пътя на коприната',
+      excerpt:
+        '10 дни по Пътя на коприната - Ташкент, Хива, Аяз Кала и Топрак Кала, Бухара, лагер от юрти край езерото Айдаркул и Самарканд.',
+      canonicalPath: '/tour-item/uzbekistan-tour/',
+    },
+    {
       type: 'Article',
       title: 'Мароко за жени пътешественички: безопасност, облекло и какво да очакваш',
       excerpt:
@@ -440,6 +455,7 @@ export const AMELIA_SITE_CONTENT: SiteContent = {
     '/tour-item/namibia-tour/',
     '/tour-item/peru-tour/',
     '/tour-item/saudi-arabia-tour/',
+    '/tour-item/uzbekistan-tour/',
     '/cookie-policy/',
     '/privacy-policy/',
     '/termsconditions/',
