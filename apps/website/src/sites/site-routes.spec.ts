@@ -175,6 +175,7 @@ describe('Amelia tour content', () => {
     expect(tour?.title).toBe('Кипър за Великден: природа, вино и кипърска кухня');
     expect(tour?.duration).toEqual({ days: 5, nights: 4 });
     expect(tour?.price).toEqual({ amount: 1195, currency: 'EUR', unit: 'човек' });
+    expect(tour?.groupSize).toEqual({ min: 8, max: 9 });
     expect(tour?.departures).toEqual(['2027-05-02']);
     expect(tour?.itinerary).toHaveLength(5);
     expect(tour?.highlights).toHaveLength(4);
