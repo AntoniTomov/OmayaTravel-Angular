@@ -6786,7 +6786,7 @@ function createAmeliaUzbekistanTour(): TourDetailContent {
     seo: {
       title: 'Пътуване до Узбекистан – Хива, Бухара и Самарканд | Amelia Travel',
       description:
-        'Открий Узбекистан с Amelia Travel – 10 дни по Пътя на коприната: Хива, Бухара, лагер от юрти в пустинята и Регистан в Самарканд, в малка група само от жени.',
+        'Узбекистан в малка група само за жени: 10 дни по Пътя на коприната – Хива, Бухара, Самарканд. Цена от 1050 EUR. Дати: 1 май и 8 октомври 2027, 6 май 2028.',
     },
     source: {
       legacyUrl: 'https://ameliatravel.bg/tour-item/uzbekistan-tour/',
