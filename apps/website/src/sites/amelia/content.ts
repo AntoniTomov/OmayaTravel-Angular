@@ -48,6 +48,7 @@ const AMELIA_DESTINATION_LINKS = [
     queryParams: { d: 'Грузия' },
   },
   { label: 'Индия', target: '/tour-item/india-tour/' },
+  { label: 'Кипър', target: '/tour-item/cyprus-tour/' },
   { label: 'Киргистан', target: '/tour-item/kyrgyzstan-tour/' },
   { label: 'Мароко', target: '/destinations/morocco/' },
   { label: 'Мозамбик', target: '/tour-item/mozambique-tour/' },
@@ -339,6 +340,13 @@ export const AMELIA_SITE_CONTENT: SiteContent = {
     },
     {
       type: 'Tour',
+      title: 'Кипър за Великден: природа, вино и кипърска кухня',
+      excerpt:
+        '5 дни около Пафос за Великден - водопад, лодка до Синята лагуна, местни вина, урок по кипърска кухня, село Катикас и Неа Пафос.',
+      canonicalPath: '/tour-item/cyprus-tour/',
+    },
+    {
+      type: 'Tour',
       title: 'Мозамбик отблизо: от белите плажове на Базаруто до сърцето на Мапуто',
       excerpt:
         '9 дни по крайбрежието на Мозамбик - Мапуто, Шай-Шай, Виланкулос, дау лодка до остров Магаруке, плаж Бара и Тофо.',
@@ -431,6 +439,7 @@ export const AMELIA_SITE_CONTENT: SiteContent = {
     '/short-trips/',
     '/tour-item/algeria-desert-expedition-tadrart-rouge/',
     '/tour-item/armenia-tour/',
+    '/tour-item/cyprus-tour/',
     '/tour-item/india-tour/',
     '/tour-item/istanbul-tour/',
     '/tour-item/kyrgyzstan-tour/',

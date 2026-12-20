@@ -169,7 +169,7 @@ describe('Amelia tour content', () => {
     expect(isSiteRouteEnabled(OMAYA_SITE_CONFIG, '/tour-item/istanbul-tour/')).toBe(false);
   });
 
-  it('keeps the taken-down Amelia Cyprus Easter tour off both sites', () => {
+  it('serves the Amelia Cyprus Easter tour on Amelia only', () => {
     const tour = findTourBySlug('cyprus-tour', 'amelia');
 
     expect(tour?.title).toBe('Кипър за Великден: природа, вино и кипърска кухня');
@@ -183,7 +183,7 @@ describe('Amelia tour content', () => {
     // The FAQ says medical insurance is included, so the inclusions must say so too.
     expect(tour?.included).toContain('Туристическа медицинска застраховка');
     expect(findTourBySlug('cyprus-tour', 'omaya')).toBeUndefined();
-    expect(isSiteRouteEnabled(AMELIA_SITE_CONFIG, '/tour-item/cyprus-tour/')).toBe(false);
+    expect(isSiteRouteEnabled(AMELIA_SITE_CONFIG, '/tour-item/cyprus-tour/')).toBe(true);
     expect(isSiteRouteEnabled(OMAYA_SITE_CONFIG, '/tour-item/cyprus-tour/')).toBe(false);
   });
 
