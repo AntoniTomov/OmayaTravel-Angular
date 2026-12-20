@@ -3,9 +3,16 @@
  * component so they can be tested without rendering it.
  */
 
-/** What a departure row shows in its middle column. `many` is the default, "5+ places left". */
+/**
+ * What a departure row shows in its middle column. `many` is the default, "5+ places left";
+ * `count` is a published number of 5 or more, shown as it is ("10", "8+").
+ */
 export type PlacesLeftStatus =
-  { kind: 'many' } | { kind: 'few'; count: 2 | 3 | 4 } | { kind: 'one' } | { kind: 'full' };
+  | { kind: 'many' }
+  | { kind: 'count'; count: string }
+  | { kind: 'few'; count: 2 | 3 | 4 }
+  | { kind: 'one' }
+  | { kind: 'full' };
 
 /**
  * Reads one departure's `placesLeft` entry. Anything that is not one of the stored values —
@@ -21,9 +28,19 @@ export function placesLeftStatus(value: unknown): PlacesLeftStatus {
     case 3:
     case 4:
       return { kind: 'few', count: value };
-    default:
-      return { kind: 'many' };
   }
+
+  if (typeof value === 'number' && Number.isInteger(value) && value >= 5) {
+    return { kind: 'count', count: String(value) };
+  }
+
+  const plus = typeof value === 'string' ? /^(\d+)\+$/.exec(value) : null;
+
+  if (plus && Number(plus[1]) >= 5) {
+    return { kind: 'count', count: value as string };
+  }
+
+  return { kind: 'many' };
 }
 
 /**
