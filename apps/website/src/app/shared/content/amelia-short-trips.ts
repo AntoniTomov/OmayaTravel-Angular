@@ -45,7 +45,7 @@ export const AMELIA_SHORT_TRIP_CARDS: readonly TourCardContent[] = [
       'Великден в западен Кипър – лодка до Синята лагуна, местни вина, урок по кипърска кухня, традиционно село и античните руини на Неа Пафос.',
     image: '/assets/images/amelia/tours/cyprus/cyprus-card.webp',
     alt: 'Лодка в тюркоазените води край бреговете на Кипър',
-    price: 'EUR1345',
+    price: 'EUR1195',
     duration: '5 дни / 4 нощувки',
     target: '/tour-item/cyprus-tour/',
   },
