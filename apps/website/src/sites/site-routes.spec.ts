@@ -239,6 +239,11 @@ describe('Amelia tour content', () => {
       ['закуска'],
     ]);
     expect(tour?.notIncluded).toContain('Доплащане за единична стая - 350 EUR');
+    expect(tour?.faq?.items).toHaveLength(19);
+    // The FAQ says medical insurance is included and the programme is of medium effort, so the
+    // inclusions and the fitness level must say so too.
+    expect(tour?.included).toContain('Стандартна медицинска застраховка');
+    expect(tour?.fitnessLevel).toBe('Moderate');
     expect(findTourBySlug('uzbekistan-tour', 'omaya')).toBeUndefined();
     expect(isSiteRouteEnabled(AMELIA_SITE_CONFIG, '/tour-item/uzbekistan-tour/')).toBe(true);
     expect(isSiteRouteEnabled(OMAYA_SITE_CONFIG, '/tour-item/uzbekistan-tour/')).toBe(false);
