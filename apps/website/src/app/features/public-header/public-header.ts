@@ -49,6 +49,10 @@ const SOLID_HEADER_PATHS = new Set([
 const DROPDOWN_VIEWPORT_GAP = 16;
 const DROPDOWN_MIN_HEIGHT = 160;
 
+// How long the mouse rests on a section before it opens, so that crossing the other sections on the
+// way to a link does not swap the list out from under the pointer.
+const SECTION_HOVER_DELAY_MS = 120;
+
 @Component({
   selector: 'app-public-header',
   imports: [NgClass, RouterLink, MatIconModule],
@@ -135,6 +139,7 @@ export class PublicHeader implements AfterViewInit {
   // is swallowed instead; touch and keyboard never hover-open, so they keep the plain toggle.
   private hoverOpenedDropdown: string | null = null;
   private hoverOpenedSubmenu: string | null = null;
+  private sectionHoverTimer: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
     this.iconRegistry.addSvgIconLiteral(
@@ -230,7 +235,7 @@ export class PublicHeader implements AfterViewInit {
 
     setTimeout(() => {
       if (this.activeDropdown() !== label) {
-        this.activeSubmenu.set(null);
+        this.activeSubmenu.set(this.initialSection(label));
       }
 
       this.activeDropdown.set(label);
@@ -239,6 +244,7 @@ export class PublicHeader implements AfterViewInit {
   }
 
   private closeDropdown(): void {
+    this.cancelSectionHover();
     this.activeDropdown.set(null);
     this.activeSubmenu.set(null);
     this.hoverOpenedDropdown = null;
@@ -258,12 +264,45 @@ export class PublicHeader implements AfterViewInit {
     this.activeDropdown.update((activeLabel) => {
       const nextLabel = activeLabel === label ? null : label;
 
-      if (nextLabel !== label) {
-        this.activeSubmenu.set(null);
-      }
+      this.activeSubmenu.set(nextLabel === label ? this.initialSection(label) : null);
 
       return nextLabel;
     });
+  }
+
+  // On desktop the sections sit beside their links, so one is always open and the first leads. In the
+  // phone menu they are an accordion that starts closed.
+  private initialSection(groupLabel: string): string | null {
+    if (this.isMobileMenuOpen()) {
+      return null;
+    }
+
+    const group = this.navigationGroups().find(({ label }) => label === groupLabel);
+
+    return group?.sections?.[0]?.label ?? null;
+  }
+
+  protected openSectionOnHover(event: PointerEvent, label: string): void {
+    if (event.pointerType !== 'mouse' || this.isMobileMenuOpen()) {
+      return;
+    }
+
+    this.cancelSectionHover();
+    this.sectionHoverTimer = setTimeout(
+      () => this.activeSubmenu.set(label),
+      SECTION_HOVER_DELAY_MS,
+    );
+  }
+
+  protected cancelSectionHover(): void {
+    clearTimeout(this.sectionHoverTimer);
+  }
+
+  protected selectSection(label: string): void {
+    this.cancelSectionHover();
+    this.activeSubmenu.update((activeLabel) =>
+      this.isMobileMenuOpen() && activeLabel === label ? null : label,
+    );
   }
 
   // Asked per group by the template: a dropdown whose items fly a submenu out sideways must not
@@ -312,6 +351,7 @@ export class PublicHeader implements AfterViewInit {
   }
 
   protected closeMenus(): void {
+    this.cancelSectionHover();
     this.activeDropdown.set(null);
     this.activeSubmenu.set(null);
     this.isMobileMenuOpen.set(false);

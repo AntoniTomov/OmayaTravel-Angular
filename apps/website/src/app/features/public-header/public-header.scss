@@ -268,6 +268,103 @@
   transition-delay: 0ms;
 }
 
+// A dropdown split into sections, such as continents: headings on the left, the open section's links
+// on the right. Every list shares the same grid cell, so the panel is as tall as the longest one and
+// does not change size from section to section.
+.public-header__dropdown--sections {
+  --section-fg: #{tokens.$omaya-color-text};
+  --section-active: var(--omaya-color-accent-text);
+  --section-side: var(--omaya-color-surface-alt);
+  --section-main: #{tokens.$omaya-color-white};
+  grid-template-rows: repeat(var(--section-count), auto) 1fr;
+  grid-template-columns: 13.75rem 1fr;
+  width: 35rem;
+  padding: 0;
+}
+
+.public-header:not(.public-header--scrolled):not(.public-header--menu-open)
+  .public-header__dropdown--sections {
+  --section-fg: #{tokens.$omaya-color-white};
+  --section-active: var(--omaya-color-accent);
+  --section-side: #252525;
+  --section-main: #{tokens.$omaya-color-dark};
+}
+
+.public-header__dropdown--sections::before {
+  grid-row: 1 / -1;
+  grid-column: 1;
+  background: var(--section-side);
+  content: '';
+}
+
+.public-header__section-button,
+.public-header__section-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  color: var(--section-fg);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.17em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.public-header__section-button {
+  z-index: 1;
+  grid-column: 1;
+  min-height: 3.1rem;
+  padding: 0 1.1rem 0 1.5rem;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.public-header__section-button::after {
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  border: solid currentcolor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+  transition: transform 200ms ease;
+  content: '';
+}
+
+.public-header__section-button[aria-expanded='true'] {
+  color: var(--section-active);
+  background: var(--section-main);
+}
+
+.public-header__section-links {
+  grid-row: 1 / -1;
+  grid-column: 2;
+  padding: 0.6rem 0;
+  visibility: hidden;
+}
+
+.public-header__dropdown--open .public-header__section-links--open {
+  visibility: visible;
+}
+
+.public-header__section-links a {
+  min-height: 2.5rem;
+  padding: 0 1.5rem;
+  white-space: nowrap;
+}
+
+.public-header__section-links a:is(:hover, :focus-visible),
+.public-header__section-button:is(:hover, :focus-visible) {
+  color: var(--section-active);
+}
+
+.public-header__dropdown--sections :is(a, button):focus-visible {
+  outline-offset: -3px;
+}
+
 .public-header__search-button {
   display: grid;
   width: 2.75rem;
@@ -468,6 +565,11 @@
     gap: 0.21rem;
     min-height: auto;
     height: auto;
+    box-sizing: border-box;
+    max-height: calc(100vh - 3.8rem);
+    max-height: calc(100dvh - 3.8rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .public-header__link {
@@ -541,6 +643,63 @@
     max-height: 12rem;
     opacity: 1;
     transform: translateY(0);
+  }
+
+  // In the phone menu each section opens in place, under its own heading.
+  .public-header__dropdown--sections {
+    display: block;
+    width: auto;
+    margin-left: 0.25rem;
+    padding: 0 0 0 1rem;
+    border-left: 2px solid var(--omaya-color-border-light);
+    box-shadow: none;
+    visibility: hidden;
+  }
+
+  .public-header__links--open:has(.public-header__dropdown--sections) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  // The menu itself scrolls, so a long section does not need a second scroll area inside it.
+  .public-header__dropdown--sections.public-header__dropdown--open {
+    max-height: 60rem;
+    padding: 0 0 0 1rem;
+    overflow: hidden;
+    visibility: visible;
+  }
+
+  .public-header__dropdown--sections::before {
+    content: none;
+  }
+
+  .public-header__section-button {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0 0.25rem 0 0;
+  }
+
+  .public-header__section-button[aria-expanded='true'] {
+    background: transparent;
+  }
+
+  .public-header__section-button[aria-expanded='true']::after {
+    transform: rotate(135deg);
+  }
+
+  .public-header__section-links {
+    display: none;
+    margin: 0 0 0.4rem 0.25rem;
+    padding: 0;
+    border-left: 2px solid var(--omaya-color-accent);
+  }
+
+  .public-header__section-links--open {
+    display: block;
+  }
+
+  .public-header__section-links a {
+    min-height: 2.6rem;
+    padding: 0 0.25rem 0 1rem;
   }
 
   .public-header:not(.public-header--scrolled):not(.public-header--menu-open)

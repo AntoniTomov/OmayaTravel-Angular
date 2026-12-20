@@ -84,8 +84,40 @@
             class="public-header__dropdown"
             [class.public-header__dropdown--scrollable]="!hasFlyoutSubmenu(group)"
             [class.public-header__dropdown--open]="activeDropdown() === group.label"
+            [class.public-header__dropdown--sections]="group.sections"
+            [style.--section-count]="group.sections?.length"
           >
-            @for (link of group.links; track link.label + link.target) {
+            @for (section of group.sections; track section.label) {
+              <button
+                class="public-header__section-button"
+                [style.grid-row]="$index + 1"
+                type="button"
+                [attr.aria-expanded]="activeSubmenu() === section.label"
+                (pointerenter)="openSectionOnHover($event, section.label)"
+                (pointerleave)="cancelSectionHover()"
+                (click)="selectSection(section.label)"
+              >
+                {{ section.label }}
+              </button>
+              <div
+                class="public-header__section-links"
+                [class.public-header__section-links--open]="activeSubmenu() === section.label"
+              >
+                @for (link of section.links; track link.label) {
+                  <a
+                    [routerLink]="link.target"
+                    [queryParams]="link.queryParams ?? null"
+                    (click)="closeMenus()"
+                  >
+                    {{ link.label }}
+                    @if (link.badge) {
+                      <span class="public-header__badge">{{ link.badge }}</span>
+                    }
+                  </a>
+                }
+              </div>
+            }
+            @for (link of group.sections ? [] : group.links; track link.label + link.target) {
               @if (link.children?.length) {
                 <div
                   class="public-header__dropdown-item public-header__dropdown-item--has-submenu"
