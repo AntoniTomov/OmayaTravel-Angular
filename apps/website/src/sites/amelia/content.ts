@@ -3,7 +3,10 @@ import {
   NavigationGroup,
   NavigationLink,
 } from '../../app/shared/content/homepage-content';
-import { AMELIA_ISTANBUL_CARD } from '../../app/shared/content/amelia-short-trips';
+import {
+  AMELIA_ARMENIA_CARD,
+  AMELIA_ISTANBUL_CARD,
+} from '../../app/shared/content/amelia-short-trips';
 import { TourCardContent } from '../../app/shared/content/tour-cards';
 import { SiteContent } from '../site.types';
 
@@ -170,19 +173,7 @@ const AMELIA_FEATURED_TOURS: readonly TourCardContent[] = [
     duration: '13 дни / 12 нощувки',
     target: '/tour-item/namibia-tour/',
   },
-  {
-    title: 'Армения - манастири, вино и планински езера',
-    category: 'Women only',
-    categoryLabel: '',
-    destination: 'Армения',
-    excerpt:
-      'Древни манастири, вулканични скали и едни от най-старите винени традиции в света - от Ереван през червените скали на Вайоц Дзор до езерото Севан и зеления Дилижан.',
-    image: '/assets/images/amelia/tours/armenia/armenia-card.webp',
-    alt: 'Каменна пътека към манастира Севанаванк, Армения',
-    price: 'EUR850',
-    duration: '6 дни / 5 нощувки',
-    target: '/tour-item/armenia-tour/',
-  },
+  AMELIA_ARMENIA_CARD,
   {
     title: 'Перу – по пътя на инките',
     category: 'Women only',
