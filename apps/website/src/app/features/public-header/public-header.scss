@@ -565,11 +565,6 @@
     gap: 0.21rem;
     min-height: auto;
     height: auto;
-    box-sizing: border-box;
-    max-height: calc(100vh - 3.8rem);
-    max-height: calc(100dvh - 3.8rem);
-    overflow-y: auto;
-    overscroll-behavior: contain;
   }
 
   .public-header__link {
@@ -658,6 +653,11 @@
 
   .public-header__links--open:has(.public-header__dropdown--sections) {
     grid-template-columns: minmax(0, 1fr);
+    box-sizing: border-box;
+    max-height: calc(100vh - 3.8rem);
+    max-height: calc(100dvh - 3.8rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   // The menu itself scrolls, so a long section does not need a second scroll area inside it.
