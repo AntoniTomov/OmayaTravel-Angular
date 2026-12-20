@@ -5987,8 +5987,9 @@ function createAmeliaCyprusTour(): TourDetailContent {
         meals: ['закуска'],
       },
     ],
-    // Ten photos: the grid's six-photo pattern plus its first four fill every row. Portraits sit in
-    // the tall slots (1, 3, 7, 9) and the wide coastline in the wide slot (5).
+    // Twelve photos: the grid's six-photo pattern, twice, fills every row. Portraits sit in the tall
+    // slots (1, 3, 7, 9) and landscapes in the wide ones (5, 11). The two waterfall trail photos are
+    // low resolution, so they stay in small slots (8, 10).
     gallery: [
       photo(
         '01_boat-turquoise-water',
@@ -6007,8 +6008,20 @@ function createAmeliaCyprusTour(): TourDetailContent {
         867,
       ),
       photo('07_wine-tasting', 'Жена опитва бяло вино на открито', 733, 1100),
-      photo('08_vineyard', 'Лозе със зрели гроздове на слънце', 1300, 867),
+      photo(
+        '11_waterfall-trail',
+        'Каменна пътека сред зелени хълмове към водопада Криту Тера',
+        678,
+        737,
+      ),
       photo('09_cooking', 'Зехтин се излива върху тава с ястие', 733, 1100),
+      photo(
+        '12_waterfall-walkway',
+        'Дървена пътека с парапет покрай скалите по маршрута до водопада',
+        635,
+        705,
+      ),
+      photo('08_vineyard', 'Лозе със зрели гроздове на слънце', 1300, 867),
       photo('10_wine-picnic', 'Бяло вино, хляб и сирене на пикник', 880, 1100),
     ],
     faq: {
