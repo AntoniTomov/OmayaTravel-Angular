@@ -9,9 +9,17 @@ export interface NavigationLink {
   children?: readonly NavigationLink[];
 }
 
+/** A heading inside a dropdown that is picked to reveal its links, such as a continent. */
+export interface NavigationSection {
+  label: string;
+  links: readonly NavigationLink[];
+}
+
 export interface NavigationGroup {
   label: string;
   links: readonly NavigationLink[];
+  /** Splits the dropdown into sections. When present, these are shown instead of `links`. */
+  sections?: readonly NavigationSection[];
 }
 
 export interface HeroSlide {

@@ -2,6 +2,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 
 import { PublicHeader } from './public-header';
+import { ActiveSite } from '../../../sites/active-site';
+import { AMELIA_SITE_CONFIG } from '../../../sites/amelia/site.config';
 import { LOGO_SRCSETS } from '../../shared/content/tour-web-images';
 
 describe('PublicHeader', () => {
@@ -157,6 +159,68 @@ describe('PublicHeader', () => {
     record();
 
     expect(states).toEqual(['true', 'true', 'false']);
+  });
+
+  describe('on Amelia, where destinations are grouped by continent', () => {
+    const sections = () =>
+      [
+        ...(fixture.nativeElement as HTMLElement).querySelectorAll(
+          '.public-header__section-button',
+        ),
+      ] as HTMLButtonElement[];
+    const openSections = () =>
+      sections()
+        .filter((button) => button.getAttribute('aria-expanded') === 'true')
+        .map((button) => button.textContent?.trim());
+    const tap = (button: HTMLButtonElement) => {
+      button.click();
+      fixture.detectChanges();
+    };
+    const destinations = () =>
+      fixture.nativeElement.querySelector('.public-header__link') as HTMLButtonElement;
+
+    beforeEach(() => {
+      vi.spyOn(TestBed.inject(ActiveSite), 'site').mockReturnValue(AMELIA_SITE_CONFIG);
+      fixture = TestBed.createComponent(PublicHeader);
+      component = fixture.componentInstance;
+      fixture.detectChanges();
+    });
+
+    it('lists every destination once, under its continent', () => {
+      expect(sections().map((button) => button.textContent?.trim())).toEqual([
+        'Азия',
+        'Африка',
+        'Европа',
+        'Южна Америка',
+      ]);
+
+      const group = AMELIA_SITE_CONFIG.content.navigationGroups[0];
+      const listed = group.sections?.flatMap((section) => section.links.map(({ label }) => label));
+
+      expect([...(listed ?? [])].sort()).toEqual(group.links.map(({ label }) => label).sort());
+    });
+
+    it('leads with the first continent on desktop and always keeps one open', () => {
+      tap(destinations());
+      expect(openSections()).toEqual(['Азия']);
+
+      tap(sections()[1]);
+      tap(sections()[1]);
+      expect(openSections()).toEqual(['Африка']);
+    });
+
+    it('starts closed in the phone menu and toggles a continent on tap', () => {
+      component['toggleMobileMenu']();
+      fixture.detectChanges();
+      tap(destinations());
+      expect(openSections()).toEqual([]);
+
+      tap(sections()[1]);
+      expect(openSections()).toEqual(['Африка']);
+
+      tap(sections()[1]);
+      expect(openSections()).toEqual([]);
+    });
   });
 
   it('still toggles a dropdown on tap, without a hover first', () => {

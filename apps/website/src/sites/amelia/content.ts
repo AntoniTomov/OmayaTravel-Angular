@@ -2,6 +2,7 @@ import {
   HeroSlide,
   NavigationGroup,
   NavigationLink,
+  NavigationSection,
 } from '../../app/shared/content/homepage-content';
 import {
   AMELIA_ARMENIA_CARD,
@@ -80,10 +81,44 @@ const AMELIA_DESTINATION_LINKS = [
   },
 ] as const;
 
+type AmeliaDestination = (typeof AMELIA_DESTINATION_LINKS)[number]['label'];
+
+// The continent each country is listed under in the Дестинации menu. Keyed by the labels above, so
+// a country added there does not compile until it is given a continent here.
+const AMELIA_DESTINATION_CONTINENTS: Readonly<Record<AmeliaDestination, string>> = {
+  Армения: 'Азия',
+  Грузия: 'Азия',
+  Индия: 'Азия',
+  Кипър: 'Европа',
+  Киргистан: 'Азия',
+  Мароко: 'Африка',
+  Мозамбик: 'Африка',
+  Намибия: 'Африка',
+  Оман: 'Азия',
+  Перу: 'Южна Америка',
+  'Саудитска Арабия': 'Азия',
+  Турция: 'Европа',
+  Узбекистан: 'Азия',
+  'Южна Корея': 'Азия',
+  Япония: 'Азия',
+};
+
+const AMELIA_DESTINATION_SECTIONS: readonly NavigationSection[] = [
+  ...new Set(Object.values(AMELIA_DESTINATION_CONTINENTS)),
+]
+  .sort((a, b) => a.localeCompare(b, 'bg'))
+  .map((continent) => ({
+    label: continent,
+    links: AMELIA_DESTINATION_LINKS.filter(
+      (link) => AMELIA_DESTINATION_CONTINENTS[link.label] === continent,
+    ),
+  }));
+
 const AMELIA_NAVIGATION_GROUPS: readonly NavigationGroup[] = [
   {
     label: 'Дестинации',
     links: AMELIA_DESTINATION_LINKS,
+    sections: AMELIA_DESTINATION_SECTIONS,
   },
 ];
 
