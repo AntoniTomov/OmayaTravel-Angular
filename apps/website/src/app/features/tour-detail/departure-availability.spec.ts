@@ -11,8 +11,14 @@ describe('placesLeftStatus', () => {
     expect(placesLeftStatus('full')).toEqual({ kind: 'full' });
   });
 
+  it('shows a published count of 5 or more as it is', () => {
+    expect(placesLeftStatus(5)).toEqual({ kind: 'count', count: '5' });
+    expect(placesLeftStatus(12)).toEqual({ kind: 'count', count: '12' });
+    expect(placesLeftStatus('8+')).toEqual({ kind: 'count', count: '8+' });
+  });
+
   it('treats anything else as the default', () => {
-    for (const value of [0, 5, 12, -1, '3', 'FULL', null]) {
+    for (const value of [0, -1, 2.5, 5.5, '3', '3+', '+', 'FULL', null]) {
       expect(placesLeftStatus(value)).toEqual({ kind: 'many' });
     }
   });

@@ -132,8 +132,11 @@ export interface TourDetailContent {
    * the public JavaScript, so anyone can read it. Not listed = "5+ places left".
    *
    * Paid deposits 0-7: no key. 8 / 9 / 10 / 11: 4 / 3 / 2 / 1. 12: 'full'.
+   *
+   * A larger count (from 5) or one ending in a plus ('8+') is shown as it is, "10 places left",
+   * for a tour that publishes its own numbers instead of the 5+ default.
    */
-  placesLeft?: Readonly<Record<string, 1 | 2 | 3 | 4 | 'full'>>;
+  placesLeft?: Readonly<Record<string, number | `${number}+` | 'full'>>;
   heroImage: TourImage;
   /** Photo for tour cards on destination pages, when the wide hero crops badly into a card. */
   cardImage?: TourImage;
@@ -6586,6 +6589,7 @@ function createAmeliaUzbekistanTour(): TourDetailContent {
       max: 16,
     },
     departures: ['2027-05-01', '2027-10-08', '2028-05-06'],
+    placesLeft: { '2027-05-01': '8+', '2027-10-08': 10, '2028-05-06': 12 },
     heroImage: {
       src: `${AMELIA_UZBEKISTAN_ASSET_BASE}/uzbekistan-hero.webp`,
       alt: 'Минаретата и куполите на Хива по залез, зад крепостните стени на Ичан Кала',
