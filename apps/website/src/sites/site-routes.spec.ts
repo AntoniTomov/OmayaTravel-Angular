@@ -216,6 +216,41 @@ describe('Amelia tour content', () => {
     expect(isSiteRouteEnabled(OMAYA_SITE_CONFIG, '/tour-item/mozambique-tour/')).toBe(false);
   });
 
+  it('serves the Amelia Uzbekistan tour on Amelia only', () => {
+    const tour = findTourBySlug('uzbekistan-tour', 'amelia');
+
+    expect(tour?.title).toBe('Узбекистан – по Пътя на коприната');
+    expect(tour?.duration).toEqual({ days: 10, nights: 9 });
+    expect(tour?.price).toEqual({ amount: 1050, currency: 'EUR', unit: 'човек' });
+    expect(tour?.departures).toEqual(['2027-05-01', '2027-10-08', '2028-05-06']);
+    expect(tour?.placesLeft).toEqual({ '2027-05-01': '8+', '2027-10-08': 10, '2028-05-06': 12 });
+    expect(tour?.itinerary).toHaveLength(10);
+    expect(tour?.highlights).toHaveLength(5);
+    expect(tour?.gallery).toHaveLength(12);
+    // The yurt camp night is the one day with lunch and dinner included.
+    expect(tour?.itinerary.map((day) => day.meals)).toEqual([
+      [],
+      ['закуска'],
+      ['закуска'],
+      ['закуска'],
+      ['закуска'],
+      ['закуска', 'обяд', 'вечеря'],
+      ['закуска'],
+      ['закуска'],
+      ['закуска'],
+      ['закуска'],
+    ]);
+    expect(tour?.notIncluded).toContain('Доплащане за единична стая - 350 EUR');
+    expect(tour?.faq?.items).toHaveLength(19);
+    // The FAQ says medical insurance is included and the programme is of medium effort, so the
+    // inclusions and the fitness level must say so too.
+    expect(tour?.included).toContain('Стандартна медицинска застраховка');
+    expect(tour?.fitnessLevel).toBe('Moderate');
+    expect(findTourBySlug('uzbekistan-tour', 'omaya')).toBeUndefined();
+    expect(isSiteRouteEnabled(AMELIA_SITE_CONFIG, '/tour-item/uzbekistan-tour/')).toBe(true);
+    expect(isSiteRouteEnabled(OMAYA_SITE_CONFIG, '/tour-item/uzbekistan-tour/')).toBe(false);
+  });
+
   it('gives the Amelia Morocco short tour the 12-day tour questions that fit it', () => {
     const tour = findTourBySlug('morocco-short-tour', 'amelia');
 
@@ -245,6 +280,7 @@ describe('Amelia tour content', () => {
       'morocco-short-tour',
       'cyprus-tour',
       'mozambique-tour',
+      'uzbekistan-tour',
     ]) {
       const tour = findTourBySlug(slug, 'amelia');
 

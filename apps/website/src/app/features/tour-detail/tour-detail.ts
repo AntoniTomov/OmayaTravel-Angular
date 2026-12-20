@@ -825,6 +825,8 @@ export class TourDetail {
         return this.i18n.t('tourDetail.availabilityPlacesOne');
       case 'few':
         return this.i18n.t('tourDetail.availabilityPlacesFew').replace('{n}', String(places.count));
+      case 'count':
+        return this.i18n.t('tourDetail.availabilityPlacesCount').replace('{n}', places.count);
       default:
         return this.i18n.t('tourDetail.availabilityPlacesMany');
     }
