@@ -1,6 +1,6 @@
 import { TourCardContent } from './tour-cards';
 
-// Shared with the home page's featured tours, so both show the same card.
+// Shared with the home page's featured tours, so both show the same cards.
 export const AMELIA_ISTANBUL_CARD: TourCardContent = {
   title: 'Истанбул по женски: 8 март под светлините на Босфора',
   category: 'Women only',
@@ -13,6 +13,20 @@ export const AMELIA_ISTANBUL_CARD: TourCardContent = {
   price: 'EUR585',
   duration: '5 дни / 4 нощувки',
   target: '/tour-item/istanbul-tour/',
+};
+
+export const AMELIA_ARMENIA_CARD: TourCardContent = {
+  title: 'Армения - манастири, вино и планински езера',
+  category: 'Women only',
+  categoryLabel: '',
+  destination: 'Армения',
+  excerpt:
+    'Древни манастири, вулканични скали и едни от най-старите винени традиции в света - от Ереван през червените скали на Вайоц Дзор до езерото Севан и зеления Дилижан.',
+  image: '/assets/images/amelia/tours/armenia/armenia-card.webp',
+  alt: 'Каменна пътека към манастира Севанаванк, Армения',
+  price: 'EUR850',
+  duration: '6 дни / 5 нощувки',
+  target: '/tour-item/armenia-tour/',
 };
 
 // The tours Amelia lists under "Кратки пътувания" (/short-trips/). Only the tours named here
@@ -49,4 +63,5 @@ export const AMELIA_SHORT_TRIP_CARDS: readonly TourCardContent[] = [
     duration: '5 дни / 4 нощувки',
     target: '/tour-item/cyprus-tour/',
   },
+  AMELIA_ARMENIA_CARD,
 ];
