@@ -251,6 +251,26 @@ describe('Amelia tour content', () => {
     expect(isSiteRouteEnabled(OMAYA_SITE_CONFIG, '/tour-item/uzbekistan-tour/')).toBe(false);
   });
 
+  it('serves the Amelia Japan tour on Amelia only, with price and dates still to come', () => {
+    const tour = findTourBySlug('japan-tour', 'amelia');
+
+    expect(tour?.title).toBe('Япония – между неона и тишината');
+    expect(tour?.duration).toEqual({ days: 9, nights: 8 });
+    expect(tour?.price).toBeNull();
+    expect(tour?.departures).toEqual([]);
+    expect(tour?.itinerary.map((day) => day.day)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    expect(tour?.highlights).toHaveLength(5);
+    expect(tour?.gallery).toHaveLength(10);
+    expect(
+      AMELIA_SITE_CONFIG.content.featuredTours.find(
+        (card) => card.target === '/tour-item/japan-tour/',
+      )?.price,
+    ).toBe('ОЧАКВАЙТЕ СКОРО');
+    expect(findTourBySlug('japan-tour', 'omaya')).toBeUndefined();
+    expect(isSiteRouteEnabled(AMELIA_SITE_CONFIG, '/tour-item/japan-tour/')).toBe(true);
+    expect(isSiteRouteEnabled(OMAYA_SITE_CONFIG, '/tour-item/japan-tour/')).toBe(false);
+  });
+
   it('gives the Amelia Morocco short tour the 12-day tour questions that fit it', () => {
     const tour = findTourBySlug('morocco-short-tour', 'amelia');
 
@@ -281,6 +301,7 @@ describe('Amelia tour content', () => {
       'cyprus-tour',
       'mozambique-tour',
       'uzbekistan-tour',
+      'japan-tour',
     ]) {
       const tour = findTourBySlug(slug, 'amelia');
 

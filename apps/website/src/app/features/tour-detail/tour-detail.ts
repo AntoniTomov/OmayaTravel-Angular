@@ -321,7 +321,13 @@ export class TourDetail {
       };
     });
   });
+  /** No departures announced yet: the dates read "coming soon" and the form needs no date. */
+  protected readonly datesPending = computed(() => this.tour()?.departures.length === 0);
   protected readonly selectedBookingDateLabel = computed(() => {
+    if (this.datesPending()) {
+      return this.i18n.t('tourDetail.comingSoon');
+    }
+
     const selectedDate = this.selectedBookingDate();
 
     if (!selectedDate) {
@@ -528,8 +534,7 @@ export class TourDetail {
         item_id: tour.slug,
         item_name: tour.title,
         item_category: tour.category,
-        price: tour.price.amount,
-        currency: tour.price.currency,
+        ...(tour.price && { price: tour.price.amount, currency: tour.price.currency }),
       });
     });
   }
@@ -703,7 +708,8 @@ export class TourDetail {
       tour?.departures.some((departure) => this.departureDate(departure) === selectedDate),
     );
 
-    if (!isScheduledDeparture || selectedDate < this.todayIso) {
+    // A tour with no dates announced yet still takes enquiries, without a date.
+    if (!this.datesPending() && (!isScheduledDeparture || selectedDate < this.todayIso)) {
       this.bookingSubmitStatus.set('error');
       this.bookingSubmitMessage.set(this.i18n.t('tourDetail.bookingDateRequired'));
       return;
@@ -774,11 +780,13 @@ export class TourDetail {
   }
 
   protected priceLabel(tour: TourDetailContent): string {
-    return `${tour.price.currency}${tour.price.amount}`;
+    return tour.price
+      ? `${tour.price.currency}${tour.price.amount}`
+      : this.i18n.t('tourDetail.comingSoon');
   }
 
   protected priceUnitLabel(tour: TourDetailContent): string {
-    return `${this.i18n.t('tourDetail.priceUnitPrefix')} ${tour.price.unit}`;
+    return tour.price ? `${this.i18n.t('tourDetail.priceUnitPrefix')} ${tour.price.unit}` : '';
   }
 
   protected durationLabel(tour: TourDetailContent): string {
@@ -786,12 +794,18 @@ export class TourDetail {
   }
 
   protected groupSizeLabel(tour: TourDetailContent): string {
-    return `${tour.groupSize.min} - ${tour.groupSize.max} ${this.i18n.t('tourDetail.people')}`;
+    return tour.groupSize
+      ? `${tour.groupSize.min} - ${tour.groupSize.max} ${this.i18n.t('tourDetail.people')}`
+      : '';
   }
 
   // Tours are authored with an English fitness rating; the dictionary holds the reading for each
   // one, so the Bulgarian site shows "Ð¤Ð¸Ð·Ð¸Ñ‡ÐµÑÐºÐ° Ð½Ð°Ñ‚Ð¾Ð²Ð°Ñ€ÐµÐ½Ð¾ÑÑ‚: Ð›ÐµÐºÐ°".
   protected fitnessLevelLabel(tour: TourDetailContent): string {
+    if (!tour.fitnessLevel) {
+      return '';
+    }
+
     const key = FITNESS_LEVEL_KEYS[tour.fitnessLevel];
 
     return key ? this.i18n.t(key) : tour.fitnessLevel;

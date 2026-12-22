@@ -86,7 +86,10 @@
               </h3>
               @if (trip.price) {
                 <p class="featured-trips__price">
-                  {{ trip.price }} <span>{{ i18n.t('homepage.perPerson') }}</span>
+                  {{ trip.price }}
+                  @if (trip.hasAmount) {
+                    <span>{{ i18n.t('homepage.perPerson') }}</span>
+                  }
                 </p>
               }
               @if (trip.duration) {

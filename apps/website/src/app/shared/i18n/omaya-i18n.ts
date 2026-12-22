@@ -146,6 +146,7 @@ const EN: TranslationDictionary = {
     durationDays: 'Days',
     durationNights: 'Nights',
     availableDates: 'Available dates:',
+    comingSoon: 'COMING SOON',
     // The reassurance line under the dates, split so only the promise itself is set in bold.
     refundNoteLead:
       "Book your preferred date. If not enough people join it, we'll tell you at least 45 days before departure and ",
@@ -463,6 +464,7 @@ const BG: TranslationDictionary = {
     durationDays: 'дни',
     durationNights: 'нощувки',
     availableDates: 'Дати:',
+    comingSoon: 'ОЧАКВАЙТЕ СКОРО',
     availabilityTitle: 'Дати и свободни места',
     availabilityDeparture: 'Тръгване',
     availabilityColumn: 'Свободни места',

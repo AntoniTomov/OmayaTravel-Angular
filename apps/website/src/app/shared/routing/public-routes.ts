@@ -42,6 +42,7 @@ export const PUBLIC_TOUR_SLUGS = [
   'india-mumbai-ajanta-ellora-kanha-tour',
   'india-tour',
   'istanbul-tour',
+  'japan-tour',
   'kyrgyzstan-tour',
   'morocco-short-tour',
   'morocco-tour',
