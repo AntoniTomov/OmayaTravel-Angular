@@ -488,6 +488,24 @@ const AMELIA_UZBEKISTAN_ROUTE: TourRoute = [
   { name: { en: 'Tashkent', bg: 'Ташкент' }, lat: 41.2995, lng: 69.2401, days: [9, 10] },
 ];
 
+// The international flights are not included: the route starts in Tokyo and ends in Osaka. Day 4
+// stops at Lake Kawaguchiko on the way to Hakone; day 5 takes the Shinkansen from Odawara to Kyoto.
+// Nara (day 7) is visited on the way from Kyoto to Osaka.
+const AMELIA_JAPAN_ROUTE: TourRoute = [
+  { name: { en: 'Tokyo', bg: 'Токио' }, lat: 35.6762, lng: 139.6503, days: [1, 2, 3] },
+  {
+    name: { en: 'Lake Kawaguchiko', bg: 'Езерото Кавагучико' },
+    lat: 35.5171,
+    lng: 138.7518,
+    days: [],
+  },
+  { name: { en: 'Hakone', bg: 'Хаконе' }, lat: 35.2324, lng: 139.1069, days: [4] },
+  { name: { en: 'Odawara', bg: 'Одавара' }, lat: 35.2564, lng: 139.1551, days: [] },
+  { name: { en: 'Kyoto', bg: 'Киото' }, lat: 35.0116, lng: 135.7681, days: [5, 6] },
+  { name: { en: 'Nara', bg: 'Нара' }, lat: 34.6851, lng: 135.8048, days: [] },
+  { name: { en: 'Osaka', bg: 'Осака' }, lat: 34.6937, lng: 135.5023, days: [7, 8, 9] },
+];
+
 /** Keyed by tour slug; tours that share an itinerary share a route. */
 const TOUR_ROUTES: Readonly<Record<string, TourRoute>> = {
   'morocco-tour': MOROCCO_ROUTE,
@@ -511,6 +529,7 @@ const TOUR_ROUTES: Readonly<Record<string, TourRoute>> = {
   'cyprus-tour': AMELIA_CYPRUS_ROUTE,
   'mozambique-tour': AMELIA_MOZAMBIQUE_ROUTE,
   'uzbekistan-tour': AMELIA_UZBEKISTAN_ROUTE,
+  'japan-tour': AMELIA_JAPAN_ROUTE,
 };
 
 export function findTourRoute(slug: string | null | undefined): TourRoute | undefined {

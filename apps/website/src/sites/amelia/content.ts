@@ -73,12 +73,7 @@ const AMELIA_DESTINATION_LINKS = [
     badge: AMELIA_COMING_SOON_BADGE,
     queryParams: { d: 'Южна Корея' },
   },
-  {
-    label: 'Япония',
-    target: '/not-yet-but-soon/',
-    badge: AMELIA_COMING_SOON_BADGE,
-    queryParams: { d: 'Япония' },
-  },
+  { label: 'Япония', target: '/tour-item/japan-tour/' },
 ] as const;
 
 type AmeliaDestination = (typeof AMELIA_DESTINATION_LINKS)[number]['label'];
@@ -248,6 +243,19 @@ const AMELIA_FEATURED_TOURS: readonly TourCardContent[] = [
     duration: '10 дни / 9 нощувки',
     target: '/tour-item/uzbekistan-tour/',
   },
+  {
+    title: 'Япония – между неона и тишината',
+    category: 'Women only',
+    categoryLabel: '',
+    destination: 'Япония',
+    excerpt:
+      'Има една Япония, която шепне: чайна с хартиени врати, храм сред дървета, пара над планински извор. И друга, която не млъква: светещи реклами, препълнени кръстовища, влакове, които тръгват точно навреме.',
+    image: '/assets/images/amelia/tours/japan/japan-card.webp',
+    alt: 'Червена пагода сред цъфнали вишни, Япония',
+    price: 'ОЧАКВАЙТЕ СКОРО',
+    duration: '9 дни / 8 нощувки',
+    target: '/tour-item/japan-tour/',
+  },
   AMELIA_ISTANBUL_CARD,
 ];
 
@@ -394,6 +402,13 @@ export const AMELIA_SITE_CONTENT: SiteContent = {
       canonicalPath: '/tour-item/uzbekistan-tour/',
     },
     {
+      type: 'Tour',
+      title: 'Япония – между неона и тишината',
+      excerpt:
+        '9 дни в Япония - Токио, планината Фуджи и езерото Кавагучико, Хаконе, Киото, Нара и Осака, с чаена церемония в кимоно.',
+      canonicalPath: '/tour-item/japan-tour/',
+    },
+    {
       type: 'Article',
       title: 'Мароко за жени пътешественички: безопасност, облекло и какво да очакваш',
       excerpt:
@@ -483,6 +498,7 @@ export const AMELIA_SITE_CONTENT: SiteContent = {
     '/tour-item/cyprus-tour/',
     '/tour-item/india-tour/',
     '/tour-item/istanbul-tour/',
+    '/tour-item/japan-tour/',
     '/tour-item/kyrgyzstan-tour/',
     '/tour-item/morocco-short-tour/',
     '/tour-item/morocco-tour/',

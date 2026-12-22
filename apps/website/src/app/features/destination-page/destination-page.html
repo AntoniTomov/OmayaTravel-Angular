@@ -80,10 +80,12 @@
                     <dt>{{ text().duration }}</dt>
                     <dd>{{ text().durationValue(tour.duration.days, tour.duration.nights) }}</dd>
                   </div>
-                  <div>
-                    <dt>{{ text().groupSize }}</dt>
-                    <dd>{{ text().groupSizeValue(tour.groupSize.min, tour.groupSize.max) }}</dd>
-                  </div>
+                  @if (tour.groupSize; as groupSize) {
+                    <div>
+                      <dt>{{ text().groupSize }}</dt>
+                      <dd>{{ text().groupSizeValue(groupSize.min, groupSize.max) }}</dd>
+                    </div>
+                  }
                   <div>
                     <dt>{{ text().startsIn }}</dt>
                     <dd>{{ tour.destination.startLocation }}</dd>
@@ -93,10 +95,12 @@
                     <dd>{{ tour.destination.endLocation }}</dd>
                   </div>
                 </dl>
-                <p class="destination-page__price">
-                  {{ tour.price.currency }} {{ tour.price.amount }}
-                  <span>/ {{ tour.price.unit }}</span>
-                </p>
+                @if (tour.price; as price) {
+                  <p class="destination-page__price">
+                    {{ price.currency }} {{ price.amount }}
+                    <span>/ {{ price.unit }}</span>
+                  </p>
+                }
                 <h4>{{ text().departures }}</h4>
                 <ul class="destination-page__dates">
                   @for (departure of tour.departures; track departure) {

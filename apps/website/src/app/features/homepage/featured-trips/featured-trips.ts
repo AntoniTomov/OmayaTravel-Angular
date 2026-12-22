@@ -22,6 +22,8 @@ interface FeaturedTrip {
   eyebrow: string;
   title: string;
   price: string;
+  /** False when the price is a note such as "coming soon", which takes no "per person". */
+  hasAmount: boolean;
   duration: string;
   description: string;
   target: string;
@@ -63,6 +65,7 @@ export class FeaturedTrips {
       eyebrow: trip.categoryLabel ?? trip.category,
       title: trip.title,
       price: trip.price,
+      hasAmount: /\d/.test(trip.price),
       duration: trip.duration,
       description: trip.excerpt,
       target: trip.target,
