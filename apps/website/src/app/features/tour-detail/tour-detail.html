@@ -34,7 +34,9 @@
       -->
       <ul class="tour-detail__hero-facts">
         <li>{{ durationLabel(tour) }}</li>
-        <li>{{ groupSizeLabel(tour) }}</li>
+        @if (tour.groupSize) {
+          <li>{{ groupSizeLabel(tour) }}</li>
+        }
         @if (guaranteedDeparture(); as guaranteed) {
           <li class="tour-detail__hero-facts--guaranteed">{{ guaranteed }}</li>
         }
@@ -103,7 +105,10 @@
                 </ul>
               </div>
               <p class="tour-detail__price">
-                {{ priceLabel(tour) }} <span>{{ priceUnitLabel(tour) }}</span>
+                {{ priceLabel(tour) }}
+                @if (tour.price) {
+                  <span>{{ priceUnitLabel(tour) }}</span>
+                }
               </p>
             </div>
 
@@ -144,6 +149,8 @@
                     }
                   }
                 </span>
+              } @empty {
+                <span>{{ i18n.t('tourDetail.comingSoon') }}</span>
               }
             </p>
             @if (isOmaya()) {
@@ -167,17 +174,22 @@
             @if (tour.departuresNote) {
               <p class="tour-detail__departures-note">{{ tour.departuresNote }}</p>
             }
-            <p class="tour-detail__fact">
-              <mat-icon aria-hidden="true">groups_2</mat-icon>
-              <strong>{{ i18n.t('tourDetail.groupSize') }}</strong> {{ groupSizeLabel(tour) }}
-            </p>
-            <p class="tour-detail__fact">
-              <mat-icon aria-hidden="true">directions_walk</mat-icon>
-              <strong>{{ i18n.t('tourDetail.fitnessLevel') }}</strong> {{ fitnessLevelLabel(tour) }}
-              @if (tour.fitnessLevelNote) {
-                ({{ tour.fitnessLevelNote }})
-              }
-            </p>
+            @if (tour.groupSize) {
+              <p class="tour-detail__fact">
+                <mat-icon aria-hidden="true">groups_2</mat-icon>
+                <strong>{{ i18n.t('tourDetail.groupSize') }}</strong> {{ groupSizeLabel(tour) }}
+              </p>
+            }
+            @if (tour.fitnessLevel) {
+              <p class="tour-detail__fact">
+                <mat-icon aria-hidden="true">directions_walk</mat-icon>
+                <strong>{{ i18n.t('tourDetail.fitnessLevel') }}</strong>
+                {{ fitnessLevelLabel(tour) }}
+                @if (tour.fitnessLevelNote) {
+                  ({{ tour.fitnessLevelNote }})
+                }
+              </p>
+            }
 
             @for (paragraph of tour.introduction; track introductionTrackText(paragraph)) {
               <p>
@@ -671,6 +683,7 @@
             <button
               class="tour-detail__date-trigger"
               type="button"
+              [disabled]="datesPending()"
               [attr.aria-expanded]="isBookingCalendarOpen()"
               (click)="toggleBookingCalendar()"
             >

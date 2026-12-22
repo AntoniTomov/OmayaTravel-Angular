@@ -592,6 +592,10 @@
   cursor: pointer;
 }
 
+.tour-detail__date-trigger:disabled {
+  cursor: default;
+}
+
 .tour-detail__calendar {
   position: absolute;
   top: calc(100% + 0.45rem);

@@ -19,6 +19,7 @@ const PUBLISHED: readonly [string, 'omaya' | 'amelia'][] = [
   ['cyprus-tour', 'amelia'],
   ['mozambique-tour', 'amelia'],
   ['uzbekistan-tour', 'amelia'],
+  ['japan-tour', 'amelia'],
   ['algeria-desert-expedition-tadrart-rouge', 'amelia'],
 ];
 

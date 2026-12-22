@@ -99,22 +99,26 @@ export interface TourDetailContent {
     endLocation: string;
   };
   category: string;
-  fitnessLevel: 'Easy' | 'Moderate';
+  /** Left out until it is confirmed; the page then shows no fitness level. */
+  fitnessLevel?: 'Easy' | 'Moderate';
   /** Shown in brackets after the fitness level, e.g. that the route runs at high altitude. */
   fitnessLevelNote?: string;
   duration: {
     days: number;
     nights: number;
   };
+  /** Null until the price is announced; the page then reads "coming soon". */
   price: {
     amount: number;
     currency: string;
     unit: string;
-  };
-  groupSize: {
+  } | null;
+  /** Left out until it is confirmed; the page then shows no group size. */
+  groupSize?: {
     min: number;
     max: number;
   };
+  /** Empty until the dates are announced; the page then reads "coming soon". */
   departures: readonly TourDeparture[];
   departuresNote?: string;
   departureNotes?: Readonly<Record<string, string>>;
@@ -186,6 +190,7 @@ const AMELIA_PERU_ASSET_BASE = '/assets/images/amelia/tours/peru';
 const AMELIA_ISTANBUL_ASSET_BASE = '/assets/images/amelia/tours/istanbul';
 const AMELIA_MOZAMBIQUE_ASSET_BASE = '/assets/images/amelia/tours/mozambique';
 const AMELIA_UZBEKISTAN_ASSET_BASE = '/assets/images/amelia/tours/uzbekistan';
+const AMELIA_JAPAN_ASSET_BASE = '/assets/images/amelia/tours/japan';
 const MOROCCO_SOLO_ASSET_BASE = '/assets/images/solo-travellers/Morocco';
 const MOROCCO_WOMEN_ASSET_BASE = '/assets/images/women-tours/Morocco';
 const MOROCCO_WOMEN_ONLY_TOUR_SLUG = 'tour-item-morocco-women-only-tour';
@@ -2956,6 +2961,10 @@ export function findTourBySlug(
     return createAmeliaUzbekistanTour();
   }
 
+  if (siteId === 'amelia' && slug === 'japan-tour') {
+    return createAmeliaJapanTour();
+  }
+
   if (slug === MOROCCO_WOMEN_ONLY_TOUR_SLUG) {
     return createMoroccoWomenOnlyTour();
   }
@@ -2994,7 +3003,7 @@ function createAmeliaKyrgyzstanTour(): TourDetailContent | undefined {
       nights: 9,
     },
     price: {
-      ...kyrgyzstanTour.price,
+      currency: 'EUR',
       amount: 1420,
       unit: 'човек',
     },
@@ -6928,6 +6937,269 @@ function createAmeliaUzbekistanTour(): TourDetailContent {
   };
 }
 
+// Amelia's nine-day women's trip to Japan, from Tokyo to Osaka. The introduction, highlights,
+// itinerary, inclusions and exclusions are Amelia's own words; the title and the SEO were drafted
+// for the page. The price and the dates are not announced yet, so both read "ОЧАКВАЙТЕ СКОРО"; the
+// group size and the fitness level are still to be confirmed and stay off the page until then.
+function createAmeliaJapanTour(): TourDetailContent {
+  const highlightImage = (name: string, alt: string): TourImage => ({
+    src: `${AMELIA_JAPAN_ASSET_BASE}/highlights/japan-${name}.webp`,
+    alt,
+    width: 300,
+    height: 300,
+  });
+  const photo = (file: string, alt: string): TourImage => ({
+    src: `${AMELIA_JAPAN_ASSET_BASE}/gallery/${file}.webp`,
+    alt,
+    width: 1300,
+    height: 900,
+  });
+
+  return {
+    id: 'amelia-japan-tour',
+    slug: 'japan-tour',
+    title: 'Япония – между неона и тишината',
+    destination: {
+      country: 'Япония',
+      region: 'Токио, Кавагучико, Хаконе, Киото, Нара, Осака',
+      startLocation: 'Токио',
+      endLocation: 'Осака',
+    },
+    category: 'Само за жени',
+    duration: {
+      days: 9,
+      nights: 8,
+    },
+    price: null,
+    departures: [],
+    heroImage: {
+      src: `${AMELIA_JAPAN_ASSET_BASE}/japan-hero.webp`,
+      alt: 'Планината Фуджи над езеро по залез',
+      width: 1300,
+      height: 900,
+    },
+    cardImage: {
+      src: `${AMELIA_JAPAN_ASSET_BASE}/japan-card.webp`,
+      alt: 'Червена пагода сред цъфнали вишни',
+      width: 720,
+      height: 900,
+    },
+    introduction: [
+      'Има една Япония, която шепне: чайна с хартиени врати, храм сред дървета, пара над планински извор. И друга, която не млъква: светещи реклами, препълнени кръстовища, влакове, които тръгват точно навреме. Човек очаква двете да си пречат, а те живеят врата до врата. Зад ъгъла на най-оживената улица ви чака малко светилище, а пред него някой е спрял за минута, преди да продължи към работа.',
+      'Япония знае кога да бърза и кога да спре. Влакът стрела прекосява страната с близо 300 км/ч, а в чаената церемония и най-малкото движение си има своето време. Тук старите занаяти се предават от поколение на поколение, сезоните се посрещат като празник, а вниманието към детайла личи във всичко – от градината на храма до подредбата на чинията. Затова в това пътуване ще опитаме и двете: ритъма на големия град и тишината извън него.',
+    ],
+    highlights: [
+      {
+        lead: 'Токио:',
+        title: {
+          text: 'светилището Мейджи Джингу, младежкият квартал Хараджуку и вечерните светлини на Шинджуку',
+          linkText: '',
+          link: '',
+        },
+        image: highlightImage('tokyo', 'Неонови реклами на оживена улица в Токио през нощта'),
+      },
+      {
+        lead: 'Асакуса:',
+        title: {
+          text: 'храмът Сенсо-джи, търговската уличка Накамисе и духът на стария Едо',
+          linkText: '',
+          link: '',
+        },
+        image: highlightImage('asakusa', 'Портата Ходзомон на храма Сенсо-джи в Асакуса, Токио'),
+      },
+      {
+        lead: 'Фуджи и Хаконе:',
+        title: {
+          text: 'гледки от езерото Кавагучико, въжена линия над вулканична долина и разходка по езерото Аши',
+          linkText: '',
+          link: '',
+        },
+        image: highlightImage('fuji', 'Планината Фуджи над езеро по залез'),
+      },
+      {
+        lead: 'Киото и Нара:',
+        title: {
+          text: 'чаена церемония в кимоно, портите на Фушими Инари и свещените елени край Големия Буда',
+          linkText: '',
+          link: '',
+        },
+        image: highlightImage('kyoto', 'Червените порти на Фушими Инари в Киото'),
+      },
+      {
+        lead: 'Осака:',
+        title: {
+          text: 'замъкът на Тойотоми Хидейоши и гледката от кулата към целия град',
+          linkText: '',
+          link: '',
+        },
+        image: highlightImage('osaka', 'Замъкът на Осака над цъфнали вишни'),
+      },
+    ],
+    included: [
+      'Настаняване в стандартни хотели в двойна стая',
+      'Екскурзоводско обслужване по време на програмата',
+      'Летищни трансфери на първия и последния ден',
+      'Транспорт между градовете: частен трансфер на ден 4 и влакови билети за останалите трансфери',
+    ],
+    notIncluded: [
+      'Международни самолетни билети от България до Токио и от Осака',
+      'Храна, която не е спомената в програмата',
+      'Входни такси за споменатите обекти',
+      'Билети за градски транспорт в градовете',
+      'Доплащане за единична стая',
+      'Лични разходи',
+    ],
+    itinerary: [
+      {
+        day: 1,
+        title: 'Добре дошли в Токио',
+        description:
+          'Пътешествието започва в Токио – град, в който небостъргачи, малки светилища и тесни улички с фенери съжителстват на една пресечка разстояние. След пристигането се настаняваме в хотела и имаме време да си поемем дъх след дългия полет. Вечерта се събираме за първи път, за да се запознаем и да си разкажем какво ни очаква през следващите дни. Които желаят, могат да продължат заедно на вечеря в някой от местните ресторанти.',
+        accommodation: 'Хотел в Токио',
+        meals: [],
+      },
+      {
+        day: 2,
+        title: 'Токио – между гората и неона',
+        description:
+          'Сутринта влизаме в Мейджи Джингу през висока дървена порта и градът изведнъж утихва. Светилището е посветено на император Мейджи и е скрито в гора, засадена с дървета, дарени от цяла Япония. Само на няколко минути оттук е Хараджуку – кварталът на младежката мода, където имаме време за магазини и обяд. Следобед имаме свободно време или, по желание, посещаваме teamLab Borderless – музей без карта, в който светлината се движи по стените и преминава от зала в зала. Вечерта завършва в Шинджуку, сред неонови реклами и тесни улички с миниатюрни барове.',
+        descriptionHighlights: [
+          { term: 'Мейджи Джингу' },
+          { term: 'Хараджуку' },
+          { term: 'teamLab Borderless' },
+          { term: 'Шинджуку' },
+        ],
+        accommodation: 'Хотел в Токио',
+        meals: ['закуска'],
+      },
+      {
+        day: 3,
+        title: 'Токио – по следите на стария Едо',
+        description:
+          'Днес откриваме старото лице на Токио. До 1868 г. градът се е казвал Едо и оттук шогуните са управлявали Япония повече от два века и половина. Духът на онова време се усеща най-силно в Асакуса, някогашния квартал на търговци, занаятчии и театри. Минаваме под огромния червен фенер на портата Каминаримон и по търговската уличка Накамисе, пълна с ветрила, сладки и оризови бисквити, стигаме до Сенсо-джи, най-стария храм в града.\n\nСпоред легендата през 628 г. двама братя рибари извадили от река Сумида златна статуетка на Канон, богинята на милосърдието, и храмът бил издигнат в нейна чест. И днес хората се спират при голямата кадилница отпред, защото вярват, че димът носи здраве, и теглят листчета с предсказания. От брега на реката се вижда и съвсем друго Токио – кулата Скайтрий, висока 634 метра. Следобед се разхождаме из пазара Амейоко, израснал след войната под железопътната линия, където търговците и днес подвикват цените си на минувачите.',
+        descriptionHighlights: [
+          { term: 'Асакуса' },
+          { term: 'портата Каминаримон' },
+          { term: 'Накамисе' },
+          { term: 'Сенсо-джи' },
+          { term: 'кулата Скайтрий' },
+          { term: 'пазара Амейоко' },
+        ],
+        accommodation: 'Хотел в Токио',
+        meals: ['закуска'],
+      },
+      {
+        day: 4,
+        title: 'Планината Фуджи и езерото Кавагучико',
+        description:
+          'Оставяме Токио зад гърба си и пътуваме към Фуджи – свещената планина, вдъхновявала поклонници, поети и художници в продължение на векове. Спираме край езерото Кавагучико, откъдето в ясно време се открива една от най-красивите гледки към върха, а при тихо време той се оглежда във водата. Имаме време за разходка по брега и за много снимки. Следобед продължаваме към Хаконе, планински край, прочут с горещите си минерални извори. Тук нощуваме и забавяме темпото.\n\nПътуваме с малък багаж за една нощ, а големите куфари изпращаме направо в хотела в Киото.',
+        descriptionHighlights: [
+          { term: 'Фуджи' },
+          { term: 'езерото Кавагучико' },
+          { term: 'Хаконе' },
+        ],
+        accommodation: 'Хотел в Хаконе',
+        meals: ['закуска'],
+      },
+      {
+        day: 5,
+        title: 'Хаконе – Киото',
+        description:
+          'Сутринта се качваме на въжената линия на Хаконе и се носим над Овакудани – вулканична долина, в която от земята още излиза пара. Местните казват, че черните яйца, сварени в горещите ѝ извори, удължават живота със седем години. След това се качваме на корабче по езерото Аши, заобиколено от гористи хълмове, с червена порта тории на самия бряг. От Одавара влакът стрела Шинкансен ни отвежда до Киото за малко повече от два часа. Вечерта посрещаме в старата императорска столица.',
+        descriptionHighlights: [
+          { term: 'Овакудани' },
+          { term: 'езерото Аши' },
+          { term: 'Шинкансен' },
+        ],
+        accommodation: 'Хотел в Киото',
+        meals: ['закуска'],
+      },
+      {
+        day: 6,
+        title: 'Киото – хиляди порти и чаша чай',
+        description:
+          'Започваме от Фушими Инари, светилището на божеството на ориза и благоденствието. Хиляди яркочервени порти се редят една след друга нагоре по склона, всяка дарена от човек или фирма с молитва или благодарност. После обличаме кимоно и сядаме на чаена церемония, в която всяко движение има значение, а бързането няма място. Продължаваме към Кийомизу-дера, храма с прочутата дървена тераса над склона, откъдето Киото се вижда като на длан. Около него се вият стари улички с чайни и работилници за керамика.',
+        descriptionHighlights: [
+          { term: 'Фушими Инари' },
+          { term: 'чаена церемония' },
+          { term: 'Кийомизу-дера' },
+        ],
+        accommodation: 'Хотел в Киото',
+        meals: ['закуска'],
+      },
+      {
+        day: 7,
+        title: 'Нара – Осака',
+        description:
+          'Пътуваме до Нара, първата постоянна столица на Япония. В парка ѝ свободно се разхождат елени, които от векове се смятат за пратеници на боговете, а някои дори се покланят за бисквитка. Сред тях се издига Тодай-джи, една от най-големите дървени сгради в света, в която седи Големият Буда – бронзова статуя, висока около 15 метра. Храмът е от VIII век, когато Нара е била столица и будизмът се е утвърждавал в страната, а днес е част от световното наследство на ЮНЕСКО. Следобед продължаваме към Осака, третия по население град в Япония. Векове наред тя е била големият търговски център на страната: през пристанището ѝ е минавал оризът от цялата страна, а търговците са определяли ритъма на града. И днес Осака е по-непринудена и по-шумна от Киото, а хората ѝ са известни с чувството си за хумор.',
+        descriptionHighlights: [
+          { term: 'Нара' },
+          { term: 'Тодай-джи' },
+          { term: 'Големият Буда' },
+          { term: 'Осака' },
+        ],
+        accommodation: 'Хотел в Осака',
+        meals: ['закуска'],
+      },
+      {
+        day: 8,
+        title: 'Осака',
+        description:
+          'Последният ни цял ден започва при замъка на Осака, построен през XVI век от Тойотоми Хидейоши – пълководеца, обединил Япония. Разхождаме се край рововете и масивните каменни стени и се качваме в кулата, откъдето се вижда целият град. Следобедът е свободен за разходка и последни покупки. Вечерта се събираме на прощална вечеря в местен ресторант и вдигаме тост за всичко преживяно заедно.',
+        descriptionHighlights: [{ term: 'замъка на Осака' }],
+        accommodation: 'Хотел в Осака',
+        meals: ['закуска (прощалната вечеря не е включена в цената)'],
+      },
+      {
+        day: 9,
+        title: 'Довиждане, Япония',
+        description:
+          'След закуска идва време за последни покупки и сбогуване, според часа на полета. От Осака поемаме към дома с пълни куфари, много снимки и нови приятелства.',
+        accommodation: null,
+        meals: ['закуска'],
+      },
+    ],
+    gallery: [
+      photo('01_mount-fuji-sunset', 'Планината Фуджи над езеро по залез'),
+      photo('02_pagoda-cherry-blossom', 'Червена пагода сред цъфнали вишни'),
+      photo('03_fushimi-inari-gates', 'Алея под червените порти на Фушими Инари, Киото'),
+      photo('04_tokyo-neon-street', 'Неонови реклами на оживена улица в Токио през нощта'),
+      photo('05_sensoji-gate', 'Портата Ходзомон и кадилницата на храма Сенсо-джи, Токио'),
+      photo(
+        '06_kyoto-pagoda-autumn',
+        'Пагодата на Кийомизу-дера сред червени есенни кленове, Киото',
+      ),
+      photo('07_kimono-parasol', 'Жена в кимоно с традиционен чадър'),
+      photo('08_osaka-castle', 'Замъкът на Осака над цъфнали вишни'),
+      photo('09_paper-lanterns', 'Светещи хартиени фенери с японски надписи'),
+      photo('10_daruma-dolls', 'Червени фигурки дарума'),
+    ],
+    // No tour questions yet: the heading and intro keep the tab in Bulgarian, and the booking and
+    // cancellation question is added to every tour.
+    faq: {
+      heading: 'Често задавани въпроси за Япония',
+      intro: 'Практична информация преди да потеглиш за Япония.',
+      items: [],
+    },
+    enquiry: {
+      enabled: false,
+      cta: 'Изпрати запитване',
+    },
+    seo: {
+      title: 'Пътуване до Япония за жени – Токио, Киото и Осака | Amelia Travel',
+      description:
+        'Япония в малка група само за жени: 9 дни в Токио, Хаконе, Киото, Нара и Осака, с гледки към Фуджи, чаена церемония в кимоно и влак стрела.',
+    },
+    source: {
+      legacyUrl: 'https://ameliatravel.bg/tour-item/japan-tour/',
+    },
+    departureReturn: {
+      departure: 'Летище Токио',
+      return: 'Летище Осака',
+    },
+  };
+}
+
 // Amelia's Namibia tour shares its photography with Omaya's women-only Namibia tour.
 function createAmeliaNamibiaTour(): TourDetailContent {
   const photo = (file: string, alt: string, width: number, height: number): TourImage => ({
@@ -7427,8 +7699,9 @@ function createMoroccoSoloTravellersTour(): TourDetailContent | undefined {
       height: 1067,
     },
     price: {
-      ...moroccoTour.price,
       amount: 2550,
+      currency: 'EUR',
+      unit: 'person',
     },
     departures: ['2027-04-15', '2027-10-07'],
     // Everyone travels alone, so the single room is part of the price rather than a supplement.

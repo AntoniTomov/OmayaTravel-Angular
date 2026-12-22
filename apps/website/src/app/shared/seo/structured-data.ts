@@ -167,12 +167,15 @@ export function tourJsonLd(
     // Google that all eight tours always have places on every departure. Nothing in the content
     // model tracks remaining capacity, so the honest move is to omit the field. Add it back only
     // when real availability is modelled — a wrong availability claim is worse than none.
-    offers: {
-      '@type': 'Offer',
-      price: tour.price.amount,
-      priceCurrency: tour.price.currency,
-      url: canonical,
-    },
+    // A tour whose price is not announced yet makes no offer.
+    ...(tour.price && {
+      offers: {
+        '@type': 'Offer',
+        price: tour.price.amount,
+        priceCurrency: tour.price.currency,
+        url: canonical,
+      },
+    }),
   };
 }
 
