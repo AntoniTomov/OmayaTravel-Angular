@@ -9,6 +9,7 @@ describe('placesLeftStatus', () => {
     expect(placesLeftStatus(2)).toEqual({ kind: 'few', count: 2 });
     expect(placesLeftStatus(1)).toEqual({ kind: 'one' });
     expect(placesLeftStatus('full')).toEqual({ kind: 'full' });
+    expect(placesLeftStatus('closed')).toEqual({ kind: 'closed' });
   });
 
   it('shows a published count of 5 or more as it is', () => {

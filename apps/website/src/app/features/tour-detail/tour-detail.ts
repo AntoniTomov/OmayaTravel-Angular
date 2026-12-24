@@ -58,6 +58,7 @@ import {
   PlacesLeftStatus,
   formatDateRange,
   placesLeftStatus,
+  isBookable,
   tileMonth,
 } from './departure-availability';
 
@@ -88,6 +89,8 @@ interface AvailabilityRow {
   guaranteed: boolean;
   note: string | undefined;
   places: PlacesLeftStatus;
+  /** False for a full or closed departure: greyed out, with no Enquire. */
+  bookable: boolean;
   placesLabel: string;
   enquireLabel: string;
   /** Short month of the start date for the row's calendar tile, e.g. "Feb". */
@@ -460,6 +463,7 @@ export class TourDetail {
           guaranteed: Boolean(tour.guaranteedDepartures?.includes(window.iso)),
           note: tour.departureNotes?.[window.iso],
           places,
+          bookable: isBookable(places),
           placesLabel: this.placesLeftLabel(places),
           enquireLabel: this.i18n.t('tourDetail.availabilityEnquireAria').replace('{dates}', dates),
           tileMonth: tileMonth(window.start, this.dateLocale()),
@@ -835,6 +839,8 @@ export class TourDetail {
     switch (places.kind) {
       case 'full':
         return this.i18n.t('tourDetail.availabilityFull');
+      case 'closed':
+        return this.i18n.t('tourDetail.availabilityClosed');
       case 'one':
         return this.i18n.t('tourDetail.availabilityPlacesOne');
       case 'few':
