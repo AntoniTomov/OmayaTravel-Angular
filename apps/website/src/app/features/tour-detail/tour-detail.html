@@ -335,7 +335,7 @@
                     <li
                       class="tour-detail__rows-row tour-detail__availability-row"
                       [id]="'departure-' + row.window.iso"
-                      [class.tour-detail__availability-row--full]="row.places.kind === 'full'"
+                      [class.tour-detail__availability-row--full]="!row.bookable"
                     >
                       <!-- Repeats the dates beside it, so assistive tech skips it. -->
                       <span
@@ -375,7 +375,7 @@
                         "
                         >{{ row.placesLabel }}</span
                       >
-                      @if (row.places.kind !== 'full') {
+                      @if (row.bookable) {
                         <button
                           type="button"
                           class="tour-detail__availability-enquire tour-detail__rows-caps tour-detail__rows-action"

@@ -12,7 +12,13 @@ export type PlacesLeftStatus =
   | { kind: 'count'; count: string }
   | { kind: 'few'; count: 2 | 3 | 4 }
   | { kind: 'one' }
-  | { kind: 'full' };
+  | { kind: 'full' }
+  | { kind: 'closed' };
+
+/** Full and closed departures can no longer be booked, so their rows offer no Enquire. */
+export function isBookable(places: PlacesLeftStatus): boolean {
+  return places.kind !== 'full' && places.kind !== 'closed';
+}
 
 /**
  * Reads one departure's `placesLeft` entry. Anything that is not one of the stored values —
@@ -22,6 +28,8 @@ export function placesLeftStatus(value: unknown): PlacesLeftStatus {
   switch (value) {
     case 'full':
       return { kind: 'full' };
+    case 'closed':
+      return { kind: 'closed' };
     case 1:
       return { kind: 'one' };
     case 2:

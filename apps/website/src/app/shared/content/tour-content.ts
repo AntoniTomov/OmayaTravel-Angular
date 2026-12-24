@@ -136,11 +136,12 @@ export interface TourDetailContent {
    * the public JavaScript, so anyone can read it. Not listed = "5+ places left".
    *
    * Paid deposits 0-7: no key. 8 / 9 / 10 / 11: 4 / 3 / 2 / 1. 12: 'full'.
+   * 'closed' stops bookings for a date that is not full; it reads "Closed for bookings".
    *
    * A larger count (from 5) or one ending in a plus ('8+') is shown as it is, "10 places left",
    * for a tour that publishes its own numbers instead of the 5+ default.
    */
-  placesLeft?: Readonly<Record<string, number | `${number}+` | 'full'>>;
+  placesLeft?: Readonly<Record<string, number | `${number}+` | 'full' | 'closed'>>;
   heroImage: TourImage;
   /** Photo for tour cards on destination pages, when the wide hero crops badly into a card. */
   cardImage?: TourImage;
@@ -315,7 +316,7 @@ export const ALGERIA_DESERT_EXPEDITION_TADRART_ROUGE: TourDetailContent = {
   departures: ['2027-02-24', '2027-10-28'],
   departureNotes: { '2027-02-24': 'All ages' },
   guaranteedDepartures: ['2027-02-24'],
-  placesLeft: { '2027-02-24': 4 },
+  placesLeft: { '2027-02-24': 'closed' },
   heroImage: {
     src: `${ALGERIA_ASSET_BASE}/gallery/gallery-image-5.webp`,
     source:
