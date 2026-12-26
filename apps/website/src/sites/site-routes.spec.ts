@@ -225,7 +225,7 @@ describe('Amelia tour content', () => {
     expect(tour?.departures).toEqual([
       { date: '2027-05-01', ageGroupLabel: 'Група 40-65 г.' },
       { date: '2027-10-08', ageGroupLabel: 'Група 20-45 г.' },
-      '2028-05-06',
+      { date: '2028-05-06', ageGroupLabel: 'Група 40-65 г.' },
     ]);
     expect(tour?.placesLeft).toEqual({ '2027-05-01': '8+', '2027-10-08': 10, '2028-05-06': 12 });
     expect(tour?.itinerary).toHaveLength(10);
