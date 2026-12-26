@@ -222,7 +222,11 @@ describe('Amelia tour content', () => {
     expect(tour?.title).toBe('Узбекистан – по Пътя на коприната');
     expect(tour?.duration).toEqual({ days: 10, nights: 9 });
     expect(tour?.price).toEqual({ amount: 1050, currency: 'EUR', unit: 'човек' });
-    expect(tour?.departures).toEqual(['2027-05-01', '2027-10-08', '2028-05-06']);
+    expect(tour?.departures).toEqual([
+      { date: '2027-05-01', ageGroupLabel: 'Група 40-65 г.' },
+      { date: '2027-10-08', ageGroupLabel: 'Група 20-45 г.' },
+      '2028-05-06',
+    ]);
     expect(tour?.placesLeft).toEqual({ '2027-05-01': '8+', '2027-10-08': 10, '2028-05-06': 12 });
     expect(tour?.itinerary).toHaveLength(10);
     expect(tour?.highlights).toHaveLength(5);

@@ -6598,7 +6598,11 @@ function createAmeliaUzbekistanTour(): TourDetailContent {
       min: 8,
       max: 16,
     },
-    departures: ['2027-05-01', '2027-10-08', '2028-05-06'],
+    departures: [
+      { date: '2027-05-01', ageGroupLabel: 'Група 40-65 г.' },
+      { date: '2027-10-08', ageGroupLabel: 'Група 20-45 г.' },
+      '2028-05-06',
+    ],
     placesLeft: { '2027-05-01': '8+', '2027-10-08': 10, '2028-05-06': 12 },
     heroImage: {
       src: `${AMELIA_UZBEKISTAN_ASSET_BASE}/uzbekistan-hero.webp`,
