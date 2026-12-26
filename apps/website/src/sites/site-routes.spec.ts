@@ -260,12 +260,12 @@ describe('Amelia tour content', () => {
 
     expect(tour?.title).toBe('Япония – между неона и тишината');
     expect(tour?.duration).toEqual({ days: 9, nights: 8 });
-    expect(tour?.price).toEqual({ amount: 1780, currency: 'EUR', unit: 'човек' });
+    expect(tour?.price).toEqual({ amount: 1840, currency: 'EUR', unit: 'човек' });
     expect(tour?.departures).toEqual([
       { date: '2027-10-09', ageGroupLabel: 'Група 40-65 г.' },
       { date: '2027-10-23', ageGroupLabel: 'Група 20-45 г.' },
       { date: '2028-03-12', ageGroupLabel: 'Група 40-65 г.' },
-      { date: '2028-03-26', ageGroupLabel: 'Група 40-65 г.' },
+      { date: '2028-03-26', ageGroupLabel: 'Група 20-45 г.' },
       { date: '2028-10-08', ageGroupLabel: 'Група 40-65 г.' },
       { date: '2028-10-22', ageGroupLabel: 'Група 20-45 г.' },
     ]);
@@ -276,7 +276,7 @@ describe('Amelia tour content', () => {
       AMELIA_SITE_CONFIG.content.featuredTours.find(
         (card) => card.target === '/tour-item/japan-tour/',
       )?.price,
-    ).toBe('EUR1780');
+    ).toBe('EUR1840');
     expect(findTourBySlug('japan-tour', 'omaya')).toBeUndefined();
     expect(isSiteRouteEnabled(AMELIA_SITE_CONFIG, '/tour-item/japan-tour/')).toBe(true);
     expect(isSiteRouteEnabled(OMAYA_SITE_CONFIG, '/tour-item/japan-tour/')).toBe(false);
