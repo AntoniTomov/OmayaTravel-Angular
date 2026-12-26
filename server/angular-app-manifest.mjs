@@ -18,7 +18,7 @@ export default {
   {
     "renderMode": 0,
     "preload": [
-      "chunk-Dg2UKTyT.js"
+      "chunk-CGFEPKjS.js"
     ],
     "route": "/search"
   },
@@ -26,7 +26,7 @@ export default {
     "renderMode": 0,
     "status": 404,
     "preload": [
-      "chunk-C3I_TrPq.js",
+      "chunk-DGzmWQSv.js",
       "chunk-DW2LmWkC.js"
     ],
     "route": "/**"
@@ -34,7 +34,7 @@ export default {
   {
     "renderMode": 2,
     "preload": [
-      "chunk-C3I_TrPq.js",
+      "chunk-DGzmWQSv.js",
       "chunk-DW2LmWkC.js"
     ],
     "route": "/enquire-now"
@@ -42,57 +42,57 @@ export default {
   {
     "renderMode": 2,
     "preload": [
-      "chunk-BApn6FPQ.js",
-      "chunk-CF9Umh3t.js"
+      "chunk-BEpo8Gq5.js",
+      "chunk-CTHfdUQa.js"
     ],
     "route": "/blog-list"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-CaUUJCDj.js"
+      "chunk-DiseWwRj.js"
     ],
     "route": "/contact"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-JySg53eq.js"
+      "chunk-XHaQycHp.js"
     ],
     "route": "/faq"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-BoA-hdYJ.js"
+      "chunk-B4VEbT9p.js"
     ],
     "route": "/our-story"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-CZ_hiOOk.js"
+      "chunk-CVjsObnp.js"
     ],
     "route": "/your-dmc-partner-in-bulgaria"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-BundrfWJ.js"
+      "chunk-CwA0LgL_.js"
     ],
     "route": "/why-book-with-us"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-B6xeBWeC.js"
+      "chunk-FVMOHyCK.js"
     ],
     "route": "/private-tours-your-trip-your-rules"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-CT4-PEOc.js",
+      "chunk-BwRwJjAY.js",
       "chunk-DW2LmWkC.js"
     ],
     "route": "/private-tours-your-trip-your-rules/describe"
@@ -105,521 +105,521 @@ export default {
   {
     "renderMode": 2,
     "preload": [
-      "chunk-BLkYezFu.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-BjiWYO8h.js"
+      "chunk-CE6EV7mz.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CvVSomzC.js"
     ],
     "route": "/destinations"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-BLkYezFu.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-BjiWYO8h.js"
+      "chunk-CE6EV7mz.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CvVSomzC.js"
     ],
     "route": "/destinations/algeria"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-BLkYezFu.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-BjiWYO8h.js"
+      "chunk-CE6EV7mz.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CvVSomzC.js"
     ],
     "route": "/destinations/bulgaria"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-BLkYezFu.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-BjiWYO8h.js"
+      "chunk-CE6EV7mz.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CvVSomzC.js"
     ],
     "route": "/destinations/india"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-BLkYezFu.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-BjiWYO8h.js"
+      "chunk-CE6EV7mz.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CvVSomzC.js"
     ],
     "route": "/destinations/kyrgyzstan"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-BLkYezFu.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-BjiWYO8h.js"
+      "chunk-CE6EV7mz.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CvVSomzC.js"
     ],
     "route": "/destinations/morocco"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-BLkYezFu.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-BjiWYO8h.js"
+      "chunk-CE6EV7mz.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CvVSomzC.js"
     ],
     "route": "/destinations/namibia"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-CZov3bJa.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js"
+      "chunk-50_uZDxi.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js"
     ],
     "route": "/tours-list"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-CZov3bJa.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js"
+      "chunk-50_uZDxi.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js"
     ],
     "route": "/classic-tours"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-CZov3bJa.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js"
+      "chunk-50_uZDxi.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js"
     ],
     "route": "/women-only-tours"
   },
   {
     "renderMode": 0,
     "preload": [
-      "chunk-CZov3bJa.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js"
+      "chunk-50_uZDxi.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js"
     ],
     "route": "/short-trips"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-CZov3bJa.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js"
+      "chunk-50_uZDxi.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js"
     ],
     "route": "/solo-travellers-tours"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-CZov3bJa.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js"
+      "chunk-50_uZDxi.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js"
     ],
     "route": "/all-ages-tours"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-wKZY4d5d.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js"
+      "chunk-KmCx4K5q.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js"
     ],
     "route": "/calendar-2027"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-CZov3bJa.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js"
+      "chunk-50_uZDxi.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js"
     ],
     "route": "/calendar-2027/september"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-wKZY4d5d.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js"
+      "chunk-KmCx4K5q.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js"
     ],
     "route": "/calendar"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-5rep9JSr.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-BjiWYO8h.js"
+      "chunk-BqntA7eN.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CvVSomzC.js"
     ],
     "route": "/tour-item/algeria-desert-expedition-tadrart-rouge"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-5rep9JSr.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-BjiWYO8h.js"
+      "chunk-BqntA7eN.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CvVSomzC.js"
     ],
     "route": "/tour-item/bulgaria-beyond-the-ordinary"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-5rep9JSr.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-BjiWYO8h.js"
+      "chunk-BqntA7eN.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CvVSomzC.js"
     ],
     "route": "/tour-item/india-mumbai-ajanta-ellora-kanha-tour"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-5rep9JSr.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-BjiWYO8h.js"
+      "chunk-BqntA7eN.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CvVSomzC.js"
     ],
     "route": "/tour-item/kyrgyzstan-tour"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-5rep9JSr.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-BjiWYO8h.js"
+      "chunk-BqntA7eN.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CvVSomzC.js"
     ],
     "route": "/tour-item/morocco-tour"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-5rep9JSr.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-BjiWYO8h.js"
+      "chunk-BqntA7eN.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CvVSomzC.js"
     ],
     "route": "/tour-item/tour-item-morocco-solo-travellers-tour"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-5rep9JSr.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-BjiWYO8h.js"
+      "chunk-BqntA7eN.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CvVSomzC.js"
     ],
     "route": "/tour-item/tour-item-morocco-women-only-tour"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-5rep9JSr.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-BjiWYO8h.js"
+      "chunk-BqntA7eN.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CvVSomzC.js"
     ],
     "route": "/tour-item/women-only-tour-bulgaria"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-5rep9JSr.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-BjiWYO8h.js"
+      "chunk-BqntA7eN.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CvVSomzC.js"
     ],
     "route": "/tour-item/women-only-tour-india"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-5rep9JSr.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-BjiWYO8h.js"
+      "chunk-BqntA7eN.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CvVSomzC.js"
     ],
     "route": "/tour-item/women-only-tour-kyrgyzstan"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-5rep9JSr.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-BjiWYO8h.js"
+      "chunk-BqntA7eN.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CvVSomzC.js"
     ],
     "route": "/tour-item/women-only-tour-namibia"
   },
   {
     "renderMode": 0,
     "preload": [
-      "chunk-5rep9JSr.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-BjiWYO8h.js"
+      "chunk-BqntA7eN.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CvVSomzC.js"
     ],
     "route": "/tour-item/*"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-BkWLwJjg.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-CF9Umh3t.js"
+      "chunk-CaVaXWkS.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CTHfdUQa.js"
     ],
     "route": "/morocco-casablanca-marrakech-route-guide"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-BkWLwJjg.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-CF9Umh3t.js"
+      "chunk-CaVaXWkS.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CTHfdUQa.js"
     ],
     "route": "/women-only-kyrgyzstan-what-to-expect"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-BkWLwJjg.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-CF9Umh3t.js"
+      "chunk-CaVaXWkS.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CTHfdUQa.js"
     ],
     "route": "/song-kul-yurt-stay-packing-guide"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-BkWLwJjg.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-CF9Umh3t.js"
+      "chunk-CaVaXWkS.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CTHfdUQa.js"
     ],
     "route": "/bulgaria-classic-women-only-tour-comparison"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-BkWLwJjg.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-CF9Umh3t.js"
+      "chunk-CaVaXWkS.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CTHfdUQa.js"
     ],
     "route": "/10-unmissable-places-to-visit-on-your-bulgaria-trip"
   },
   {
     "renderMode": 0,
     "preload": [
-      "chunk-BkWLwJjg.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-CF9Umh3t.js"
+      "chunk-CaVaXWkS.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CTHfdUQa.js"
     ],
     "route": "/maroko-za-zheni-pateshestvenichki"
   },
   {
     "renderMode": 0,
     "preload": [
-      "chunk-BkWLwJjg.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-CF9Umh3t.js"
+      "chunk-CaVaXWkS.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CTHfdUQa.js"
     ],
     "route": "/ezeroto-song-kul-kirgistan"
   },
   {
     "renderMode": 0,
     "preload": [
-      "chunk-BkWLwJjg.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-CF9Umh3t.js"
+      "chunk-CaVaXWkS.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CTHfdUQa.js"
     ],
     "route": "/india-otblizo"
   },
   {
     "renderMode": 0,
     "preload": [
-      "chunk-BkWLwJjg.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-CF9Umh3t.js"
+      "chunk-CaVaXWkS.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CTHfdUQa.js"
     ],
     "route": "/sauditska-arabiya-za-zheni"
   },
   {
     "renderMode": 0,
     "preload": [
-      "chunk-BkWLwJjg.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-CF9Umh3t.js"
+      "chunk-CaVaXWkS.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CTHfdUQa.js"
     ],
     "route": "/turoperator-indiya-kak-da-izberesh"
   },
   {
     "renderMode": 0,
     "preload": [
-      "chunk-BkWLwJjg.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-CF9Umh3t.js"
+      "chunk-CaVaXWkS.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CTHfdUQa.js"
     ],
     "route": "/patuvane-do-namibiya"
   },
   {
     "renderMode": 0,
     "preload": [
-      "chunk-BkWLwJjg.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-CF9Umh3t.js"
+      "chunk-CaVaXWkS.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CTHfdUQa.js"
     ],
     "route": "/armeniya-kratko-patuvane"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-BkWLwJjg.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-CF9Umh3t.js"
+      "chunk-CaVaXWkS.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CTHfdUQa.js"
     ],
     "route": "/how-to-visit-song-kul-lake-in-kyrgyzstan"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-BkWLwJjg.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-CF9Umh3t.js"
+      "chunk-CaVaXWkS.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CTHfdUQa.js"
     ],
     "route": "/tassili-najjer-national-park-algeria-guide"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-BkWLwJjg.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-CF9Umh3t.js"
+      "chunk-CaVaXWkS.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CTHfdUQa.js"
     ],
     "route": "/how-to-choose-small-group-sahara-tour-algeria"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-BkWLwJjg.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-CF9Umh3t.js"
+      "chunk-CaVaXWkS.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CTHfdUQa.js"
     ],
     "route": "/solo-group-tour-morocco"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-BkWLwJjg.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-CF9Umh3t.js"
+      "chunk-CaVaXWkS.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CTHfdUQa.js"
     ],
     "route": "/best-time-to-visit-kyrgyzstan"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-BkWLwJjg.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-CF9Umh3t.js"
+      "chunk-CaVaXWkS.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CTHfdUQa.js"
     ],
     "route": "/dharavi-mumbai-guide"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-BkWLwJjg.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-CF9Umh3t.js"
+      "chunk-CaVaXWkS.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CTHfdUQa.js"
     ],
     "route": "/cape-town-to-windhoek-namibia-guide"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-BkWLwJjg.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-CF9Umh3t.js"
+      "chunk-CaVaXWkS.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CTHfdUQa.js"
     ],
     "route": "/women-only-tour-namibia-what-to-expect"
   },
   {
     "renderMode": 2,
     "preload": [
-      "chunk-BkWLwJjg.js",
-      "chunk-n7mhxcFy.js",
-      "chunk-Cu650siY.js",
-      "chunk-Cu5YzI9A.js",
-      "chunk-CF9Umh3t.js"
+      "chunk-CaVaXWkS.js",
+      "chunk-K0nBC-Ti.js",
+      "chunk-CKhiJW92.js",
+      "chunk-DeKxmT90.js",
+      "chunk-CTHfdUQa.js"
     ],
     "route": "/the-complete-visitor-guide-to-rila-monastery"
   },
@@ -658,63 +658,63 @@ export default {
 ],
   entryPointToBrowserMapping: undefined,
   assets: {
-    'index.csr.html': {size: 16302, hash: 'bb044f7ec9f9aecb9892993543f9a3243969fb353b674192019f0224554cf6e5', text: () => import('./assets-chunks/index_csr_html.mjs').then(m => m.default)},
-    'index.server.html': {size: 15210, hash: '5f0222214d74c97ed6396c7ba5d0ce4b1b347344187ce3df8d651055b6d11b8a', text: () => import('./assets-chunks/index_server_html.mjs').then(m => m.default)},
-    'index.html': {size: 115738, hash: 'fa987a79af0b6295cc0c1b76c42238fd898a013966cd0097836adbfe8ef7afec', text: () => import('./assets-chunks/index_html.mjs').then(m => m.default)},
-    'enquire-now/index.html': {size: 84205, hash: 'd659143d6212fc7197f208975237a751a874043465d49e0206755ab6ecca1117', text: () => import('./assets-chunks/enquire-now_index_html.mjs').then(m => m.default)},
-    'blog-list/index.html': {size: 103644, hash: '4f764b535b6b85c414c273faff4dd7aea6cd7279b0c05aa5149645c721dd81b3', text: () => import('./assets-chunks/blog-list_index_html.mjs').then(m => m.default)},
-    'contact/index.html': {size: 71488, hash: '6aa95c4d2f62df598c7cbef5fa3578dd6a2741e75ddc81bf068dd78e2d767bd6', text: () => import('./assets-chunks/contact_index_html.mjs').then(m => m.default)},
-    'faq/index.html': {size: 87514, hash: 'd8661c7164ec2e5f0d2273d23f50ade6001076cd8106e47b541615517ed12008', text: () => import('./assets-chunks/faq_index_html.mjs').then(m => m.default)},
-    'our-story/index.html': {size: 81362, hash: '86e3c2e850b367b33b04e4a7e3569e4c39cd37b4507a539aeb8a60536a4d3590', text: () => import('./assets-chunks/our-story_index_html.mjs').then(m => m.default)},
-    'your-dmc-partner-in-bulgaria/index.html': {size: 80785, hash: 'e991e94116a6c77bb57b02a47178bac39096c2821c750ba18ca2b4089d14fc84', text: () => import('./assets-chunks/your-dmc-partner-in-bulgaria_index_html.mjs').then(m => m.default)},
-    'why-book-with-us/index.html': {size: 78703, hash: '46ea69770428cf85f1941e019a558def0c749c55d44c83319a02358dd7ffb5f7', text: () => import('./assets-chunks/why-book-with-us_index_html.mjs').then(m => m.default)},
-    'private-tours-your-trip-your-rules/index.html': {size: 71458, hash: 'a99740b08bb04318880d696e102c76ba9f3f92ab831116fc6f447418a745591c', text: () => import('./assets-chunks/private-tours-your-trip-your-rules_index_html.mjs').then(m => m.default)},
-    'private-tours-your-trip-your-rules/describe/index.html': {size: 84567, hash: '43379bfad734cbe556c67422efc5b7b48f96f576fecaaa1a6553a888a7e03fe5', text: () => import('./assets-chunks/private-tours-your-trip-your-rules_describe_index_html.mjs').then(m => m.default)},
-    'destinations/index.html': {size: 89177, hash: 'e2d24ad3ce8c85510dd3f88a7c1ad73ae5f37221ab459f616fa07180d532b16c', text: () => import('./assets-chunks/destinations_index_html.mjs').then(m => m.default)},
-    'destinations/algeria/index.html': {size: 95266, hash: 'e66336651b5cbdf1223a4a95a43eac2bbc4ff9ca623817bb041044ee7c0c4e4c', text: () => import('./assets-chunks/destinations_algeria_index_html.mjs').then(m => m.default)},
-    'destinations/bulgaria/index.html': {size: 96028, hash: '453984a62824a1eeeeccff906bb73375a8cca3101475a89939b63bf07d36b12a', text: () => import('./assets-chunks/destinations_bulgaria_index_html.mjs').then(m => m.default)},
-    'destinations/india/index.html': {size: 97251, hash: '56c1cd11137c1f364c1527180be8efce36f9d93cda6d4599394b040e4d8c8b7d', text: () => import('./assets-chunks/destinations_india_index_html.mjs').then(m => m.default)},
-    'destinations/kyrgyzstan/index.html': {size: 104726, hash: 'ca6c8589fed8c05340c96053b31344f146512919767fb4f0c77bbaa046942aed', text: () => import('./assets-chunks/destinations_kyrgyzstan_index_html.mjs').then(m => m.default)},
-    'not-yet-but-soon/index.html': {size: 72288, hash: 'a0ce128252b447369985a24be039930e65ca5679d305fd9f5d61db18743373bc', text: () => import('./assets-chunks/not-yet-but-soon_index_html.mjs').then(m => m.default)},
-    'omaya-travel-license/index.html': {size: 71558, hash: '0f32c9112cb7aa5bd93fe599c3fdcfb0590a4db11c9d5a875285bdbb832e7f88', text: () => import('./assets-chunks/omaya-travel-license_index_html.mjs').then(m => m.default)},
-    'privacy-policy/index.html': {size: 81857, hash: '17dc97188d01fe7676d7c1268f6874aeacdb2de4a7afd7fe0af71e0f0e8bace6', text: () => import('./assets-chunks/privacy-policy_index_html.mjs').then(m => m.default)},
-    'cookie-policy/index.html': {size: 80626, hash: '39b038b78630e001afc039ed7dc0fd57ae16d41c12eba9626403970da2737da8', text: () => import('./assets-chunks/cookie-policy_index_html.mjs').then(m => m.default)},
-    'termsconditions/index.html': {size: 87323, hash: 'c066742fee24cb0be40997a6513f6a05083b64721bebebca8e2b1cc466c7fcf7', text: () => import('./assets-chunks/termsconditions_index_html.mjs').then(m => m.default)},
-    'tour-item/tour-item-morocco-solo-travellers-tour/index.html': {size: 153545, hash: '5a5329b76beb3bd3436e344002d3def8b5060e9d9c70976b440ac249c5e27e19', text: () => import('./assets-chunks/tour-item_tour-item-morocco-solo-travellers-tour_index_html.mjs').then(m => m.default)},
-    'tour-item/tour-item-morocco-women-only-tour/index.html': {size: 152909, hash: '7b8ae68b7ee7dff7e46ff86f5fe41007fd101f436ccd746d25b82a1c7db16df2', text: () => import('./assets-chunks/tour-item_tour-item-morocco-women-only-tour_index_html.mjs').then(m => m.default)},
-    'tour-item/women-only-tour-bulgaria/index.html': {size: 148400, hash: 'e26c6a6777ac6ce9e701fb6eda1046fbcfbf75a7f95caa65be00fb553cb0c96e', text: () => import('./assets-chunks/tour-item_women-only-tour-bulgaria_index_html.mjs').then(m => m.default)},
-    'tour-item/women-only-tour-india/index.html': {size: 151789, hash: 'd57f68583989aef8875aea8528ed93d675c9c7b709b1cb633f1454b19c211b38', text: () => import('./assets-chunks/tour-item_women-only-tour-india_index_html.mjs').then(m => m.default)},
-    'tour-item/women-only-tour-kyrgyzstan/index.html': {size: 148774, hash: '47ef65d812af2229208276fb13d0c77c06647a895e767725f0b0a598edd1d772', text: () => import('./assets-chunks/tour-item_women-only-tour-kyrgyzstan_index_html.mjs').then(m => m.default)},
-    '10-unmissable-places-to-visit-on-your-bulgaria-trip/index.html': {size: 117588, hash: '917ac3719139b9b8a0529540a4cccabb16a7e3282a152e3729ab4d2d064dab81', text: () => import('./assets-chunks/10-unmissable-places-to-visit-on-your-bulgaria-trip_index_html.mjs').then(m => m.default)},
-    'how-to-visit-song-kul-lake-in-kyrgyzstan/index.html': {size: 108330, hash: '4c20de7b0d875b4a29229f078079757a854a3c9e29ddd4f1b1aff49daa7cd836', text: () => import('./assets-chunks/how-to-visit-song-kul-lake-in-kyrgyzstan_index_html.mjs').then(m => m.default)},
-    'tassili-najjer-national-park-algeria-guide/index.html': {size: 111117, hash: '2666429b908b1fc56190de6108c6e1d89448921b6fb2259ba2e8e2f47185fdfa', text: () => import('./assets-chunks/tassili-najjer-national-park-algeria-guide_index_html.mjs').then(m => m.default)},
-    'how-to-choose-small-group-sahara-tour-algeria/index.html': {size: 119944, hash: '773062f4bbc7f35d7eebd32fe94e7fc7cf220511b38ca61f4edbd4c7c9b8ca7d', text: () => import('./assets-chunks/how-to-choose-small-group-sahara-tour-algeria_index_html.mjs').then(m => m.default)},
-    'solo-group-tour-morocco/index.html': {size: 119727, hash: '39d1e248c01fa01674dff66c3d1dafdf7f18bc11c1b3bdd088b7c23d26ade0ef', text: () => import('./assets-chunks/solo-group-tour-morocco_index_html.mjs').then(m => m.default)},
-    'solo-travellers-tours/index.html': {size: 92086, hash: 'e7b8ab5c93baf348fdd652d1f5cfb26dea84ca1a5bd56d99e757b4c64121f8da', text: () => import('./assets-chunks/solo-travellers-tours_index_html.mjs').then(m => m.default)},
-    'all-ages-tours/index.html': {size: 91863, hash: '9daea8b598756873bda8413a983468e1f5c35b4d1c6fee86bb3eccdaa6faa8d3', text: () => import('./assets-chunks/all-ages-tours_index_html.mjs').then(m => m.default)},
-    'calendar-2027/index.html': {size: 74619, hash: '30a2c87117af570603c3435bcc368b940d05c4855545691489cc9664142712ff', text: () => import('./assets-chunks/calendar-2027_index_html.mjs').then(m => m.default)},
-    'calendar-2027/september/index.html': {size: 100674, hash: 'a2320d96bfa49a946fa193bd05ab662903f80c1dcffac2b55b4910afbd4b9571', text: () => import('./assets-chunks/calendar-2027_september_index_html.mjs').then(m => m.default)},
-    'calendar/index.html': {size: 74102, hash: 'eca2fcf4b7f2e91771f11273cf5181baf171ed4878c80f2763f82dcea2729d5f', text: () => import('./assets-chunks/calendar_index_html.mjs').then(m => m.default)},
-    'tour-item/women-only-tour-namibia/index.html': {size: 144557, hash: '040812dd3cb18bbf428fcb2bcca2149f7b4aeb807e56cb96460727358b14f350', text: () => import('./assets-chunks/tour-item_women-only-tour-namibia_index_html.mjs').then(m => m.default)},
-    'morocco-casablanca-marrakech-route-guide/index.html': {size: 99185, hash: '9f7b1796c40bce14203ff8cef9c13894303f65fd9ae069d16e2db8ea32ad9049', text: () => import('./assets-chunks/morocco-casablanca-marrakech-route-guide_index_html.mjs').then(m => m.default)},
-    'women-only-kyrgyzstan-what-to-expect/index.html': {size: 112015, hash: '76cb4fe135cee1b103a18bfac37f6798827e6f587f55b8afc1759b7725e8e671', text: () => import('./assets-chunks/women-only-kyrgyzstan-what-to-expect_index_html.mjs').then(m => m.default)},
-    'song-kul-yurt-stay-packing-guide/index.html': {size: 99417, hash: '20ecbf1a8fb70464006291ebe1af4937e1cc6dac30c1f773c601f083cc8945bb', text: () => import('./assets-chunks/song-kul-yurt-stay-packing-guide_index_html.mjs').then(m => m.default)},
-    'bulgaria-classic-women-only-tour-comparison/index.html': {size: 98572, hash: '936d665a6b199386c9a4093ab3149c1a776cabf14b9859a29a462af03dd17ddd', text: () => import('./assets-chunks/bulgaria-classic-women-only-tour-comparison_index_html.mjs').then(m => m.default)},
-    'destinations/morocco/index.html': {size: 100661, hash: '16362f5d6a1b29465e065a8d10c79ed22d33b5586b7a904c9776bc0fc46010cc', text: () => import('./assets-chunks/destinations_morocco_index_html.mjs').then(m => m.default)},
-    'destinations/namibia/index.html': {size: 92981, hash: '0a66c68faf0602d73744a9572099f6f31ea56e07f91c482e94cff67b1e9a46c4', text: () => import('./assets-chunks/destinations_namibia_index_html.mjs').then(m => m.default)},
-    'tours-list/index.html': {size: 108675, hash: '42fdd410c6141e0e36c8f48a1d99fd1ae20bff97102bf539b1ab9ac8279c88ad', text: () => import('./assets-chunks/tours-list_index_html.mjs').then(m => m.default)},
-    'classic-tours/index.html': {size: 98664, hash: 'db93af871cef0b47c0607d99d9de5b5431d974f848c0f2af038adf8aea498a6e', text: () => import('./assets-chunks/classic-tours_index_html.mjs').then(m => m.default)},
-    'women-only-tours/index.html': {size: 98585, hash: 'fffe403b88319032d582064644249deb9160f080e51c1bdf96fc0a4ac0a927fb', text: () => import('./assets-chunks/women-only-tours_index_html.mjs').then(m => m.default)},
-    'best-time-to-visit-kyrgyzstan/index.html': {size: 123354, hash: '7dbafb60eb76e2f87142523835ea5e23d11acb4d402a091951911f056b575f28', text: () => import('./assets-chunks/best-time-to-visit-kyrgyzstan_index_html.mjs').then(m => m.default)},
-    'dharavi-mumbai-guide/index.html': {size: 107800, hash: '4dec4496b738baea8ac88f61caa9ba05b897bd9c0ab21619f4e5e361737c3a69', text: () => import('./assets-chunks/dharavi-mumbai-guide_index_html.mjs').then(m => m.default)},
-    'cape-town-to-windhoek-namibia-guide/index.html': {size: 111816, hash: '83992a245e981fb9a9d2127edc93f61fb26f6fa809449455510f56e32ac61c0d', text: () => import('./assets-chunks/cape-town-to-windhoek-namibia-guide_index_html.mjs').then(m => m.default)},
-    'women-only-tour-namibia-what-to-expect/index.html': {size: 122594, hash: '5997c7112f1459551d2429fca0804248f9757da1d2402e721fe3998061b48ec7', text: () => import('./assets-chunks/women-only-tour-namibia-what-to-expect_index_html.mjs').then(m => m.default)},
-    'the-complete-visitor-guide-to-rila-monastery/index.html': {size: 116287, hash: '5a64fa4ba9eabdda90db47ede3f32ec6e4350e8b87361b186650fb6eeaf5f83e', text: () => import('./assets-chunks/the-complete-visitor-guide-to-rila-monastery_index_html.mjs').then(m => m.default)},
-    'tour-item/algeria-desert-expedition-tadrart-rouge/index.html': {size: 148211, hash: 'fabe88074d61737f70574e1847d27713ccb6114d160b4b7c8350b7fae7ffbebd', text: () => import('./assets-chunks/tour-item_algeria-desert-expedition-tadrart-rouge_index_html.mjs').then(m => m.default)},
-    'tour-item/bulgaria-beyond-the-ordinary/index.html': {size: 147855, hash: 'beea0e1c58ab629e6f9a6210ec35ea694d6da83e6896e14b41736a846bab7e14', text: () => import('./assets-chunks/tour-item_bulgaria-beyond-the-ordinary_index_html.mjs').then(m => m.default)},
-    'tour-item/india-mumbai-ajanta-ellora-kanha-tour/index.html': {size: 148130, hash: '37e59bbf704bf197c0ddb5ede1285eaa407b2ef804e05bfbd2f9641641c10c4e', text: () => import('./assets-chunks/tour-item_india-mumbai-ajanta-ellora-kanha-tour_index_html.mjs').then(m => m.default)},
-    'tour-item/kyrgyzstan-tour/index.html': {size: 150141, hash: '8428014a9e2926e37cf9537abdf86671d893cb415129177b4c41810ab55e5c35', text: () => import('./assets-chunks/tour-item_kyrgyzstan-tour_index_html.mjs').then(m => m.default)},
-    'tour-item/morocco-tour/index.html': {size: 153028, hash: '512f1d2019fa4fbb1314b96540189a07d288b9219e0b1b12fdd8f73162c1b830', text: () => import('./assets-chunks/tour-item_morocco-tour_index_html.mjs').then(m => m.default)},
+    'index.csr.html': {size: 16302, hash: '672785594e26b1aa3f93c7a63a67107ee3544555692322306d7649876aa0a471', text: () => import('./assets-chunks/index_csr_html.mjs').then(m => m.default)},
+    'index.server.html': {size: 15210, hash: 'dce468baae2195c889e88cc0882d1acabcbff25df5038ab776f29640e0b6df64', text: () => import('./assets-chunks/index_server_html.mjs').then(m => m.default)},
+    'our-story/index.html': {size: 81362, hash: '6c924688f7c8d33c6a9b5517aa7746c60099eb8259466980d0f1b01f1cf53c2e', text: () => import('./assets-chunks/our-story_index_html.mjs').then(m => m.default)},
+    'your-dmc-partner-in-bulgaria/index.html': {size: 80785, hash: 'c433628441e03e038e20dbe7997486e7d74b47b139198f48b5489d2dcf4640b7', text: () => import('./assets-chunks/your-dmc-partner-in-bulgaria_index_html.mjs').then(m => m.default)},
+    'why-book-with-us/index.html': {size: 78703, hash: '6b71399699c0c5fea740a83b933a47674321180e0476edafbdc26e6b71578425', text: () => import('./assets-chunks/why-book-with-us_index_html.mjs').then(m => m.default)},
+    'private-tours-your-trip-your-rules/index.html': {size: 71458, hash: '619115a9c534e4518f7c30899356ba376769ec8aa72bbf1c938fb8ef1b2050d3', text: () => import('./assets-chunks/private-tours-your-trip-your-rules_index_html.mjs').then(m => m.default)},
+    'private-tours-your-trip-your-rules/describe/index.html': {size: 84567, hash: 'ee81915c287ecfa9ae72c3c7ab078a51b01b2572bb3696e1bb09694a9b85c65e', text: () => import('./assets-chunks/private-tours-your-trip-your-rules_describe_index_html.mjs').then(m => m.default)},
+    'index.html': {size: 115738, hash: 'a6ed5e4c2fdd80b37ee9b75825d224300e8b97e628d92452a8dafd76844bd6fc', text: () => import('./assets-chunks/index_html.mjs').then(m => m.default)},
+    'enquire-now/index.html': {size: 84205, hash: 'f62910a88711081a663168447ed4b8715402b34e90dd2713c05a8bac4f77a96b', text: () => import('./assets-chunks/enquire-now_index_html.mjs').then(m => m.default)},
+    'blog-list/index.html': {size: 103644, hash: 'dfc23dfaf9387a89b35bd60a2f0865f7a2a92e7d520389f15019744e06e46809', text: () => import('./assets-chunks/blog-list_index_html.mjs').then(m => m.default)},
+    'contact/index.html': {size: 71488, hash: 'd419af5d916a0d670a94d64a2fc2feefed4a7e023378e4ad54ee16e6c1b2eef6', text: () => import('./assets-chunks/contact_index_html.mjs').then(m => m.default)},
+    'faq/index.html': {size: 87514, hash: 'bd0b6bd310867062ba652d698e213dcd03b5b0c79183238647ae5c4ca22b1e2b', text: () => import('./assets-chunks/faq_index_html.mjs').then(m => m.default)},
+    'destinations/index.html': {size: 89177, hash: '19631cb97b3697a664ae73fd340b2a167dcd5ed481dabc9e15581a2fbfdc519d', text: () => import('./assets-chunks/destinations_index_html.mjs').then(m => m.default)},
+    'destinations/algeria/index.html': {size: 95266, hash: '2dee73ee431faaac2125e63ca8a63fd2d7a0fb8f687870214877ea4911af2be4', text: () => import('./assets-chunks/destinations_algeria_index_html.mjs').then(m => m.default)},
+    'destinations/bulgaria/index.html': {size: 96028, hash: '42e870bd1a8445f5d871ae417d63c04c941f65a1f72a6d3eb240f9ddf2e23159', text: () => import('./assets-chunks/destinations_bulgaria_index_html.mjs').then(m => m.default)},
+    'destinations/india/index.html': {size: 97251, hash: '24b4cbdd1aad38ad7560dec807d98b0aa263f0151550cfa813abcb85b067f730', text: () => import('./assets-chunks/destinations_india_index_html.mjs').then(m => m.default)},
+    'destinations/kyrgyzstan/index.html': {size: 104726, hash: '28bee547c549ba709fcd5aa03e91ddde238c69f21d8780c258270d022a30f125', text: () => import('./assets-chunks/destinations_kyrgyzstan_index_html.mjs').then(m => m.default)},
+    'tour-item/tour-item-morocco-solo-travellers-tour/index.html': {size: 153506, hash: 'e6524822bf273a6057d2da15c088cd8a2ac5e6f054d83d254c4fc38f2b5610e1', text: () => import('./assets-chunks/tour-item_tour-item-morocco-solo-travellers-tour_index_html.mjs').then(m => m.default)},
+    'tour-item/tour-item-morocco-women-only-tour/index.html': {size: 152870, hash: '3a223d89d9f9ef5a8744f3ea769084d46633ac1b5d4a4a8b93b8946507b2d723', text: () => import('./assets-chunks/tour-item_tour-item-morocco-women-only-tour_index_html.mjs').then(m => m.default)},
+    'tour-item/women-only-tour-bulgaria/index.html': {size: 148351, hash: '56d0d1b9502e76cf1c1542e7be299747864c960f599858ebc36daa72d755b6fb', text: () => import('./assets-chunks/tour-item_women-only-tour-bulgaria_index_html.mjs').then(m => m.default)},
+    'tour-item/women-only-tour-india/index.html': {size: 151760, hash: 'bba597c507b345d1d15d81fe99d0e0615fc3403fe6acf31652d963598deb2392', text: () => import('./assets-chunks/tour-item_women-only-tour-india_index_html.mjs').then(m => m.default)},
+    'tour-item/women-only-tour-kyrgyzstan/index.html': {size: 148724, hash: '223c0f3f6c6b04d8a1ff92f0b0f8091ab764d7dd7771e4b8ebd8e911a65b1b97', text: () => import('./assets-chunks/tour-item_women-only-tour-kyrgyzstan_index_html.mjs').then(m => m.default)},
+    'not-yet-but-soon/index.html': {size: 72288, hash: 'f2fa55fa2ff38be94077a66943aebfc6e27c71107e6418f6f9937afa6fda6e06', text: () => import('./assets-chunks/not-yet-but-soon_index_html.mjs').then(m => m.default)},
+    'omaya-travel-license/index.html': {size: 71558, hash: '5a17f5a60524e3b227ee530fe05ca688b4931802747ca805b9712f7f6ff47c01', text: () => import('./assets-chunks/omaya-travel-license_index_html.mjs').then(m => m.default)},
+    'privacy-policy/index.html': {size: 81857, hash: 'e35ddd3e35e0138e80a7c98e72e67c3f94595b23c08737013a8d49e4811793b0', text: () => import('./assets-chunks/privacy-policy_index_html.mjs').then(m => m.default)},
+    'cookie-policy/index.html': {size: 80626, hash: 'd7772fc7455f566114230f9853ea048f5fa60ea1ff388c26013317dd9229bd5a', text: () => import('./assets-chunks/cookie-policy_index_html.mjs').then(m => m.default)},
+    'termsconditions/index.html': {size: 87323, hash: '23e39e95215d526d0a2066c70992ba1553ca409a131ee03f1d8f87c663af9a0b', text: () => import('./assets-chunks/termsconditions_index_html.mjs').then(m => m.default)},
+    '10-unmissable-places-to-visit-on-your-bulgaria-trip/index.html': {size: 117588, hash: '9a58b7083c1a2e53f3e0f8752b2a0cf0d1e94b4ce57e476eb16b7876a6bb3bb3', text: () => import('./assets-chunks/10-unmissable-places-to-visit-on-your-bulgaria-trip_index_html.mjs').then(m => m.default)},
+    'how-to-visit-song-kul-lake-in-kyrgyzstan/index.html': {size: 108330, hash: 'd3c1bdab90199e042791a137206ff8e39eb6da0e96fa980600a71f74a2981346', text: () => import('./assets-chunks/how-to-visit-song-kul-lake-in-kyrgyzstan_index_html.mjs').then(m => m.default)},
+    'tassili-najjer-national-park-algeria-guide/index.html': {size: 111117, hash: '2b8e386d8917cd856fc99618ee1471b827f7516cbd2447096bdc952e455aef33', text: () => import('./assets-chunks/tassili-najjer-national-park-algeria-guide_index_html.mjs').then(m => m.default)},
+    'how-to-choose-small-group-sahara-tour-algeria/index.html': {size: 119961, hash: '21eff9b0e94bf5e07442da02596d68d4934dd328b17e955bdcbb3cd5bfde3baa', text: () => import('./assets-chunks/how-to-choose-small-group-sahara-tour-algeria_index_html.mjs').then(m => m.default)},
+    'solo-group-tour-morocco/index.html': {size: 119759, hash: '77450e01f60d91d2738b5917ec3a70b7b1194db7a1598aca58fd1a1763aca8e1', text: () => import('./assets-chunks/solo-group-tour-morocco_index_html.mjs').then(m => m.default)},
+    'solo-travellers-tours/index.html': {size: 92101, hash: 'f0505c3cf8a4cd8ed7a5eb90982f240b065d188b4a8ed78d4c53cc6ac8de358f', text: () => import('./assets-chunks/solo-travellers-tours_index_html.mjs').then(m => m.default)},
+    'all-ages-tours/index.html': {size: 91878, hash: 'b3c65b378834ac518884bc0e703b2292e3b8db0b99b21e241dc1e7927bf6e0f7', text: () => import('./assets-chunks/all-ages-tours_index_html.mjs').then(m => m.default)},
+    'calendar-2027/index.html': {size: 74627, hash: '4fdca641c8e027aac3018324b80a39a35f8d8d894c54f30343f6c725300471b3', text: () => import('./assets-chunks/calendar-2027_index_html.mjs').then(m => m.default)},
+    'calendar-2027/september/index.html': {size: 100696, hash: '5b2fae4184992079e5121e468ce7484654d64d4bd6ab7ab3a8bc2092510dcec1', text: () => import('./assets-chunks/calendar-2027_september_index_html.mjs').then(m => m.default)},
+    'calendar/index.html': {size: 74105, hash: '996b50ebff4f36177c444dae6f8f3deb7d788d9bbd688643548b69d1d3c9fc1a', text: () => import('./assets-chunks/calendar_index_html.mjs').then(m => m.default)},
+    'tour-item/women-only-tour-namibia/index.html': {size: 144549, hash: '8ea49ac5302e1dc77e4e698aa927d7133e6a5bfd1c148c143725e66afacf9129', text: () => import('./assets-chunks/tour-item_women-only-tour-namibia_index_html.mjs').then(m => m.default)},
+    'morocco-casablanca-marrakech-route-guide/index.html': {size: 99185, hash: 'f84f8ebc77f53964c7add6f028a64c3b5cd14432811252c1d57ef7b69572e268', text: () => import('./assets-chunks/morocco-casablanca-marrakech-route-guide_index_html.mjs').then(m => m.default)},
+    'women-only-kyrgyzstan-what-to-expect/index.html': {size: 112015, hash: 'f22dda5837b83567ae679cae98f229f3778830109c6ecbe782ab1e9ca1f8df66', text: () => import('./assets-chunks/women-only-kyrgyzstan-what-to-expect_index_html.mjs').then(m => m.default)},
+    'song-kul-yurt-stay-packing-guide/index.html': {size: 99417, hash: 'f1a6a984c7e791085a65bf584d5018afb379843afcd9783136346879a55b7fd9', text: () => import('./assets-chunks/song-kul-yurt-stay-packing-guide_index_html.mjs').then(m => m.default)},
+    'bulgaria-classic-women-only-tour-comparison/index.html': {size: 98572, hash: '1dce564527c2403536b3e108f89bb01c6627ccce0f813bd1dac37ef40da8a24e', text: () => import('./assets-chunks/bulgaria-classic-women-only-tour-comparison_index_html.mjs').then(m => m.default)},
+    'destinations/morocco/index.html': {size: 100690, hash: 'dc2286603e948f689b4e44bdb6c0215c18dec6ea05a07493a7e9985f90614db8', text: () => import('./assets-chunks/destinations_morocco_index_html.mjs').then(m => m.default)},
+    'destinations/namibia/index.html': {size: 93010, hash: '5c7e40a3580e56fae55349b9ce0eb02dcd84d81fefb3741fe340592d632bb026', text: () => import('./assets-chunks/destinations_namibia_index_html.mjs').then(m => m.default)},
+    'tours-list/index.html': {size: 108675, hash: 'fd4e26f77831401de2423e531ef5e2ff398669b45a3372811384f506b9a12534', text: () => import('./assets-chunks/tours-list_index_html.mjs').then(m => m.default)},
+    'classic-tours/index.html': {size: 98664, hash: '6f27e2e683579ee9fd880c27099d81044347025c0f57682097b97b999ddba14d', text: () => import('./assets-chunks/classic-tours_index_html.mjs').then(m => m.default)},
+    'women-only-tours/index.html': {size: 98585, hash: 'cd8d1a44c8b3b66637751ed0b30c41e8eb112977c2d7d69c221ad90f66114f1f', text: () => import('./assets-chunks/women-only-tours_index_html.mjs').then(m => m.default)},
+    'best-time-to-visit-kyrgyzstan/index.html': {size: 123599, hash: '044c2b970deaddf9927ec132fe0baa360cb2bd1afaa9b4840c565629575126c1', text: () => import('./assets-chunks/best-time-to-visit-kyrgyzstan_index_html.mjs').then(m => m.default)},
+    'dharavi-mumbai-guide/index.html': {size: 107934, hash: 'eef53691df5622e1b2ca71699c7c84c561a4dcbe88834602eed9d4f969d70aae', text: () => import('./assets-chunks/dharavi-mumbai-guide_index_html.mjs').then(m => m.default)},
+    'cape-town-to-windhoek-namibia-guide/index.html': {size: 111996, hash: '05bbaeeb995bbd5d2f2a821d61b3c172fc6c7b38225e3f4c9e66778e3ac2d5d0', text: () => import('./assets-chunks/cape-town-to-windhoek-namibia-guide_index_html.mjs').then(m => m.default)},
+    'women-only-tour-namibia-what-to-expect/index.html': {size: 122830, hash: 'd44c391ef2d2c2f9a57d2dd49562b34607d6078ec3c3ee27a1a2ca5b3e680266', text: () => import('./assets-chunks/women-only-tour-namibia-what-to-expect_index_html.mjs').then(m => m.default)},
+    'the-complete-visitor-guide-to-rila-monastery/index.html': {size: 116458, hash: '43091327ebecdaa7b99dce266d13e146c488c422ff9eca3854bebc8231b885c7', text: () => import('./assets-chunks/the-complete-visitor-guide-to-rila-monastery_index_html.mjs').then(m => m.default)},
+    'tour-item/algeria-desert-expedition-tadrart-rouge/index.html': {size: 148197, hash: '540cb8965ea1d3630a5081934856cef1315eabba13397420bbee8d2a41976178', text: () => import('./assets-chunks/tour-item_algeria-desert-expedition-tadrart-rouge_index_html.mjs').then(m => m.default)},
+    'tour-item/bulgaria-beyond-the-ordinary/index.html': {size: 147833, hash: 'd8ba20e456cb683f5154939476fd5685da2af58bbd424e4b063e961bc66ad3ef', text: () => import('./assets-chunks/tour-item_bulgaria-beyond-the-ordinary_index_html.mjs').then(m => m.default)},
+    'tour-item/india-mumbai-ajanta-ellora-kanha-tour/index.html': {size: 148116, hash: 'c23e6f8d598e9c46d98b3b4dbf1d5e1d6f95a5cc25298b8079b2bb2c56d9c9d5', text: () => import('./assets-chunks/tour-item_india-mumbai-ajanta-ellora-kanha-tour_index_html.mjs').then(m => m.default)},
+    'tour-item/kyrgyzstan-tour/index.html': {size: 150120, hash: '8a5745a6b528fc7b3d122f3a6c9368a7d6f71bb8e0991f506853ab8e64c244a2', text: () => import('./assets-chunks/tour-item_kyrgyzstan-tour_index_html.mjs').then(m => m.default)},
+    'tour-item/morocco-tour/index.html': {size: 153006, hash: '9606a2664a3369063cef702ed9f8c22e943ddab7c3ccd8827b64809950d35b4e', text: () => import('./assets-chunks/tour-item_morocco-tour_index_html.mjs').then(m => m.default)},
     'styles-AULNDKZ4.css': {size: 14549, hash: 'pYHC3y3llgI', text: () => import('./assets-chunks/styles-AULNDKZ4_css.mjs').then(m => m.default)},
     'maplibre.css': {size: 69325, hash: 'UU8TY17XM04', text: () => import('./assets-chunks/maplibre_css.mjs').then(m => m.default)}
   },
