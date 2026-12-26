@@ -255,13 +255,20 @@ describe('Amelia tour content', () => {
     expect(isSiteRouteEnabled(OMAYA_SITE_CONFIG, '/tour-item/uzbekistan-tour/')).toBe(false);
   });
 
-  it('serves the Amelia Japan tour on Amelia only, with price and dates still to come', () => {
+  it('serves the Amelia Japan tour on Amelia only, with its price and dated age groups', () => {
     const tour = findTourBySlug('japan-tour', 'amelia');
 
     expect(tour?.title).toBe('Япония – между неона и тишината');
     expect(tour?.duration).toEqual({ days: 9, nights: 8 });
-    expect(tour?.price).toBeNull();
-    expect(tour?.departures).toEqual([]);
+    expect(tour?.price).toEqual({ amount: 1780, currency: 'EUR', unit: 'човек' });
+    expect(tour?.departures).toEqual([
+      { date: '2027-10-09', ageGroupLabel: 'Група 40-65 г.' },
+      { date: '2027-10-23', ageGroupLabel: 'Група 20-45 г.' },
+      { date: '2028-03-12', ageGroupLabel: 'Група 40-65 г.' },
+      { date: '2028-03-26', ageGroupLabel: 'Група 40-65 г.' },
+      { date: '2028-10-08', ageGroupLabel: 'Група 40-65 г.' },
+      { date: '2028-10-22', ageGroupLabel: 'Група 20-45 г.' },
+    ]);
     expect(tour?.itinerary.map((day) => day.day)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
     expect(tour?.highlights).toHaveLength(5);
     expect(tour?.gallery).toHaveLength(10);
@@ -269,7 +276,7 @@ describe('Amelia tour content', () => {
       AMELIA_SITE_CONFIG.content.featuredTours.find(
         (card) => card.target === '/tour-item/japan-tour/',
       )?.price,
-    ).toBe('ОЧАКВАЙТЕ СКОРО');
+    ).toBe('EUR1780');
     expect(findTourBySlug('japan-tour', 'omaya')).toBeUndefined();
     expect(isSiteRouteEnabled(AMELIA_SITE_CONFIG, '/tour-item/japan-tour/')).toBe(true);
     expect(isSiteRouteEnabled(OMAYA_SITE_CONFIG, '/tour-item/japan-tour/')).toBe(false);
