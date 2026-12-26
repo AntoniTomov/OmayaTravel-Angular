@@ -6944,8 +6944,8 @@ function createAmeliaUzbekistanTour(): TourDetailContent {
 
 // Amelia's nine-day women's trip to Japan, from Tokyo to Osaka. The introduction, highlights,
 // itinerary, inclusions and exclusions are Amelia's own words; the title and the SEO were drafted
-// for the page. The price and the dates are not announced yet, so both read "ОЧАКВАЙТЕ СКОРО"; the
-// group size and the fitness level are still to be confirmed and stay off the page until then.
+// for the page. The group size and the fitness level are still to be confirmed and stay off the page
+// until then.
 function createAmeliaJapanTour(): TourDetailContent {
   const highlightImage = (name: string, alt: string): TourImage => ({
     src: `${AMELIA_JAPAN_ASSET_BASE}/highlights/japan-${name}.webp`,
@@ -6975,8 +6975,19 @@ function createAmeliaJapanTour(): TourDetailContent {
       days: 9,
       nights: 8,
     },
-    price: null,
-    departures: [],
+    price: {
+      amount: 1780,
+      currency: 'EUR',
+      unit: 'човек',
+    },
+    departures: [
+      { date: '2027-10-09', ageGroupLabel: 'Група 40-65 г.' },
+      { date: '2027-10-23', ageGroupLabel: 'Група 20-45 г.' },
+      { date: '2028-03-12', ageGroupLabel: 'Група 40-65 г.' },
+      { date: '2028-03-26', ageGroupLabel: 'Група 40-65 г.' },
+      { date: '2028-10-08', ageGroupLabel: 'Група 40-65 г.' },
+      { date: '2028-10-22', ageGroupLabel: 'Група 20-45 г.' },
+    ],
     heroImage: {
       src: `${AMELIA_JAPAN_ASSET_BASE}/japan-hero.webp`,
       alt: 'Планината Фуджи над езеро по залез',
@@ -7041,17 +7052,25 @@ function createAmeliaJapanTour(): TourDetailContent {
       },
     ],
     included: [
-      'Настаняване в стандартни хотели в двойна стая',
-      'Екскурзоводско обслужване по време на програмата',
-      'Летищни трансфери на първия и последния ден',
-      'Транспорт между градовете: частен трансфер на ден 4 и влакови билети за останалите трансфери',
+      'Трансфери от и до летището на първия и последния ден',
+      'Организиран транспорт Токио – Хаконе (ден 4) и Киото – Нара – Осака (ден 7)',
+      'Обществен транспорт Хаконе – Киото (включва дневен пас за лифта на място и пътуване с влак стрела)',
+      'Настаняване в стандартни хотели в двойна стая със закуска',
+      'Представител от Amelia Travel',
+      'Местен екскурзовод на български език',
+      'Входни такси за забележителностите по програма',
+      'Медицинска застраховка',
     ],
     notIncluded: [
-      'Международни самолетни билети от България до Токио и от Осака',
-      'Храна, която не е спомената в програмата',
-      'Входни такси за споменатите обекти',
-      'Билети за градски транспорт в градовете',
-      'Доплащане за единична стая',
+      'Самолетни билети от и до България',
+      'Предплатени индивидуални карти за обществен транспорт в Токио, Киото, Кобе и Осака - около 120 EUR',
+      'Входна такса за teamLab Borderless, Токио - около 25 EUR',
+      'Урок по суши, Токио - около 75 EUR',
+      'Кимоно и чаена церемония, Киото - около 60 EUR',
+      'Последна вечеря на круиз Concerto в Кобе - около 80 EUR',
+      'Доплащане за единична стая - 410 EUR',
+      'Храна и напитки, неспоменати в програмата',
+      'Застраховка „Отмяна на пътуване“',
       'Лични разходи',
     ],
     itinerary: [
