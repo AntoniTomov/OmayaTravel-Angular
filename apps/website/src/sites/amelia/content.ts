@@ -252,7 +252,7 @@ const AMELIA_FEATURED_TOURS: readonly TourCardContent[] = [
       'Има една Япония, която шепне: чайна с хартиени врати, храм сред дървета, пара над планински извор. И друга, която не млъква: светещи реклами, препълнени кръстовища, влакове, които тръгват точно навреме.',
     image: '/assets/images/amelia/tours/japan/japan-card.webp',
     alt: 'Червена пагода сред цъфнали вишни, Япония',
-    price: 'ОЧАКВАЙТЕ СКОРО',
+    price: 'EUR1780',
     duration: '9 дни / 8 нощувки',
     target: '/tour-item/japan-tour/',
   },
