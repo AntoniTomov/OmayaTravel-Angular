@@ -6976,7 +6976,7 @@ function createAmeliaJapanTour(): TourDetailContent {
       nights: 8,
     },
     price: {
-      amount: 1780,
+      amount: 1840,
       currency: 'EUR',
       unit: 'човек',
     },
