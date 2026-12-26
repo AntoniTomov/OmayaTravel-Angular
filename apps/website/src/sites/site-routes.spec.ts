@@ -265,7 +265,7 @@ describe('Amelia tour content', () => {
       { date: '2027-10-09', ageGroupLabel: 'Група 40-65 г.' },
       { date: '2027-10-23', ageGroupLabel: 'Група 20-45 г.' },
       { date: '2028-03-12', ageGroupLabel: 'Група 40-65 г.' },
-      { date: '2028-03-26', ageGroupLabel: 'Група 40-65 г.' },
+      { date: '2028-03-26', ageGroupLabel: 'Група 20-45 г.' },
       { date: '2028-10-08', ageGroupLabel: 'Група 40-65 г.' },
       { date: '2028-10-22', ageGroupLabel: 'Група 20-45 г.' },
     ]);
